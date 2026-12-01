@@ -57,6 +57,12 @@ such as the style of its language and its scripts, stay in its `AGENTS.md`.
   on how a library constructs or owns an object, the test uses the real
   library: a mock that returned its argument once hid a `Tensor` created
   without `new`.
+- **A test that fakes timers fakes their clearing too.** Faking `setInterval`
+  without `clearInterval` keeps running every interval the code replaced, so
+  the test runs a program the page never runs: the output clock's tests read
+  their fake context 70 times a second after six Plays, where the page reads
+  it 10 times
+  ([musetric/musetric#1505](https://github.com/musetric/musetric/pull/1505)).
 - **A check of what the user sees or hears acts as the user.** A test or a
   measurement of the interface drives the running app the way a person does:
   a tap, a drag, a flick, a key or a media button goes in as an input event to
