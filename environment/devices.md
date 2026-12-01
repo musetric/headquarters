@@ -138,6 +138,15 @@ for each task, as [practices/resources.md](../practices/resources.md) says.
   of a measure build can stop on Google Play Protect's "Send app for a
   security check?" until someone answers it, with the phone sitting idle
   meanwhile; a script that installs answers "Don't send" and logs it.
+- **The OnePlus 9RT asks for the microphone again in each new process.** It
+  offers an app only "Only this time", which ends when the app stops, and its
+  shell may not `pm grant`, so a take that a run starts in a freshly started
+  app waits on the dialog and loses its first moments: the first fault of a
+  `measure:failure` recorded no frame. A run opens the microphone before the
+  take, through the app's preview, and answers the dialog through
+  `uiautomator`. The Galaxy S24 Ultra takes
+  `pm grant <package> android.permission.RECORD_AUDIO` from its shell
+  ([#1491](https://github.com/musetric/musetric/issues/1491#issuecomment-7315314970)).
 - **The Galaxy shows no view tree to `dumpsys`.** On the Galaxy S24 Ultra,
   `dumpsys activity top` lists the activities but no view tree, so a script
   reads the WebView's place on the screen from the bounds of
@@ -146,6 +155,12 @@ for each task, as [practices/resources.md](../practices/resources.md) says.
   library inside the shared Cargo registry, so two `pnpm build:android` at
   once, even from different worktrees, write the same files: one of them lost
   its `aar-metadata.properties` and failed. A build starts once no other runs.
+- **Two worktrees never share one Cargo target for Android.** The build
+  scripts of tauri write `TauriActivity.kt` and `proguard-tauri.pro` into the
+  `gen/android` of the worktree whose build ran them; a second worktree built
+  into the same target finds them up to date, writes nothing, and its APK
+  dies at start with a `NoSuchMethodError` for `getPluginManager`. Each
+  worktree builds into its own `packages/server/target`.
 - **Git Bash rewrites a phone's paths.** It turns an argument that starts with
   `/`, such as `/sdcard/Download` given to `adb shell` or `adb pull`, into a
   Windows path. `MSYS_NO_PATHCONV=1` keeps the path but breaks `pnpm`, so it
