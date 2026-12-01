@@ -45,6 +45,15 @@ updates the project does not control.
 - **A WebView is not the browser.** It lacks some features the browser has,
   its audio timing differs, and its version follows its own updates. A result
   in a desktop browser proves nothing about the app on a phone.
+- **A silent page's output leaves the device in Chromium.** After 30 s of
+  zeros, as with the song stopped, Chromium moves the output to a sink driven
+  by a timer, and the first sound brings it back, so the output's timing goes
+  wrong at a Play after a rest. In desktop Chrome after 60 s minimized the
+  output stood about 0.7 s after Play. In the WebView of a OnePlus 9RT, Play
+  rendered on the timer's sink for 110 to 230 ms, with timestamps 75 to
+  114 ms off the device's, before the device took over; a Galaxy S24 showed
+  neither
+  ([#1470](https://github.com/musetric/musetric/issues/1470#issuecomment-7312947859)).
 - **A touch stays with the element it started on.** Replace or remove that
   element while the finger is down, as re-rendering a line in another component
   does, and its `touchmove` no longer reaches the page: nothing can call

@@ -48,7 +48,8 @@ for each task, as [practices/resources.md](../practices/resources.md) says.
 - **A muted output must not be exact zeros.** WebKit marks a gain of 0 silent
   and counts the page as not playing, which moved a Play's line on the iPhone
   by 5 to 9 ms after a rest, and Chromium moves an output of 30 s of zeros to
-  a timer-driven sink, whose clock is not the device's. A muted run therefore
+  a timer-driven sink, whose clock is not the device's
+  ([platforms.md](platforms.md#what-to-expect)). A muted run therefore
   mutes with a gain just above zero, -120 dB, and leaves the tracks' own
   volumes as they are, so that the output never holds exact zeros
   ([#1490](https://github.com/musetric/musetric/pull/1490)).
