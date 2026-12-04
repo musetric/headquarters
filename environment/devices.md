@@ -37,7 +37,9 @@ for each task, as [practices/resources.md](../practices/resources.md) says.
   calibration of another run, not the computer. The other device's clicks and
   music enter the take and the calibration, and a recording made beside them
   is taken again. Runs that only play, such as a count of underruns, wait or
-  go while nothing records.
+  go while nothing records. Where several runs share a room, the turn to play
+  aloud passes when the run that holds it confirms that it has stopped, never
+  on a turn promised earlier.
 - **The app plays nothing aloud unless the check needs real sound.** A run
   that does not measure what is heard mutes the app's output and checks that
   before every Play and take, as the silent commands of
@@ -144,9 +146,26 @@ for each task, as [practices/resources.md](../practices/resources.md) says.
   app waits on the dialog and loses its first moments: the first fault of a
   `measure:failure` recorded no frame. A run opens the microphone before the
   take, through the app's preview, and answers the dialog through
-  `uiautomator`. The Galaxy S24 Ultra takes
+  `uiautomator`. Every step that opens the microphone does so, a calibration
+  included, and every step first checks that the app is in front: a dialog
+  left open pauses the app, and the steps after it wait for a page that stands
+  still ([#1494](https://github.com/musetric/musetric/issues/1494#issuecomment-7366334080)).
+  The Galaxy S24 Ultra takes
   `pm grant <package> android.permission.RECORD_AUDIO` from its shell
   ([#1491](https://github.com/musetric/musetric/issues/1491#issuecomment-7315314970)).
+- **The OnePlus 9RT ignores a volume set from the shell.**
+  `cmd media_session volume` changes nothing there, neither with `--set` nor
+  with `--adj`, though `--get` reads the volume. A run presses the volume keys
+  through `input keyevent` and reads the volume back after each press. The
+  Galaxy S24 Ultra takes `--set`.
+- **A stream can outlive its app.** On the Galaxy S24 Ultra a client whose
+  process was gone held the exclusive MMAP endpoint of AAudio until a reboot,
+  and the app's output got only a slower path meanwhile
+  ([#1494](https://github.com/musetric/musetric/issues/1494#issuecomment-7366451949)).
+  What left it there is not proven; an app removed while it played is the
+  likely cause. A script therefore stops an app with `am force-stop` before
+  it installs over it or removes it, and goes on once `dumpsys media.aaudio`
+  lists no stream of the app's uid.
 - **The Galaxy shows no view tree to `dumpsys`.** On the Galaxy S24 Ultra,
   `dumpsys activity top` lists the activities but no view tree, so a script
   reads the WebView's place on the screen from the bounds of
@@ -225,6 +244,11 @@ for each task, as [practices/resources.md](../practices/resources.md) says.
   about one a second and the audio clock loses time, so a measurement in the
   app brings its window to the front. The app's first window can be its
   hidden executor; a driver finds the main window by its title.
+- **`devicectl` can empty an app's whole container.**
+  `devicectl device copy to` with `--remove-existing-content true` removes
+  everything the container holds, not only the folder the command names, so it
+  is never used on a container with data. A container put back from a copy is
+  checked over all its files, not over the folder copied last.
 - **Safari on iOS may drop a page after a minute in the background** and load
   it anew on the return
   ([musetric/musetric#1278](https://github.com/musetric/musetric/issues/1278)),
