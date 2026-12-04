@@ -76,6 +76,14 @@ every resource is shared with other people and agents.
   runs bounded, and do not keep a device occupied while idle. A run that
   starves others or throttles the device is as much a failure as one that
   crashes.
+- **Every step of a run on a shared device has a limit**, set before the run
+  at about twice the step's usual length, and so has the whole session,
+  installs included; a measurement's is in
+  [tracker.md](tracker.md#measurements). At the limit the script ends the step
+  with all the processes it started, closes the app it drove and stops the
+  session, so that a step that waits for a dialog or a lost connection does
+  not hold the device for hours. Whoever starts a session follows it to its
+  end.
 - **Confirm the end, do not guess it.** The next run starts after the previous
   one's completion is confirmed by its notification or its output; a process
   list is no proof, since launchers run the model in a child process. A long
@@ -128,4 +136,9 @@ every resource is shared with other people and agents.
   device records into a temporary recording and removes it afterwards; before
   touching the storage, it lists what is there, so that a slip can be undone.
 - **Timings that depend on a device's audio path are taken only after the
-  app's calibration on that setup**; an uncalibrated delay means nothing.
+  app's calibration on that setup**; an uncalibrated delay means nothing. A
+  session that compares builds calibrates before its first run, or reads the
+  delay each run played with: the app keeps a calibration for the runs after
+  it, so a run before it differs from them by the delay alone, as the distance
+  the cursor goes after Stop did
+  ([musetric/musetric#1493](https://github.com/musetric/musetric/issues/1493#issuecomment-7318748733)).

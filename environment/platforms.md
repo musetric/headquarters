@@ -54,6 +54,10 @@ updates the project does not control.
   114 ms off the device's, before the device took over; a Galaxy S24 showed
   neither
   ([#1470](https://github.com/musetric/musetric/issues/1470#issuecomment-7312947859)).
+  From Chromium 134 on, one `AudioWorkletNode` whose output nothing pulls
+  keeps the output on the device, unless the context's `latencyHint` is
+  `'playback'`; the player holds such a node while its page is visible
+  ([#1507](https://github.com/musetric/musetric/pull/1507)).
 - **A touch stays with the element it started on.** Replace or remove that
   element while the finger is down, as re-rendering a line in another component
   does, and its `touchmove` no longer reaches the page: nothing can call
