@@ -85,10 +85,11 @@ mouse do on each view what this section states, and nothing more.
   ([#1414](https://github.com/musetric/musetric/issues/1414)).
 - **A command acts once and holds nothing**: a key, the wheel or a button.
   Space plays and stops, and the arrows seek 5 s back or ahead.
-- **During a take** the user may still hold, drag and seek: the take records
-  nothing while held, and a new run of it starts at the release; a seek drops
-  a loop's try in progress
-  ([#1034](https://github.com/musetric/musetric/issues/1034)).
+- **During a take** the user may still hold, drag and seek: the take keeps
+  what was sung before the hold, records nothing while held and goes on at
+  the release; a seek drops a loop's try in progress
+  ([#1034](https://github.com/musetric/musetric/issues/1034),
+  [#1554](https://github.com/musetric/musetric/pull/1554)).
 
 ### The spectrogram only moves
 
