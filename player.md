@@ -73,9 +73,9 @@ above all epic
   host; if the rest could no longer reach it, because the minute was over or
   a new take had ended this one, a yellow note says for a few seconds that the
   connection is restored but the end of the take is lost. With the native
-  engine the take
-  goes to the host inside the app, so the page holds none of it. A drop while
-  the app is in the background shows nothing and stops nothing
+  engine the take goes to the host inside the app, so the page holds none
+  of it. A drop while the app is in the background shows nothing and stops
+  nothing
   ([#1437](https://github.com/musetric/musetric/pull/1437),
   [#1488](https://github.com/musetric/musetric/issues/1488),
   [#1555](https://github.com/musetric/musetric/issues/1555)).
