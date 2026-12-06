@@ -53,14 +53,35 @@ above all epic
   the player stops where the sound stopped and keeps a take in progress; when
   the system gives the sound back, nothing plays by itself until Play or
   Record ([#1452](https://github.com/musetric/musetric/issues/1452)).
-- **When the connection to the host is lost** while the app is on screen, a
-  notice shows at once, and Play, Space and Record stay off until it is back,
-  though playing needs nothing from the connection; at 10 s without it,
-  playback and a take stop, and the host keeps what the take holds. When the
-  connection comes back, a short notice says so and Play and Record work
-  again. A drop while the app is in the background shows nothing and stops
-  nothing ([#1437](https://github.com/musetric/musetric/pull/1437),
-  [#1488](https://github.com/musetric/musetric/issues/1488)).
+- **When the connection to the host is lost** while the app is on screen, the
+  page and the host both see it, and the times below count from the drop. A
+  short drop happens, so for the first 10 s playback, a take and the controls
+  go on as before; a new take only cannot start without the host. At 5 s a
+  warning over the page says that the connection is lost and is being
+  restored. At 10 s something has gone wrong: the page stops playback and the
+  take, the warning becomes an error, and Play and Record stay off until the
+  connection is back. The part of the take that has not reached the host
+  stays on the page, and the error says that it goes to the host once the
+  connection is back. The host keeps the take open for a minute from the drop;
+  a page that comes back within it sends the rest into the same take. After a
+  minute the host closes the take with what reached it, and the page drops
+  the rest: nobody waits longer for a take that will not come back, and the
+  user is never kept waiting for it unseen. A reload, or a page that no longer
+  remembers the take, loses the rest at once. With the native engine the take
+  goes to the host inside the app, so the page holds none of it. A drop while
+  the app is in the background shows nothing and stops nothing
+  ([#1437](https://github.com/musetric/musetric/pull/1437),
+  [#1488](https://github.com/musetric/musetric/issues/1488),
+  [#1555](https://github.com/musetric/musetric/issues/1555)).
+- **One take at a time in a project.** While a take is recorded, the host
+  refuses a Record into the same project from any page or device and says
+  that a take is in progress. A take whose connection has been out for 10 s
+  or more no longer holds the project: a new Record ends it at once with what
+  reached the host, without waiting out its minute, and its page then finds
+  it ended and drops the rest. So a user who reloads after a drop and records
+  again starts anew, and the old take, which did not come back within 10 s,
+  is over. For now a project has one writer, as if one user worked in it at a
+  time; several at once wait for a case that needs them.
 
 ## Input comes before playback
 
