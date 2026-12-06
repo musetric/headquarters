@@ -67,9 +67,15 @@ above all epic
   minute the host closes the take with what reached it, and the page drops
   the rest: nobody waits longer for a take that will not come back, and the
   user is never kept waiting for it unseen. A reload, or a page that no longer
-  remembers the take, loses the rest at once. With the native engine the take
-  goes to the host inside the app, so the page holds none of it. A drop while
-  the app is in the background shows nothing and stops nothing
+  remembers the take, loses the rest at once. When the connection comes back
+  after a warning or an error, a green note says for a few seconds that it is
+  restored, once the rest of the take, if there was one, has reached the
+  host; if the rest could no longer reach it, because the minute was over or
+  a new take had ended this one, a yellow note says for a few seconds that the
+  connection is restored but the end of the take is lost. With the native
+  engine the take goes to the host inside the app, so the page holds none
+  of it. A drop while the app is in the background shows nothing and stops
+  nothing
   ([#1437](https://github.com/musetric/musetric/pull/1437),
   [#1488](https://github.com/musetric/musetric/issues/1488),
   [#1555](https://github.com/musetric/musetric/issues/1555)).
