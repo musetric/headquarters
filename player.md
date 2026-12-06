@@ -26,6 +26,10 @@ above all epic
   about 0.4 s, cannot be changed, so the picture waits for the sound instead
   of running ahead of it. After a calibration the cursor is within 5 ms of
   what is heard ([#1072](https://github.com/musetric/musetric/issues/1072)).
+  A calibration is of one output: if the output changes during it, for
+  example when headphones are plugged in, it stops, keeps nothing, and a
+  notice over the page asks to run it again, so a delay measured partly on
+  another output is never kept.
 - **While playing, the cursor never steps back** except at a seek or a loop's
   turn, and never stands still unless the user holds it or the player waits
   for missing audio.
