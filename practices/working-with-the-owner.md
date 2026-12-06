@@ -19,6 +19,11 @@ How an agent takes the owner's requests.
   wait for or lose with it; and names the option the agent would choose, with
   its reason. A name made up in the session, such as "A", "H2" or
   "decision 3", comes with its meaning.
+- **A page that collects the owner's answers sends them to the agent.** A
+  blind listening test, or any page where the owner marks answers, is served
+  by a local host that writes each answer where the agent reads it. A page
+  opened from a file keeps the answers in the owner's browser, and they reach
+  the agent only when the owner copies them by hand.
 - **The answer is waited for; the rest of the work is not.** What depends on
   a question waits for the owner's answer, and the agent never decides it for
   them. Work of the same request that does not depend on it goes on
