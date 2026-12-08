@@ -44,6 +44,10 @@ above all epic
   goes on with it and stops where it ended; the next Play starts there, so no
   beat is heard twice. The sound fades out over 5 ms
   ([#1369](https://github.com/musetric/musetric/issues/1369)).
+- **A song plays as loud as in other players.** The player brings every song
+  to -14 LUFS, as Spotify and YouTube do, so that going from them to the app
+  needs no turn of the volume; a quiet song is raised no further than its peaks
+  allow ([#1581](https://github.com/musetric/musetric/issues/1581)).
 - **No command is lost.** A Play, a Stop or a Record pressed while another
   command prepares runs after it, in order; a Stop while a take arms cancels
   the take ([#1371](https://github.com/musetric/musetric/issues/1371)).
