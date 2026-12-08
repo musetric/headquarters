@@ -34,6 +34,15 @@ such as the style of its language and its scripts, stay in its `AGENTS.md`.
   dependency's project, which as a text outside the organization needs its
   own yes ([public-texts.md](public-texts.md)). The clone of another project
   goes to `deps/` ([resources.md](resources.md)). *Not enforced yet.*
+- **No code is built from a string and run**, anywhere: in the product, in
+  tests, in the drivers of measurements and in a local stand that never lands.
+  No `eval`, no `new Function`, no timer given a string, and no expression
+  sent through a remote protocol such as `Runtime.evaluate` to be run there. A
+  tool that drives a page calls by name, with data, the functions that a
+  measure build carries
+  ([musetric/musetric#1517](https://github.com/musetric/musetric/pull/1517)).
+  Lint enforces it in the repositories; a local stand is held to it by its
+  author.
 - **No comments in code**, in any language: what code does is said by its
   names and types, and why it is so by its pull request, its issue and the
   commit message. Only a tool directive, such as `eslint-disable` or `noqa`,
