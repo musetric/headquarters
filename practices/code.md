@@ -36,10 +36,11 @@ such as the style of its language and its scripts, stay in its `AGENTS.md`.
   goes to `deps/` ([resources.md](resources.md)). *Not enforced yet.*
 - **No code is built from a string and run**, anywhere: in the product, in
   tests, in the drivers of measurements and in a local stand that never lands.
-  No `eval`, no `new Function`, no timer given a string, and no expression
-  sent through a remote protocol such as `Runtime.evaluate` to be run there. A
-  tool that drives a page calls by name, with data, the functions that a
-  measure build carries
+  No `eval`, no `new Function`, no timer given a string. A tool that drives a
+  page sends it data and calls by name the functions that a measure build
+  carries; the only text it has run there is the fixed one that reaches them,
+  such as `globalThis.musetricMeasure` through `Runtime.evaluate`, never one
+  put together from data or handed over by a test or a command
   ([musetric/musetric#1517](https://github.com/musetric/musetric/pull/1517)).
   Lint enforces it in the repositories; a local stand is held to it by its
   author.
