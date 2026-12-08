@@ -34,8 +34,9 @@ such as the style of its language and its scripts, stay in its `AGENTS.md`.
   dependency's project, which as a text outside the organization needs its
   own yes ([public-texts.md](public-texts.md)). The clone of another project
   goes to `deps/` ([resources.md](resources.md)). *Not enforced yet.*
-- **No code is built from a string and run**, anywhere: in the product, in
-  tests, in the drivers of measurements and in a local stand that never lands.
+- **Our code builds no code from a string to run**, anywhere: in the
+  product, in tests, in the drivers of measurements and in a local stand that
+  never lands.
   No `eval`, no `new Function`, no timer given a string. A tool that drives a
   page sends it data and calls by name the functions that a measure build
   carries; the only text it has run there is the fixed one that reaches them,
