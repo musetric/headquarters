@@ -274,15 +274,27 @@ for each task, as [practices/resources.md](../practices/resources.md) says.
   `adapter.info` show which GPU a page got before it computes.
 - Several WebViews of one app that share a data folder must start with the
   same browser arguments, or the later ones fail to start.
-- **A WebView2 profile of its own per run.** Every build of the Windows app
-  opens the same WebView2 profile, `%LOCALAPPDATA%\com.musetric.client\EBWebView`,
+- **WebView data of its own per run.** A WebView keeps a page's local storage,
+  IndexedDB and caches per app identifier and per origin, and each identity of
+  the app serves its page from one fixed origin
+  ([packages/app](https://github.com/musetric/musetric/blob/main/packages/app/readme.md#rules)),
+  so a stand's build with the identifier of the developer's own app opens that
+  app's data: it reads its calibration and can write into it. On Windows every
+  build opens the same WebView2 profile, `%LOCALAPPDATA%\com.musetric.client\EBWebView`,
   since they share the app's identifier, and an older build run after a newer
-  one there does not show the player. A stand sets `WEBVIEW2_USER_DATA_FOLDER`
-  to a folder of its own for each run: the shared profile stays untouched, and
-  the versions alternate in any order.
-- **A profile of its own has no calibration.** The app keeps the calibration
-  of each pair of devices in the page's local storage, inside the WebView2
-  profile, so a run on a fresh profile counts only the delay the output
+  one there does not show the player; a stand sets `WEBVIEW2_USER_DATA_FOLDER`
+  to a folder of its own for each run. On macOS a `HOME` of its own does not
+  move WKWebView's data, which stays in the real user's
+  `~/Library/WebKit/<bundle id>` and `~/Library/Caches/<bundle id>`; a stand
+  starts the app with
+  `open -n --env HOME=<home> --env CFFIXED_USER_HOME=<home> <app>`, and WebKit
+  then keeps both under `<home>/Library`. The developer's data stays
+  untouched, the versions alternate in any order, and a later run of the same
+  identity on the same folder or home reopens what the earlier one left, as a
+  check of an upgrade on kept data needs.
+- **Data of its own has no calibration.** The app keeps the calibration of
+  each pair of devices in the page's local storage, inside the WebView's data,
+  so a run on fresh data counts only the delay the output
   reports, without what a calibration measures: on a laptop's built-in
   speakers 49 ms against the 165 ms of its calibration. A check whose result
   depends on the output's delay, such as the cursor around Stop and Play
