@@ -58,6 +58,15 @@ updates the project does not control.
   keeps the output on the device, unless the context's `latencyHint` is
   `'playback'`; the player holds such a node while its page is visible
   ([#1507](https://github.com/musetric/musetric/pull/1507)).
+- **A phone's microphone gives a voice little level.** On the Galaxy S24
+  Ultra, ordinary singing with the phone held as usual reaches the bottom
+  microphone at -29 to -42 dBFS RMS, 15 to 28 dB under a song at -14 LUFS, and
+  full scale takes a shout; Android put no effect on the input, and every
+  source the app can open read the same level. The voice played back into
+  headphones needed a gain of about 8 to be heard
+  ([#1496](https://github.com/musetric/musetric/issues/1496#issuecomment-7536755854)).
+  Whatever plays the microphone back or judges it by its level gives it gain,
+  rather than expecting a voice near full scale.
 - **A touch stays with the element it started on.** Replace or remove that
   element while the finger is down, as re-rendering a line in another component
   does, and its `touchmove` no longer reaches the page: nothing can call
