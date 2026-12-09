@@ -183,10 +183,13 @@ moves it
 
 ### The volume of a track
 
-- **Only a drag changes it**, in the mixer and on the tracks, by a finger and
-  the mouse alike, and a tap changes nothing. The volume moves twice as fast
-  as the drag, at the same rate along the whole bar, so a drag over half the
-  bar takes it from silence to full.
+- **On the tracks only a drag changes it**, by a finger and the mouse alike,
+  and a tap changes nothing. The volume moves twice as fast as the drag, at
+  the same rate along the whole bar, so a drag over half the bar takes it from
+  silence to full.
+- **In the mixer it is under the finger**, as the tempo and the key are
+  chosen: a press sets the volume where it lands, and a drag carries it with
+  the finger ([#1667](https://github.com/musetric/musetric/issues/1667)).
 
 ## Seeks and waits
 
