@@ -132,6 +132,14 @@ for each task, as [practices/resources.md](../practices/resources.md) says.
   the audio focus**, for an alarm or another app's sound; only the app's own
   bridge hears the loss, as a pause
   ([#1453](https://github.com/musetric/musetric/pull/1453)).
+- **A run with someone in headphones first reads the phone's next alarm.**
+  Do Not Disturb lets an alarm through, at the alarm's own volume and into
+  the headphones too: on the Galaxy S24 Ultra the owner's alarm sounded at
+  full volume in the earbuds while he sang into the app's monitoring, and its
+  change of route stalled the microphone for about 90 ms twice
+  ([#1496](https://github.com/musetric/musetric/issues/1496#issuecomment-7536755854)).
+  `settings get system next_alarm_formatted` gives the next alarm, and the
+  owner moves one that falls within the run.
 - **A timer set by intent brings the Clock to the front.** On the OnePlus 9RT
   `am start -a android.intent.action.SET_TIMER` with `SKIP_UI` still shows the
   Clock's screen for a moment, which ends a take in progress; a run that
