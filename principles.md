@@ -26,6 +26,12 @@ principle, never by an exception to it.
   counts only real work, what the user exports sounds like what they heard,
   and what the product cannot do is refused plainly and early rather than
   failing later.
+- **The singing stays as it was sung.** Nothing on the way from the
+  microphone to the ear, a take or an export falsifies it: a phrase sung loud
+  stays loud and one sung quiet stays quiet, as the singer shaped them. A
+  level the product needs is found once, as a calibration finds it, and then
+  held, never moved with the singing. Only a feature made to change the
+  singing changes it, and says so.
 - **The device stays the user's.** The product works within what the device
   can give and leaves it usable while it works.
 - **A notice lies over the content.** A warning, a success or an error is a
