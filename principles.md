@@ -30,8 +30,10 @@ principle, never by an exception to it.
   microphone to the ear, a take or an export falsifies it: a phrase sung loud
   stays loud and one sung quiet stays quiet, as the singer shaped them. A
   level the product needs is found once, as a calibration finds it, and then
-  held, never moved with the singing. Only a feature made to change the
-  singing changes it, and says so.
+  held, never moved with the singing. The song plays at its own level beside
+  it, and neither gets quieter because the other plays; only an instant whose
+  sum would pass full scale is held under it, all of the sound alike. Only a
+  feature made to change the singing changes it, and says so.
 - **The device stays the user's.** The product works within what the device
   can give and leaves it usable while it works.
 - **A notice lies over the content.** A warning, a success or an error is a
