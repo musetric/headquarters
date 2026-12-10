@@ -136,9 +136,17 @@ mouse do on each view what this section states, and nothing more.
 - **A take crosses into the audio it lands on**, after a drag back under a
   press or when it begins over an earlier take: the earlier audio lies under
   the new voice's fade-in and fade-out, with weights that add up to one, so
-  the voice neither cuts in at full level nor falls toward silence. Where the
-  two voices meet out of phase, a dip over one period is left
-  ([#1666](https://github.com/musetric/musetric/issues/1666)).
+  the voice neither cuts in at full level nor falls toward silence. Where it
+  lands, the voice moves by at most half a period into phase with the audio
+  under it, so a held note keeps its level there; the runs that go on from it
+  move with it, and the releases after it keep the voice within half a period
+  of where it was sung
+  ([#1666](https://github.com/musetric/musetric/issues/1666)). A loop's try
+  is not moved: it is kept where it was sung, as it sounded when it was
+  chosen. Where the voice ends inside earlier audio, at a stop or a press,
+  its end is not aligned, since that would move the earlier audio, which a
+  take never rewrites: where the two voices meet out of phase there, a dip
+  over one period is left.
 
 ### The spectrogram only moves
 
