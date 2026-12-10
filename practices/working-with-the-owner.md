@@ -38,6 +38,15 @@ How an agent takes the owner's requests.
   to money, accounts, deletion or another project's repositories and
   trackers. It is the owner's own instruction and stays with them
   ([about.md](../about.md)).
+- **The owner verifies last.** Every check an agent can run itself, such as
+  a silent run, a synthetic signal, a test, a measure command or a simulated
+  fault or change of device, is run before the owner is asked, and pull
+  requests merge on those checks. The owner's hands, ears and devices are
+  asked for once, at the end of the work, for what only they can verify, from
+  one list the agents fill as they go, not for each pull request. Parts that
+  do not wait on one another go on at once rather than in a set order. The
+  owner's time is the scarcest in the organization: a problem that an agent
+  could have found costs him a round of checks and the work a day.
 - **A large request makes its agent a coordinator.** The owner sets the scope
   of the work; the agent organizes how it is done. Work too large for one
   context to hold whole is split and delegated: to subagents where only a
