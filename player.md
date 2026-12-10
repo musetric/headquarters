@@ -61,6 +61,24 @@ above all epic
   the player stops where the sound stopped and keeps a take in progress; when
   the system gives the sound back, nothing plays by itself until Play or
   Record ([#1452](https://github.com/musetric/musetric/issues/1452)).
+- **When the output in use vanishes**, because a plug is pulled, a USB
+  device is unplugged or Bluetooth headphones turn off or run flat, the player
+  stops at once where the sound stopped and keeps a take in progress, as when
+  the system takes the sound. No sound reaches another output in its place,
+  and the next Play plays on whatever output is the default then. Every
+  player does this, so a user expects it: a song that goes on from the
+  speakers after the headphones come off is heard by people around them. It
+  holds in every engine and on every platform
+  ([#1683](https://github.com/musetric/musetric/issues/1683)).
+- **When another output takes over while the old one is still there**,
+  chosen by hand in the app or in the system, or by the system when
+  headphones are plugged in, playback follows it without a stop: the sound
+  moves at once and goes on, silent no longer than opening the new output
+  takes. A take in progress stops instead, with playback, and is kept, and a
+  notice says why: its voice is laid against the song by the delay of one
+  pair of output and input, and a take that changed its pair midway would
+  land partly out of time
+  ([#1683](https://github.com/musetric/musetric/issues/1683)).
 - **When the connection to the host is lost** while the app is on screen, the
   page and the host both see it, and the times below count from the drop. A
   short drop happens, so for the first 10 s playback, a take and the controls
