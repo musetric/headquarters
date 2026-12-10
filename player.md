@@ -125,6 +125,20 @@ mouse do on each view what this section states, and nothing more.
   the release; a seek drops a loop's try in progress
   ([#1034](https://github.com/musetric/musetric/issues/1034),
   [#1554](https://github.com/musetric/musetric/pull/1554)).
+- **A take joins without a click**
+  ([#1662](https://github.com/musetric/musetric/issues/1662)). Of the voice
+  sung after a press, the take keeps up to half a period past where the voice
+  before the press lay, at most 10 ms, then crosses over 5.3 ms into the voice
+  sung after the release, at the lag where the two match. So the voice after a
+  release lies within half a period of where it was sung, and presses in a
+  row do not add their shifts up. At a seek the voice fades out and in over
+  5.3 ms, and a take fades in over its first 5.3 ms and out over its last.
+- **A take crosses into the audio it lands on**, after a drag back under a
+  press or when it begins over an earlier take: the earlier audio lies under
+  the new voice's fade-in and fade-out, with weights that add up to one, so
+  the voice neither cuts in at full level nor falls toward silence. Where the
+  two voices meet out of phase, a dip over one period is left
+  ([#1666](https://github.com/musetric/musetric/issues/1666)).
 
 ### The spectrogram only moves
 
