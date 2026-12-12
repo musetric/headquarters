@@ -95,11 +95,7 @@ code ([design.md](practices/design.md#domain-driven-design)).
     callback: AAudio on Android, Core Audio on macOS and iOS, WASAPI on
     Windows. It runs in the app's process beside the host, reads the pages of
     the song from it and writes a take straight into it, so no sound passes
-    through the WebView and a take outlives a page that hangs or is gone. The
-    apps of Android, iOS and macOS run it; the Windows app plays through the
-    browser engine, with the microphone captured by the app, until
-    [musetric/musetric#1430](https://github.com/musetric/musetric/issues/1430)
-    turns it on there.
+    through the WebView and a take outlives a page that hangs or is gone.
   - **The browser engine**, in a browser and in the Linux app, which has no
     native engine: the same core built to WebAssembly in an AudioWorklet, the
     microphone through `getUserMedia` and the output through Web Audio. A
