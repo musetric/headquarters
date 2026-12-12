@@ -96,7 +96,7 @@ code ([design.md](practices/design.md#domain-driven-design)).
     Windows. It runs in the app's process beside the host, reads the pages of
     the song from it and writes a take straight into it, so no sound passes
     through the WebView and a take outlives a page that hangs or is gone. The
-    apps of Android and iOS run it; those of macOS and Windows play through the
+    apps of Android, iOS and macOS run it; the Windows app plays through the
     browser engine, with the microphone captured by the app, until
     [musetric/musetric#1430](https://github.com/musetric/musetric/issues/1430)
     turns it on there.
