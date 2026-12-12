@@ -7,6 +7,10 @@ the cursor, to playback, to a gesture or to a view that follows the song
 starts here. The details and the measurements are in the issues it links,
 above all epic
 [musetric/musetric#1201](https://github.com/musetric/musetric/issues/1201).
+Every statement is required of both audio engines of
+[product.md](product.md#how-it-is-built), the native one of the apps and the
+browser's, and `packages/measure` checks either through their one protocol
+([musetric/musetric#1430](https://github.com/musetric/musetric/issues/1430)).
 
 ## One moment, the one the user hears
 
@@ -114,6 +118,24 @@ above all epic
   again starts anew, and the old take, which did not come back within 10 s,
   is over. For now a project has one writer, as if one user worked in it at a
   time; several at once wait for a case that needs them.
+
+## The singer's own voice
+
+- **The voice in the headphones** is offered only where the time from the
+  microphone to the ear is at most 30 ms, 10 ms the goal, and the app shows
+  that time. Only wired and USB headphones reach it: Bluetooth is refused,
+  since the app cannot learn its delay, and the speaker always, since the
+  voice would howl. A USB interface may drive speakers as well, so the app
+  asks once whether the headphones are on
+  ([#1496](https://github.com/musetric/musetric/issues/1496)), and the voice
+  must not howl there either
+  ([#1672](https://github.com/musetric/musetric/issues/1672)).
+- **The voice stays as it was sung**: dry, with one light room reverb that
+  the singer can turn to zero, and no correction of its pitch. The reverb
+  sounds in the headphones only; the take is recorded dry, and the control
+  says so ([#1496](https://github.com/musetric/musetric/issues/1496)).
+- **Only the native engine monitors**, since only it hears the microphone and
+  plays in one callback; the browser says plainly that it cannot.
 
 ## Input comes before playback
 

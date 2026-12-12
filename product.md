@@ -85,8 +85,37 @@ code ([design.md](practices/design.md#domain-driven-design)).
   `@musetric/dsp`, so that an algorithm has one implementation wherever it
   runs ([musetric/musetric#1300](https://github.com/musetric/musetric/issues/1300)).
 - **The interface** (`packages/frontend`, with `packages/engine`,
-  `packages/transport` and `packages/audio`) plays, draws and records in the
-  WebView.
+  `packages/transport` and `packages/audio`) draws in the WebView and plays
+  and records through one of two audio engines, chosen once when the page
+  starts and never mixed in one run
+  ([musetric/musetric#1430](https://github.com/musetric/musetric/issues/1430)):
+  - **The native engine** (`packages/nativeEngine`), in every app but the
+    Linux one: the player's core of `musetric-dsp` linked natively on the
+    audio thread of the platform's output, with the microphone read in the same
+    callback: AAudio on Android, Core Audio on macOS and iOS, WASAPI on
+    Windows. It runs in the app's process beside the host, reads the pages of
+    the song from it and writes a take straight into it, so no sound passes
+    through the WebView and a take outlives a page that hangs or is gone. The
+    apps of Android and iOS run it; those of macOS and Windows play through the
+    browser engine, with the microphone captured by the app, until
+    [musetric/musetric#1430](https://github.com/musetric/musetric/issues/1430)
+    turns it on there.
+  - **The browser engine**, in a browser and in the Linux app, which has no
+    native engine: the same core built to WebAssembly in an AudioWorklet, the
+    microphone through `getUserMedia` and the output through Web Audio. A
+    workaround of a browser, such as its output clock and the alignment of
+    its microphone, stays inside it.
+  - **One protocol** between the page and either engine, written in
+    `packages/engine`: commands in the order the page sends them; events,
+    such as the acks of the transport and each turn of a loop; the playhead;
+    the take in progress as the engine placed it; and a state the page reads
+    once per screen frame. The page asks the engine what it supports, never
+    the platform, and `packages/measure` measures either engine through it
+    ([musetric/musetric#1491](https://github.com/musetric/musetric/issues/1491)).
+  - **Monitoring**, the singer's own voice in the headphones while they sing,
+    exists only in the native engine, which hears the microphone and plays in
+    one callback; the browser engine refuses it plainly
+    ([musetric/musetric#1496](https://github.com/musetric/musetric/issues/1496)).
 - **The executor** (`packages/ai`) is a hidden page of the app that connects
   to the host by itself, so that a reload of the interface neither drops the
   running step nor loads its model again. Every model runs in it, through
