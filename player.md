@@ -35,8 +35,10 @@ browser's, and `packages/measure` checks either through their one protocol
   notice over the page asks to run it again, so a delay measured partly on
   another output is never kept.
 - **While playing, the cursor never steps back** except at a seek or a loop's
-  turn, and never stands still unless the user holds it or the player waits
-  for missing audio.
+  turn, and never stands still unless the user holds it, the player waits for
+  missing audio, or the output is silent for a moment, as while another one
+  takes over: the cursor waits for the sound
+  ([#1789](https://github.com/musetric/musetric/issues/1789)).
 
 ## Play and Stop
 
