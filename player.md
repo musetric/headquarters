@@ -181,19 +181,25 @@ mouse do on each view what this section states, and nothing more.
 - **A take joins without a click**
   ([#1662](https://github.com/musetric/musetric/issues/1662)). Of the voice
   sung after a press, the take keeps up to half a period past where the voice
-  before the press lay, at most 10 ms, then crosses over 5.3 ms into the voice
-  sung after the release, at the lag where the two match. So the voice after a
-  release lies within half a period of where it was sung, and presses in a
-  row do not add their shifts up. At a seek the voice fades out and in over
-  5.3 ms, and a take fades in over its first 5.3 ms and out over its last.
+  before the press lay, at most 6.3 ms, then crosses over 5.3 ms into the
+  voice sung after the release, at the lag where the two match. So the voice
+  after a release lies within half a period of where it was sung, and presses
+  in a row do not add their shifts up. At a seek the voice fades out and in
+  over 5.3 ms, and a take fades in over its first 5.3 ms and out over its last.
+- **The voice moves only into phase with the same note**, at a release and
+  where a take lands: both sounds repeat at one period there, of 79 Hz or
+  higher. In a pause, in the noise of a room and over another note it stays
+  where it was sung: a take moved without need is out of time to its end, and
+  a join out of phase is a dip of a few milliseconds
+  ([#1768](https://github.com/musetric/musetric/issues/1768)).
 - **A take crosses into the audio it lands on**, after a drag back under a
   press or when it begins over an earlier take: the earlier audio lies under
   the new voice's fade-in and fade-out, with weights that add up to one, so
   the voice neither cuts in at full level nor falls toward silence. Where it
-  lands, the voice moves by at most half a period into phase with the audio
-  under it, so a held note keeps its level there; the runs that go on from it
-  move with it, and the releases after it keep the voice within half a period
-  of where it was sung
+  lands on the same note, the voice moves by at most half a period into phase
+  with the audio under it, so a held note keeps its level there; the runs that
+  go on from it move with it, and the releases after it keep the voice within
+  half a period of where it was sung
   ([#1666](https://github.com/musetric/musetric/issues/1666)). A loop's try
   is not moved: it is kept where it was sung, as it sounded when it was
   chosen. Where the voice ends inside earlier audio, at a stop or a press,
