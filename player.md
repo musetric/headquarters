@@ -92,10 +92,12 @@ browser's, and `packages/measure` checks either through their one protocol
   moment, and an output that vanished, one that gave way to another and a busy
   computer all look like that. A song stops at such a moment, so it may stop
   as well when another output was only chosen by hand: Play brings it back,
-  while a song that goes on from the speakers is heard by people around. A
-  take goes on, perhaps over another output and with no notice, since the page
-  cannot tell that its output changed. The apps have no such limit: the native
-  engine asks the system
+  while a song that goes on from the speakers is heard by people around. An
+  output that goes right after a Play, before its first sound, looks like a
+  slow start, so the song may begin on the next one. A take goes on, perhaps
+  over another output and with no notice, since the page cannot tell that its
+  output changed. The apps have no such limit: the native engine asks the
+  system
   ([#1732](https://github.com/musetric/musetric/pull/1732),
   [#1763](https://github.com/musetric/musetric/pull/1763)).
 - **When the connection to the host is lost** while the app is on screen, the
