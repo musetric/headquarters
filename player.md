@@ -57,10 +57,10 @@ browser's, and `packages/measure` checks either through their one protocol
   the take ([#1371](https://github.com/musetric/musetric/issues/1371)).
 - **After a failure of the audio thread** the player stands at the same
   position, and a notice over the page, which the user can close, says so;
-  nothing plays by itself. Play or Record brings the sound back and hides the
-  notice: first by restarting only the audio thread, and by building the whole
-  output again only where that fails. A take in progress at the failure is
-  kept ([#1365](https://github.com/musetric/musetric/issues/1365)).
+  nothing plays by itself. The first press of Play or Record brings the sound
+  back from there, without a reload of the page, and hides the notice. A take
+  in progress at the failure is kept
+  ([#1365](https://github.com/musetric/musetric/issues/1365)).
 - **When the system takes the sound**, for a call, an alarm or another app,
   the player stops where the sound stopped and keeps a take in progress; when
   the system gives the sound back, nothing plays by itself until Play or
@@ -72,7 +72,8 @@ browser's, and `packages/measure` checks either through their one protocol
   and the next Play plays on whatever output is the default then. Every
   player does this, so a user expects it: a song that goes on from the
   speakers after the headphones come off is heard by people around them. It
-  holds in every engine and on every platform
+  holds in every engine and on every platform, as far as a browser shows its
+  outputs to the page
   ([#1683](https://github.com/musetric/musetric/issues/1683)).
 - **When another output takes over while the old one is still there**,
   chosen by hand in the app or in the system, or by the system when
@@ -83,6 +84,18 @@ browser's, and `packages/measure` checks either through their one protocol
   pair of output and input, and a take that changed its pair midway would
   land partly out of time
   ([#1683](https://github.com/musetric/musetric/issues/1683)).
+- **Where a browser hides its outputs**, as Chrome does until the microphone
+  is allowed and Safari does during a take too, the two rules above have a
+  limit that no page can lift. The page sees only that the sound stood for a
+  moment, and an output that vanished, one that gave way to another and a busy
+  computer all look like that. A song stops at such a moment, so it may stop
+  as well when another output was only chosen by hand: Play brings it back,
+  while a song that goes on from the speakers is heard by people around. A
+  take goes on, perhaps over another output and with no notice, since the page
+  cannot tell that its output changed. The apps have no such limit: the native
+  engine asks the system
+  ([#1732](https://github.com/musetric/musetric/pull/1732),
+  [#1763](https://github.com/musetric/musetric/pull/1763)).
 - **When the connection to the host is lost** while the app is on screen, the
   page and the host both see it, and the times below count from the drop. A
   short drop happens, so for the first 10 s playback, a take and the controls
