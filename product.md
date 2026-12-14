@@ -109,9 +109,13 @@ code ([design.md](practices/design.md#domain-driven-design)).
     the platform, and `packages/measure` measures either engine through it
     ([musetric/musetric#1491](https://github.com/musetric/musetric/issues/1491)).
   - **Monitoring**, the singer's own voice in the headphones while they sing,
-    exists only in the native engine, which hears the microphone and plays in
-    one callback; the browser engine refuses it plainly
+    is in the apps on Android and iOS alone. Only the native engine can do it,
+    since it hears the microphone and plays in one callback; the browser
+    engine refuses it plainly
     ([musetric/musetric#1496](https://github.com/musetric/musetric/issues/1496)).
+    The apps on Windows and macOS have that engine and still play no voice,
+    since it would come too late there
+    ([player.md](player.md#the-singers-own-voice)).
 - **The executor** (`packages/ai`) is a hidden page of the app that connects
   to the host by itself, so that a reload of the interface neither drops the
   running step nor loads its model again. Every model runs in it, through

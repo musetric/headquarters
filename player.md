@@ -134,15 +134,26 @@ browser's, and `packages/measure` checks either through their one protocol
 
 ## The singer's own voice
 
-- **The voice in the headphones** is offered only where the time from the
-  microphone to the ear is at most 30 ms, 10 ms the goal, and the app shows
-  that time. Only wired and USB headphones reach it: Bluetooth is refused,
-  since the app cannot learn its delay, and the speaker always, since the
-  voice would howl. A USB interface may drive speakers as well, so the app
-  asks once whether the headphones are on
-  ([#1496](https://github.com/musetric/musetric/issues/1496)), and the voice
-  must not howl there either
+- **The voice in the headphones** is in the apps on Android and iOS. It is
+  offered only where the time from the microphone to the ear is at most
+  30 ms, 10 ms the goal, and the app shows that time. Only wired and USB
+  headphones reach it: Bluetooth is refused, since the app cannot learn its
+  delay, and the speaker always, since the voice would howl. A USB interface
+  may drive speakers as well, so the app asks once whether the headphones are
+  on ([#1496](https://github.com/musetric/musetric/issues/1496)), and the
+  voice must not howl there either
   ([#1672](https://github.com/musetric/musetric/issues/1672)).
+- **The apps on Windows and macOS do not play the voice, and say so**, since
+  it would come too late. On Windows the system's mixer and the driver take
+  longer than the limit on every output measured
+  ([#1775](https://github.com/musetric/musetric/issues/1775)), and on a Mac
+  the built-in microphone does so by itself
+  ([#1498](https://github.com/musetric/musetric/issues/1498#issuecomment-7354254111)).
+  The systems do not report the whole delay, so the app says how late the
+  voice would come at least only where a calibration is kept, and opens no
+  microphone to learn more. It points the singer to the direct monitoring of
+  an audio interface. It does not take a device away from other programs to
+  play the voice sooner.
 - **The voice stays as it was sung**: dry, with one light room reverb that
   the singer can turn to zero, and no correction of its pitch. The reverb
   sounds in the headphones only; the take is recorded dry, and the control
