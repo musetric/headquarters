@@ -59,6 +59,14 @@ for each task, as [practices/resources.md](../practices/resources.md) says.
   and input, their volume and mute. Headphones in a laptop's jack take the
   output, and a muted speaker leaves a calibration that hears nothing. The run
   sets what it needs and returns them afterwards.
+- **A recording's length is checked against its take before it is judged.**
+  A capture that loses samples keeps every level and band. But it moves every
+  moment after the first loss, so a judge that finds a sound in time reads the
+  wrong part of it: a lost fifth turned the parts of a test signal into a
+  false 5 dB gain
+  ([#1581](https://github.com/musetric/musetric/issues/1581#issuecomment-7755782767)).
+  So before any judge runs, the sample count is compared with the wall time of
+  the take, or the device's sample time is checked to run without a jump.
 
 ## Android phones
 
@@ -269,6 +277,15 @@ for each task, as [practices/resources.md](../practices/resources.md) says.
   tool without Apple's entitlement got no Now Playing data from MediaRemote,
   and its commands did nothing, so a check reads WebKit's
   `updateNowPlayingInfo` lines in the Mac's log for what the card is handed.
+- **ffmpeg's avfoundation input loses about a fifth of a Mac's microphone.**
+  With ffmpeg 8.1.1 and a built-in microphone at 48 kHz, 20 s of capture held
+  15.9 s of samples. It lost whole 512-frame buffers of the device, 384 of 1875,
+  under a light load. The loss was the same with `-thread_queue_size 4096` and
+  without `-ac` and `-ar`.
+  By ffmpeg's source, the input keeps one audio buffer and replaces it unread
+  when the next arrives, while its reader sleeps 10 ms whenever none waits.
+  A Core Audio IO proc on the device (`AudioDeviceCreateIOProcID`) keeps every
+  sample: 960000 in 20 s, with no jump in the device's sample time.
 
 ## Desktop
 
