@@ -89,11 +89,15 @@ every resource is shared with other people and agents.
   list is no proof, since launchers run the model in a child process. A long
   run confirms which execution provider actually came up, because a silent
   fallback to the CPU changes the whole memory picture.
+- **A process is ended only by its pid**, read from the process list just
+  before, with its command checked as one this agent started. A pattern hits
+  more than meant: a wrapper's command line carries the whole command of the
+  task, and the `pkill` of macOS takes every argument after the first pattern
+  as another pattern, so a trailing `-P 1` once ended every process of the
+  owner whose command line held a `1`, his browser's among them.
 - **A stopped task may leave its processes running.** After a background
   task is stopped, interrupted or refused while it drives a device or plays
-  sound, list the exact leaf processes it started and end those; never match
-  by a pattern that can also hit a wrapper's command line, which carries the
-  whole command of the task.
+  sound, list the exact leaf processes it started and end those.
 
 ## Where the work writes
 
