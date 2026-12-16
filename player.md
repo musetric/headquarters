@@ -102,6 +102,9 @@ browser's, and `packages/measure` checks either through their one protocol
   [#1763](https://github.com/musetric/musetric/pull/1763)).
 - **When the connection to the host is lost** while the app is on screen, the
   page and the host both see it, and the times below count from the drop. A
+  page that was hidden, or that stood with its thread blocked, could not hear
+  the host meanwhile, so for it they count from the moment it runs on screen
+  again ([#1823](https://github.com/musetric/musetric/pull/1823)). A
   short drop happens, so for the first 10 s playback, a take and the controls
   go on as before; a new take only cannot start without the host. At 5 s a
   warning over the page says that the connection is lost and is being
