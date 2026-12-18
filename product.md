@@ -103,9 +103,10 @@ code ([design.md](practices/design.md#domain-driven-design)).
     its microphone, stays inside it. It holds one microphone for an open
     project page: the first use opens it, and every use shares it, the takes,
     the tries, the level and the timing in the audio settings and a
-    calibration, until the page is hidden, the project closes or access is
+    calibration. It lets the microphone go after three minutes without a use,
+    and at once when the page is hidden, the project closes or access is
     lost; another input opens it anew. The browser shows the microphone in
-    use all that time. A fresh opening is ready only once the browser has
+    use while it is held. A fresh opening is ready only once the browser has
     settled it: until then a take, a try or a calibration waits under a
     visible state that the microphone is being prepared, and the song starts
     after it. WebKit treats every fresh opening as a voice call for a few
