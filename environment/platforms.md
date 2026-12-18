@@ -74,6 +74,16 @@ updates the project does not control.
   `pointercancel`. An element under a finger keeps its place in the DOM for the
   whole gesture; only its look may change:
   [#1196](https://github.com/musetric/musetric/pull/1196).
+- **A finger's drag starts a fling in Chromium** even on an element with
+  `touch-action: none`, where it moves nothing, and the next touch, which
+  stops that fling, makes no tap: its `pointerdown` and `pointerup` arrive,
+  but no `click`. In desktop Chrome a tap on Play 150 ms after a flick by a
+  finger on the spectrogram gave no `click`, the same tap after a flick by the
+  mouse did, and cancelling the `touchmove` of the drag brought the `click`
+  back ([#1876](https://github.com/musetric/musetric/issues/1876)). A drag of
+  the page cancels the `touchmove` of its touch. That listener cannot be
+  passive, so Chromium waits for the page at each move, and a drag played
+  through the DevTools protocol runs slower than it was asked to.
 - **A declared limit is not a proven one.** The limits an adapter reports,
   such as the largest buffer it binds, are not proof that a buffer of that
   size works on it; a model that needs one probes it on the device.

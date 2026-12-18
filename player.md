@@ -186,9 +186,17 @@ mouse do on each view what this section states, and nothing more.
   ([#1323](https://github.com/musetric/musetric/issues/1323)).
 - **While a press holds or drags, every view shows the moment under it at
   once**, the picture included, and nothing sounds. A flick goes on with
-  inertia in silence. When the press lets go, or the inertia stops, the song
-  seeks once and plays on from the moment shown
-  ([#1414](https://github.com/musetric/musetric/issues/1414)).
+  inertia, and the song stays held while the views glide. When the press lets
+  go, or the inertia stops, the song seeks once and plays on from the moment
+  shown ([#1414](https://github.com/musetric/musetric/issues/1414)).
+- **Play and Stop act at once while the views glide** after a flick, from the
+  button, Space or a media key, every time, and the glide goes on to its end
+  ([#1876](https://github.com/musetric/musetric/issues/1876)). Stop stops the
+  song, and it stays stopped where the glide stops. Play sounds at once from
+  the moment the glide is heading to, and the views glide on to meet the
+  sound: when the glide settles, the cursor is where the song plays, with no
+  jump. A press on a view during the glide holds the song where the view is,
+  as any press on a view does.
 - **A command acts once and holds nothing**: a key, the wheel or a button.
   Space plays and stops, and the arrows seek 5 s back or ahead.
 - **During a take** the user may still hold, drag and seek: the take keeps
