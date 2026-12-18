@@ -158,6 +158,49 @@ a recording cannot, so it is never treated as a cache. The models are
 downloaded once from Hugging Face, and the host checks each file against the
 size and SHA-256 it pins.
 
+## Access to the microphone
+
+One behaviour, the same on every platform and in every place, for a
+microphone the product may not use
+([musetric/musetric#1867](https://github.com/musetric/musetric/issues/1867)).
+
+- **Access is a state the engine knows, not an error it meets.** It is
+  *allowed*; *not asked*, when the system asks at the first use; or
+  *blocked*, with who blocks it: the app's permission, the system's privacy
+  switch, or the browser's permission for the site. Each platform's adapter
+  reads it without opening a microphone, when the app starts and each time
+  it comes back to the front. A platform that cannot read it says so, and
+  its state is learned at the first use. A use that the system refuses sets
+  the state too, and opens nothing by itself.
+- **Nothing asks before the user does.** Opening the app, a song or the
+  audio settings asks the system nothing and shows no box, and nothing opens
+  a microphone only to learn whether it may.
+- **The audio settings show the state in place.** The output stays as it is
+  in every state. The microphone's part, its input, level and gain, the
+  singer's own voice and the timing, which a calibration needs, shows while
+  access is allowed. Otherwise one row stands in its place: the microphone
+  is not allowed yet, with a button that asks the system, or there is no
+  access and who blocks it, with a button that opens the access box.
+- **A use while access is blocked opens the access box, and only it.** The
+  uses are Record and a loop's try, a calibration, the singer's own voice
+  and the choice of an input. The action does not start, and nothing of it
+  opens under the box. While access is not asked, the use asks the system
+  first: after a yes it goes on as pressed, and after a no it stops and
+  nothing more opens, since the user has just answered.
+- **The access box** says who blocks the microphone and the one way the
+  platform gives to change that: a button to the system's settings where the
+  app can open them, otherwise where to change it, as the site's
+  permissions in a browser. When the app comes back to the front with access
+  given, the box closes by itself and the settings show the microphone
+  again. Nothing starts by itself: the user presses again, as nothing plays
+  by itself when the system gives the sound back.
+- **Access lost during a take** ends the take, which is kept, and a notice
+  says why, as when the microphone ends a take; the state becomes blocked.
+  This holds where the platform keeps the app running.
+- **One gate.** Every use passes one gate that reads the state and goes on,
+  asks the system or opens the box. Nothing else opens the box, and no
+  failure opens it.
+
 ## The models
 
 | Step | Model | Licence of the weights | Repository |
