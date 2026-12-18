@@ -100,7 +100,19 @@ code ([design.md](practices/design.md#domain-driven-design)).
     native engine: the same core built to WebAssembly in an AudioWorklet, the
     microphone through `getUserMedia` and the output through Web Audio. A
     workaround of a browser, such as its output clock and the alignment of
-    its microphone, stays inside it.
+    its microphone, stays inside it. It holds one microphone for an open
+    project page: the first use opens it, and every use shares it, the takes,
+    the tries, the level and the timing in the audio settings and a
+    calibration, until the page is hidden, the project closes or access is
+    lost; another input opens it anew. The browser shows the microphone in
+    use all that time. A fresh opening is ready only once the browser has
+    settled it: until then a take, a try or a calibration waits under a
+    visible state that the microphone is being prepared, and the song starts
+    after it. WebKit treats every fresh opening as a voice call for a few
+    seconds, whatever the page asks, and takes out most of what the
+    microphone hears, while a microphone that stays open is clean after
+    that; opened for each use, it would start every take inside that window
+    ([musetric/musetric#1870](https://github.com/musetric/musetric/issues/1870)).
   - **One protocol** between the page and either engine, written in
     `packages/engine`: commands in the order the page sends them; events,
     such as the acks of the transport and each turn of a loop; the playhead;
