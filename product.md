@@ -180,7 +180,9 @@ microphone the product may not use
   singer's own voice and the timing, which a calibration needs, shows while
   access is allowed. Otherwise one row stands in its place: the microphone
   is not allowed yet, with a button that asks the system, or there is no
-  access and who blocks it, with a button that opens the access box.
+  access and who blocks it, with a button that opens the access box. This
+  row is the microphone's part in that state, not a notice: it takes no more
+  room than the part it stands for and moves nothing else.
 - **A use while access is blocked opens the access box, and only it.** The
   uses are Record and a loop's try, a calibration, the singer's own voice
   and the choice of an input. The action does not start, and nothing of it
