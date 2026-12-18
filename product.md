@@ -111,9 +111,10 @@ code ([design.md](practices/design.md#domain-driven-design)).
     visible state that the microphone is being prepared, and the song starts
     after it. WebKit treats every fresh opening as a voice call for a few
     seconds, whatever the page asks, and takes out most of what the
-    microphone hears, while a microphone that stays open is clean after
-    that; opened for each use, it would start every take inside that window
-    ([musetric/musetric#1870](https://github.com/musetric/musetric/issues/1870)).
+    microphone hears; a microphone that stays open hears the song after that
+    window, while one opened for each use would start every take inside it
+    ([musetric/musetric#1870](https://github.com/musetric/musetric/issues/1870),
+    [musetric/musetric#1872](https://github.com/musetric/musetric/issues/1872)).
   - **One protocol** between the page and either engine, written in
     `packages/engine`: commands in the order the page sends them; events,
     such as the acks of the transport and each turn of a loop; the playhead;
