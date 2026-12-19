@@ -223,10 +223,12 @@ browser's, and `packages/measure` checks either through their one protocol
   metronome as they sounded, a lead turned down in the middle included.
 - **The host takes the song out after it saves the take.** The take is
   saved as it was sung and shows at once, as any take: a Record, a seek or
-  another take never waits for the cleaning. In the background, per frequency,
-  the host fits the path from what the speaker played to what the microphone
-  heard, learns it where the voice pauses or sounds under the song, follows it
-  as the phone moves, and subtracts it. Nothing is taken from the voice itself
+  another take never waits for the cleaning. In the background the host first
+  finds where the song it kept sits in what the microphone heard, so that a
+  song kept as much as 300 ms late or 50 ms early is still taken out. Then, per
+  frequency, it fits the path from what the speaker played to what the
+  microphone heard, learns it where the voice pauses or sounds under the song,
+  follows it as the phone moves, and subtracts it. Nothing is taken from the voice itself
   ([principles.md](principles.md)). The cleaning runs below the app's normal
   priority and, while the song plays or a take records, on at most half the
   cores, so that the sound and the views keep their time; with the player idle
