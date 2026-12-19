@@ -227,7 +227,10 @@ browser's, and `packages/measure` checks either through their one protocol
   the host fits the path from what the speaker played to what the microphone
   heard, learns it where the voice pauses or sounds under the song, follows it
   as the phone moves, and subtracts it. Nothing is taken from the voice itself
-  ([principles.md](principles.md)). Then the cleaned run takes the place of
+  ([principles.md](principles.md)). The cleaning runs below the app's normal
+  priority and, while the song plays or a take records, on at most half the
+  cores, so that the sound and the views keep their time; with the player idle
+  it takes every core but one. Then the cleaned run takes the place of
   the run as it was sung, and the take's waves and spectrogram follow. A part
   that a later take covered in the meantime keeps the later take; an undone
   take is cleaned as well, so a redo brings it back cleaned. The pieces of the
