@@ -275,6 +275,24 @@ browser's, and `packages/measure` checks either through their one protocol
   tells the two apart; with the path of an earlier run on the same phone about
   26 dB of it goes there as well. On an iPhone, an iPad and a Mac it is not
   measured yet.
+- **The voice alone, by a button.** What the cleaning leaves of the song can
+  still be heard. Beside Undo and Redo a button keeps only the voice of the
+  last take in the recording, once that take was sung on the speaker and each
+  of its runs is cleaned. The host runs the song's vocal model on the cleaned
+  run: the voice is the model's lead and backing, at the take's rate and
+  length, and silent where the microphone lost the take. The voice takes the
+  place of the cleaned run in the pieces, and the cleaned run is kept beside
+  it, so the same button brings the cleaned take back; a voice once separated
+  is kept, and the next switch runs no model. The switch is not an edit: Undo
+  and Redo act on the whole take as it shows, so a take undone with its voice
+  comes back with it. The model may colour the voice, which is why the
+  cleaned take stays one press away. A separation waits for the cleaning's
+  turn and takes the executor in turn with the analysis of songs; while it
+  works the button shows it, and when it fails the take stays as it was and
+  the page says so. On a laptop the research took 24 to 31 dB of the song out
+  with the cleaning and the model together, and on an Android phone the model
+  added 1 to 2 dB to the cleaning
+  ([#1897](https://github.com/musetric/musetric/issues/1897)).
 - **Only the native engine does it**, since only it keeps what it played. The
   browser engine records the song in the microphone as it hears it.
 - **A change of the volume during the take is followed.** The phone applies
