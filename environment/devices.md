@@ -59,6 +59,18 @@ for each task, as [practices/resources.md](../practices/resources.md) says.
   and input, their volume and mute. Headphones in a laptop's jack take the
   output, and a muted speaker leaves a calibration that hears nothing. The run
   sets what it needs and returns them afterwards.
+- **A stand records a microphone in the mode the app opens it.** A system's
+  default capture mode may carry the maker's call processing, which the app's
+  raw mode does not: on a laptop with Realtek audio the default mode of
+  Windows ran an echo canceller, a noise suppressor and beam forming, cut
+  everything over 8 kHz and added about 250 ms. A stand that recorded that
+  microphone in the default mode heard the laptop's own speakers about 3 dB
+  over the floor, with a delay that wandered; raw, as the app records, they
+  stood 4 to 15 dB over the room, with a delay steady to a tenth of a sample
+  ([#1897](https://github.com/musetric/musetric/issues/1897#issuecomment-7862085527)).
+  So a stand opens the microphone with the app's engine or with its exact
+  options, and reads which effects that mode carries before it trusts what it
+  hears.
 - **A recording's length is checked against its take before it is judged.**
   A capture that loses samples keeps every level and band. But it moves every
   moment after the first loss, so a judge that finds a sound in time reads the
