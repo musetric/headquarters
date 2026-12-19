@@ -141,7 +141,9 @@ code ([design.md](practices/design.md#domain-driven-design)).
     engine, which keeps beside each of its runs the song as the speaker played
     it; the host saves the take as it was sung, then takes that song out of
     the run with `musetric-dsp` in the background, and keeps the run as it was
-    sung beside the recording
+    sung beside the recording. A button runs the song's vocal model on the
+    last such take, and the take shows the voice it separates, or the cleaned
+    run again
     ([player.md](player.md#a-take-on-the-speaker)).
 - **The executor** (`packages/ai`) is a hidden page of the app that connects
   to the host by itself, so that a reload of the interface neither drops the
