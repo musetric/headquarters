@@ -176,8 +176,8 @@ browser's, and `packages/measure` checks either through their one protocol
   room and the voice on what is left. The step says it is measuring meanwhile.
   On a phone's takes, a voice from 10 dB under the song to 10 dB over it reads
   within about 1 dB of the same voice without the song, where the song left in
-  would hide the voice or raise its level by 2 to 3 dB. Today that is the
-  native engine on Android and on Windows. Elsewhere a built-in speaker with a
+  would hide the voice or raise its level by 2 to 3 dB. That is the native
+  engine on every system. In the browser engine a built-in speaker with a
   built-in microphone refuses the step before it starts, since the microphone
   hears the song louder than a voice; the level set in headphones still
   applies to takes on the speaker.
@@ -223,14 +223,20 @@ browser's, and `packages/measure` checks either through their one protocol
 
 - **A take sung on a device's own speaker into its own microphone has the song
   taken out** ([#1897](https://github.com/musetric/musetric/issues/1897)). The
-  native engine marks such a take when it starts: the song plays on an Android
-  phone's built-in speaker and the phone's own microphone records, or on a
-  Windows laptop's built-in speaker and its built-in microphone records.
-  Windows tells both by their endpoints: of the speaker's or the microphone's
-  form, on no USB, Bluetooth or software bus, with every jack of the connector
-  wired inside the device. A headphone jack, an audio interface and a maker's
-  software device are not built in, and the page's lists of devices read the
-  same kinds, so the page and the engine agree. A change of output or
+  native engine marks such a take when it starts: the song plays on the
+  built-in speaker of an Android phone, an iPhone or an iPad, a Windows laptop
+  or a Mac, and the same device's built-in microphone records. Windows tells
+  both by their endpoints: of the speaker's or the microphone's form, on no
+  USB, Bluetooth or software bus, with every jack of the connector wired
+  inside the device. macOS tells both by the device: on the built-in
+  transport, with the internal speaker or the internal microphone as its
+  source, so headphones in the Mac's own jack, which the same device plays
+  through, are not built in, and a move of the device to another source ends
+  the take. iOS tells both by the route: its Speaker port and its built-in
+  microphone; the receiver at the ear, headphones, Bluetooth, USB, AirPlay and
+  a car are not. A headphone jack, an audio interface and a maker's software
+  device are not built in, and the page's lists of devices read the same
+  kinds, so the page and the engine agree. A change of output or
   microphone ends a take, so one sung half on the speaker and half in
   headphones becomes two takes, and only the one on the speaker is marked.
   Beside each run of a marked take the engine keeps the song as the speaker
@@ -261,13 +267,14 @@ browser's, and `packages/measure` checks either through their one protocol
   recording hold the cleaned run, and the run as it was sung is kept beside
   them, so a cleaning that did not end, for example when the app was killed,
   runs again when the app starts.
-- **What is left.** On a phone the song falls about 19 dB, as far as the
-  noise of the room and the microphone; of what stands over that noise about
-  30 dB goes, with a voice anywhere from 10 dB under the song to 20 dB over
-  it. Under a voice that never pauses and copies the lead's own sound the
+- **What is left.** On an Android phone the song falls about 19 dB, as far
+  as the noise of the room and the microphone; of what stands over that noise
+  about 30 dB goes, with a voice anywhere from 10 dB under the song to 20 dB
+  over it. Under a voice that never pauses and copies the lead's own sound the
   song falls only 5 to 16 dB in the first run of a recording, since nothing
   tells the two apart; with the path of an earlier run on the same phone about
-  26 dB of it goes there as well.
+  26 dB of it goes there as well. On an iPhone, an iPad and a Mac it is not
+  measured yet.
 - **Only the native engine does it**, since only it keeps what it played. The
   browser engine records the song in the microphone as it hears it.
 - **A change of the volume during the take is followed.** The phone applies
@@ -284,9 +291,11 @@ browser's, and `packages/measure` checks either through their one protocol
   volume of the built-in speakers in decibels, silence where muted. A laptop's
   codec turns its volume in its hardware, so the change sounds at the frame
   the speaker plays when the system tells of it, within about 6 ms, some 40 ms
-  behind the frames written; the engine places it there. An engine that marks
-  a take on the speaker of another system follows that system's volume as
-  well: iOS's output volume and macOS's output volume. A take whose
+  behind the frames written; the engine places it there. On macOS the engine
+  follows the volume of the Mac's built-in output devices in decibels, silence
+  where muted. iOS's output volume is not followed yet: neither its curve nor
+  where a turn sounds is measured, so a turn of the volume during a take on an
+  iPhone or an iPad leaves more of the song in it. A take whose
   song reaches the microphone shows a notice for as long as it runs: keep the
   volume low. Both engines show it, since both record the song the microphone
   hears.
