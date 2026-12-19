@@ -210,6 +210,31 @@ browser's, and `packages/measure` checks either through their one protocol
   0 to 200 %. The louder the voice, the more often the song dips under its
   peaks, so the controls warn above +6 dB and above 100 %.
 
+## A take on the speaker
+
+- **A take sung on a phone's own speaker into its own microphone has the
+  song taken out** ([#1897](https://github.com/musetric/musetric/issues/1897)).
+  The native engine marks such a take when it starts: the song plays on an
+  Android phone's built-in speaker and the phone's own microphone records. A
+  change of output or microphone ends a take, so one sung half on the speaker
+  and half in headphones becomes two takes, and only the one on the speaker is
+  marked. Beside each run of a marked take the engine keeps the song as the
+  speaker played it, frame for frame: the mix, the tempo, the key and the
+  metronome as they sounded, a lead turned down in the middle included.
+- **The host takes the song out when it saves the take.** Per frequency it
+  fits the path from what the speaker played to what the microphone heard,
+  learns it where the voice pauses or sounds under the song, follows it as
+  the phone moves, and subtracts it. Nothing is taken from the voice itself
+  ([principles.md](principles.md)). The pieces of the recording hold the
+  cleaned run, and the run as it was sung is kept beside them.
+- **What is left.** On a phone the song falls about 19 dB, as far as the
+  noise of the room and the microphone; of what stands over that noise about
+  30 dB goes, with a voice anywhere from 10 dB under the song to 20 dB over
+  it. Under a voice that never pauses and copies the lead's own sound the
+  song falls only 5 to 16 dB, since nothing tells the two apart.
+- **Only the native engine does it**, since only it keeps what it played. The
+  browser engine records the song in the microphone as it hears it.
+
 ## Input comes before playback
 
 Any input of the user has a higher priority than playback. A finger and the
