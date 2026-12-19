@@ -167,11 +167,20 @@ browser's, and `packages/measure` checks either through their one protocol
   by it, in both engines and on every route: a peak over -1 dBFS is taken
   down at once and let go over 50 ms, never clipped.
 - **The step runs in both engines and on every platform, wherever the voice
-  can be told from the song.** Headphones of any kind allow it. A built-in
-  speaker with a built-in microphone refuses it before it starts, since the
-  microphone hears the song louder than a voice; the level set in headphones
-  still applies to takes on the speaker. Cancelling the song in the
-  microphone would lift that refusal.
+  can be told from the song.** Headphones of any kind allow it. On a phone's
+  own speaker with its own microphone, an engine that marks a take there takes
+  the song out of the step as well
+  ([#1897](https://github.com/musetric/musetric/issues/1897)): beside what the
+  microphone hears it keeps the song as the speaker played it, and when the
+  singing ends it takes the song out as it does from a take, then reads the
+  room and the voice on what is left. The step says it is measuring meanwhile.
+  On a phone's takes, a voice from 10 dB under the song to 10 dB over it reads
+  within about 1 dB of the same voice without the song, where the song left in
+  would hide the voice or raise its level by 2 to 3 dB. Today that is the
+  native engine on Android. Elsewhere a built-in speaker with a built-in
+  microphone refuses the step before it starts, since the microphone hears the
+  song louder than a voice; the level set in headphones still applies to takes
+  on the speaker.
 - **Everything that plays or judges the voice starts from that gain**: the
   take, the input level in the audio settings, with a mark where the usual
   singing reaches, and the voice in the headphones.
