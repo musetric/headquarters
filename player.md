@@ -237,9 +237,16 @@ browser's, and `packages/measure` checks either through their one protocol
   song kept as much as 300 ms late or 50 ms early is still taken out. Then, per
   frequency, it fits the path from what the speaker played to what the
   microphone heard, learns it where the voice pauses or sounds under the song,
-  follows it as the phone moves, and subtracts it. Nothing is taken from the voice itself
-  ([principles.md](principles.md)). The cleaning runs below the app's normal
-  priority and, while the song plays or a take records, on at most half the
+  follows it as the phone moves, and subtracts it. Nothing is taken from the
+  voice itself ([principles.md](principles.md)). The fit starts from the path
+  the host kept from the last run it cleaned in the recording, turned to where
+  the song sits now, so that a voice that never leaves the song alone does not
+  hide the path. A first fit without it checks it, part by part: where the
+  song through the kept path differs from what that fit found, as it does
+  through the path of another device, that part is cleaned as if there were
+  none. Each cleaned run leaves its path beside the recording for the next.
+  The cleaning runs below the app's normal priority and, while the song plays
+  or a take records, on at most half the
   cores, so that the sound and the views keep their time; with the player idle
   it takes every core but one. Then the cleaned run takes the place of
   the run as it was sung, and the take's waves and spectrogram follow. A part
@@ -252,7 +259,9 @@ browser's, and `packages/measure` checks either through their one protocol
   noise of the room and the microphone; of what stands over that noise about
   30 dB goes, with a voice anywhere from 10 dB under the song to 20 dB over
   it. Under a voice that never pauses and copies the lead's own sound the
-  song falls only 5 to 16 dB, since nothing tells the two apart.
+  song falls only 5 to 16 dB in the first run of a recording, since nothing
+  tells the two apart; with the path of an earlier run on the same phone about
+  26 dB of it goes there as well.
 - **Only the native engine does it**, since only it keeps what it played. The
   browser engine records the song in the microphone as it hears it.
 - **A change of the volume during the take is followed.** The phone applies
