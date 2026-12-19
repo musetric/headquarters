@@ -152,16 +152,20 @@ browser's, and `packages/measure` checks either through their one protocol
   at -14 LUFS. Fewer than 3 s sung changes nothing; a voice less than 20 dB
   over the room is kept, and the step says the room will be heard in the
   takes. The gain stays within -20 to +45 dB and is kept per microphone on
-  the device. A microphone not set yet records at 0 dB, or at +25 dB when it
-  is an Android phone's own, and the audio settings say it is not set;
-  nothing asks before the user does.
+  the device. A microphone not set yet records at 0 dB, or at +18 dB when it
+  is an Android phone's own, about where ordinary singing into a phone sets
+  it, so that the peaks of ordinary singing stay under the take's full scale;
+  the audio settings say it is not set, and nothing asks before the user
+  does.
 - **Quiet and loud singing land at the same level.** A singer who sets the
   level singing quietly hears quiet singing at the take's level, and one who
   sets it singing fully hears full singing there; a singer who switches sets
   it again. Inside a take the gain is one number, so the dynamics stay as
   sung ([principles.md](principles.md)). A take is written 12 dB under its
   level and sounds 12 dB up, so singing up to about 10 dB louder than set
-  never reaches the take's clamp at full scale.
+  never reaches the take's limiter. Louder singing is held under full scale
+  by it, in both engines and on every route: a peak over -1 dBFS is taken
+  down at once and let go over 50 ms, never clipped.
 - **The step runs in both engines and on every platform, wherever the voice
   can be told from the song.** Headphones of any kind allow it. A built-in
   speaker with a built-in microphone refuses it before it starts, since the
