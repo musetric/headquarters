@@ -167,7 +167,7 @@ browser's, and `packages/measure` checks either through their one protocol
   by it, in both engines and on every route: a peak over -1 dBFS is taken
   down at once and let go over 50 ms, never clipped.
 - **The step runs in both engines and on every platform, wherever the voice
-  can be told from the song.** Headphones of any kind allow it. On a phone's
+  can be told from the song.** Headphones of any kind allow it. On a device's
   own speaker with its own microphone, an engine that marks a take there takes
   the song out of the step as well
   ([#1897](https://github.com/musetric/musetric/issues/1897)): beside what the
@@ -177,10 +177,10 @@ browser's, and `packages/measure` checks either through their one protocol
   On a phone's takes, a voice from 10 dB under the song to 10 dB over it reads
   within about 1 dB of the same voice without the song, where the song left in
   would hide the voice or raise its level by 2 to 3 dB. Today that is the
-  native engine on Android. Elsewhere a built-in speaker with a built-in
-  microphone refuses the step before it starts, since the microphone hears the
-  song louder than a voice; the level set in headphones still applies to takes
-  on the speaker.
+  native engine on Android and on Windows. Elsewhere a built-in speaker with a
+  built-in microphone refuses the step before it starts, since the microphone
+  hears the song louder than a voice; the level set in headphones still
+  applies to takes on the speaker.
 - **Everything that plays or judges the voice starts from that gain**: the
   take, the input level in the audio settings, with a mark where the usual
   singing reaches, and the voice in the headphones.
@@ -221,15 +221,21 @@ browser's, and `packages/measure` checks either through their one protocol
 
 ## A take on the speaker
 
-- **A take sung on a phone's own speaker into its own microphone has the
-  song taken out** ([#1897](https://github.com/musetric/musetric/issues/1897)).
-  The native engine marks such a take when it starts: the song plays on an
-  Android phone's built-in speaker and the phone's own microphone records. A
-  change of output or microphone ends a take, so one sung half on the speaker
-  and half in headphones becomes two takes, and only the one on the speaker is
-  marked. Beside each run of a marked take the engine keeps the song as the
-  speaker played it, frame for frame: the mix, the tempo, the key and the
-  metronome as they sounded, a lead turned down in the middle included.
+- **A take sung on a device's own speaker into its own microphone has the song
+  taken out** ([#1897](https://github.com/musetric/musetric/issues/1897)). The
+  native engine marks such a take when it starts: the song plays on an Android
+  phone's built-in speaker and the phone's own microphone records, or on a
+  Windows laptop's built-in speaker and its built-in microphone records.
+  Windows tells both by their endpoints: of the speaker's or the microphone's
+  form, on no USB, Bluetooth or software bus, with every jack of the connector
+  wired inside the device. A headphone jack, an audio interface and a maker's
+  software device are not built in, and the page's lists of devices read the
+  same kinds, so the page and the engine agree. A change of output or
+  microphone ends a take, so one sung half on the speaker and half in
+  headphones becomes two takes, and only the one on the speaker is marked.
+  Beside each run of a marked take the engine keeps the song as the speaker
+  played it, frame for frame: the mix, the tempo, the key and the metronome as
+  they sounded, a lead turned down in the middle included.
 - **The host takes the song out after it saves the take.** The take is
   saved as it was sung and shows at once, as any take: a Record, a seek or
   another take never waits for the cleaning. In the background the host first
@@ -274,9 +280,13 @@ browser's, and `packages/measure` checks either through their one protocol
   mixer, so the engine places the change at a fixed lead over the frames it has
   written when it hears of it, within about 10 ms of where it sounds. The
   calibration page shows the volume from the same news of the system, the
-  moment a button is pressed. An engine that marks a take on the speaker of
-  another system follows that system's volume as well: iOS's output volume,
-  Windows' endpoint volume in decibels and macOS's output volume. A take whose
+  moment a button is pressed. On Windows the engine follows the endpoint
+  volume of the built-in speakers in decibels, silence where muted. A laptop's
+  codec turns its volume in its hardware, so the change sounds at the frame
+  the speaker plays when the system tells of it, within about 6 ms, some 40 ms
+  behind the frames written; the engine places it there. An engine that marks
+  a take on the speaker of another system follows that system's volume as
+  well: iOS's output volume and macOS's output volume. A take whose
   song reaches the microphone shows a notice for as long as it runs: keep the
   volume low. Both engines show it, since both record the song the microphone
   hears.

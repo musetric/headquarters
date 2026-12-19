@@ -136,12 +136,12 @@ code ([design.md](practices/design.md#domain-driven-design)).
     The apps on Windows and macOS have that engine and still play no voice,
     since it would come too late there
     ([player.md](player.md#the-singers-own-voice)).
-  - **A take on the speaker**, sung on a phone's own speaker into its own
-    microphone, is marked by the native engine, which keeps beside each of
-    its runs the song as the speaker played it; the host saves the take as
-    it was sung, then takes that song out of the run with `musetric-dsp` in
-    the background, and keeps the run as it was sung beside the recording
-    ([player.md](player.md#a-take-on-the-speaker)).
+  - **A take on the speaker**, sung on a phone's or a Windows laptop's own
+    speaker into its own microphone, is marked by the native engine, which
+    keeps beside each of its runs the song as the speaker played it; the host
+    saves the take as it was sung, then takes that song out of the run with
+    `musetric-dsp` in the background, and keeps the run as it was sung beside
+    the recording ([player.md](player.md#a-take-on-the-speaker)).
 - **The executor** (`packages/ai`) is a hidden page of the app that connects
   to the host by itself, so that a reload of the interface neither drops the
   running step nor loads its model again. Every model runs in it, through
