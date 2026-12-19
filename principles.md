@@ -34,6 +34,11 @@ principle, never by an exception to it.
   it, and neither gets quieter because the other plays; only an instant whose
   sum would pass full scale is held under it, all of the sound alike. Only a
   feature made to change the singing changes it, and says so.
+- **The microphone is recorded as it hears.** The product never asks a
+  platform for a call's mode or for processing made for calls, such as echo
+  cancellation, noise suppression or an automatic gain: they cut and colour
+  the voice. What the song leaves in the microphone, the product learns to
+  take out by itself, from what it played.
 - **The device stays the user's.** The product works within what the device
   can give and leaves it usable while it works.
 - **A notice lies over the content.** A warning, a success or an error is a
