@@ -163,7 +163,9 @@ browser's, and `packages/measure` checks either through their one protocol
   it again. Inside a take the gain is one number, so the dynamics stay as
   sung ([principles.md](principles.md)). A take is written 12 dB under its
   level and sounds 12 dB up, so singing up to about 10 dB louder than set
-  never reaches the take's clamp at full scale.
+  never reaches the take's limiter. Louder singing is held under full scale
+  by it, in both engines and on every route: a peak over -1 dBFS is taken
+  down at once and let go over 50 ms, never clipped.
 - **The step runs in both engines and on every platform, wherever the voice
   can be told from the song.** Headphones of any kind allow it. A built-in
   speaker with a built-in microphone refuses it before it starts, since the
