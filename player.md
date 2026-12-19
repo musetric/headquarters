@@ -139,6 +139,39 @@ browser's, and `packages/measure` checks either through their one protocol
   is over. For now a project has one writer, as if one user worked in it at a
   time; several at once wait for a case that needs them.
 
+## The voice's level
+
+- **The voice level is how loud a singer usually sings into one microphone,
+  found once by singing**
+  ([#1886](https://github.com/musetric/musetric/issues/1886)). "Set your
+  voice level" plays the song from the cursor, hears the room for 1.5 s
+  while the singer stays silent, then 8 s of singing as the singer means to
+  sing. The blocks of 100 ms that stand at least 12 dB over the room count as
+  sung, and their loudness sets the gain of that microphone so that the
+  singing lands at -16.5 LUFS, where a song's own singer sits against a song
+  at -14 LUFS. Fewer than 3 s sung changes nothing; a voice less than 20 dB
+  over the room is kept, and the step says the room will be heard in the
+  takes. The gain stays within -20 to +45 dB and is kept per microphone on
+  the device. A microphone not set yet records at 0 dB, or at +25 dB when it
+  is an Android phone's own, and the audio settings say it is not set;
+  nothing asks before the user does.
+- **Quiet and loud singing land at the same level.** A singer who sets the
+  level singing quietly hears quiet singing at the take's level, and one who
+  sets it singing fully hears full singing there; a singer who switches sets
+  it again. Inside a take the gain is one number, so the dynamics stay as
+  sung ([principles.md](principles.md)). A take is written 12 dB under its
+  level and sounds 12 dB up, so singing up to about 10 dB louder than set
+  never reaches the take's clamp at full scale.
+- **The step runs in both engines and on every platform, wherever the voice
+  can be told from the song.** Headphones of any kind allow it. A built-in
+  speaker with a built-in microphone refuses it before it starts, since the
+  microphone hears the song louder than a voice; the level set in headphones
+  still applies to takes on the speaker. Cancelling the song in the
+  microphone would lift that refusal.
+- **Everything that plays or judges the voice starts from that gain**: the
+  take, the input level in the audio settings, with a mark where the usual
+  singing reaches, and the voice in the headphones.
+
 ## The singer's own voice
 
 - **The voice in the headphones** is in the apps on Android and iOS. It is
@@ -167,6 +200,11 @@ browser's, and `packages/measure` checks either through their one protocol
   says so ([#1496](https://github.com/musetric/musetric/issues/1496)).
 - **Only the native engine monitors**, since only it hears the microphone and
   plays in one callback; the browser says plainly that it cannot.
+- **The voice in the headphones holds the take's level**
+  ([The voice's level](#the-voices-level)), raised by a boost the singer
+  sets from 0 to +18 dB, +6 dB at first, and by "Your voice" in the mix,
+  0 to 200 %. The louder the voice, the more often the song dips under its
+  peaks, so the controls warn above +6 dB and above 100 %.
 
 ## Input comes before playback
 

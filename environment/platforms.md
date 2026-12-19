@@ -66,7 +66,10 @@ updates the project does not control.
   headphones needed a gain of about 8 to be heard
   ([#1496](https://github.com/musetric/musetric/issues/1496#issuecomment-7536755854)).
   Whatever plays the microphone back or judges it by its level gives it gain,
-  rather than expecting a voice near full scale.
+  rather than expecting a voice near full scale. Quiet singing on that phone
+  reads about -45 to -55 dBFS against a room at -70 to -73 dBFS, so a voice is
+  told from the room by how far it stands over the room's floor, never by an
+  absolute level ([#1886](https://github.com/musetric/musetric/issues/1886)).
 - **A touch stays with the element it started on.** Replace or remove that
   element while the finger is down, as re-rendering a line in another component
   does, and its `touchmove` no longer reaches the page: nothing can call
