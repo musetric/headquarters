@@ -294,24 +294,25 @@ browser's, and `packages/measure` checks either through their one protocol
   stay beside the take for as long as the run as sung does. The model may
   colour the voice, which is why the cleaned take stays one press away.
 - **A separation takes the executor in turn with the analysis of songs.** It
-  fetches the model first, and two that need one model file fetch it once.
-  Then it separates every run of the take in one turn and reloads the
-  executor once, after the last run. It keeps the voice of each run as soon
-  as it has it and shows the take's voice once every run has one, so a
-  separation that fails keeps what it did and the next press separates only
-  the rest. It waits for a lost executor to come back, and fails when it
-  makes no progress for ten minutes, as an analysis step does; an analysis
-  step waiting for its turn is not counted as stuck. A job the host gives up,
-  a stuck one or one a pause cancels, gets the executor's page reloaded
-  before the host closes it, so the job stops and its memory is freed; a
-  pause of the processing otherwise waits for a running separation to end
-  before it reloads the executor. A separation never holds back the cleaning
-  of a new take, and its work on the host runs below normal priority. While
-  it works the button shows it; when it fails, or a run it needs is missing
-  from storage, the take stays as it was and the page says so. On a laptop
-  the research took 24 to 31 dB of the song out with the cleaning and the
-  model together, and on an Android phone the model added 1 to 2 dB to the
-  cleaning
+  fetches the model first, and two that need one model file fetch it once: the
+  one that waits shows how far the other has got, so an analysis step waiting
+  for the file is not counted as stuck. Then it separates every run of the take
+  in one turn and reloads the executor once, after the last run. It keeps the
+  voice of each run as soon as it has it and shows the take's voice once every
+  run has one, so a separation that fails keeps what it did and the next press
+  separates only the rest. It waits for a lost executor to come back, and fails
+  when it makes no progress for ten minutes, as an analysis step does; an
+  analysis step waiting for its turn is not counted as stuck. A job the host
+  gives up, a stuck one, one a pause cancels or one whose unit the host
+  refuses, gets the executor's page reloaded before the host closes it, so the
+  job stops and its memory is freed; a pause of the processing otherwise waits
+  for a running separation to end before it reloads the executor. A separation
+  never holds back the cleaning of a new take, and its work on the host runs
+  below normal priority. While it works the button shows it; when it fails, or
+  a run it needs is missing from storage, the take stays as it was and the page
+  says so. On a laptop the research took 24 to 31 dB of the song out with the
+  cleaning and the model together, and on an Android phone the model added 1 to
+  2 dB to the cleaning
   ([#1897](https://github.com/musetric/musetric/issues/1897)).
 - **Only the native engine does it**, since only it keeps what it played. The
   browser engine records the song in the microphone as it hears it.
