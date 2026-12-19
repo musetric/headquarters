@@ -244,13 +244,22 @@ browser's, and `packages/measure` checks either through their one protocol
   song falls only 5 to 16 dB, since nothing tells the two apart.
 - **Only the native engine does it**, since only it keeps what it played. The
   browser engine records the song in the microphone as it hears it.
-- **The volume stays as it is during the take.** The phone applies its
-  volume after the engine, so the song the engine keeps does not hold a change
-  made while the song plays: the fit cannot tell it from the voice, and more
-  of the song stays in the take. A take whose song reaches the microphone
-  shows a notice for as long as it runs: keep the volume low, and don't change
-  it during the take. Both engines show it, since both record the song the
-  microphone hears.
+- **A change of the volume during the take is followed.** The phone applies
+  its volume after the engine, and the fit cannot tell a step of the song from
+  the voice. So on Android the engine hears of each change of the media volume
+  from the system, reads its level in decibels on the output it plays on, and
+  turns the song it keeps beside the take by that gain, from the frame where
+  the speaker sounds it, over a ramp as short as the system's. The system tells
+  of a change some 40 ms before the speaker sounds it, on the next cycle of its
+  mixer, so the engine places the change at a fixed lead over the frames it has
+  written when it hears of it, within about 10 ms of where it sounds. The
+  calibration page shows the volume from the same news of the system, the
+  moment a button is pressed. An engine that marks a take on the speaker of
+  another system follows that system's volume as well: iOS's output volume,
+  Windows' endpoint volume in decibels and macOS's output volume. A take whose
+  song reaches the microphone shows a notice for as long as it runs: keep the
+  volume low. Both engines show it, since both record the song the microphone
+  hears.
 
 ## Input comes before playback
 
