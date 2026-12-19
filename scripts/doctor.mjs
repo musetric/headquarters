@@ -216,6 +216,22 @@ const checks = [
   { profile: 'core', name: 'cargo-about', check: binaryCheck('cargo-about', 'CARGO_ABOUT_VERSION', rustQuality) },
   {
     profile: 'core',
+    name: 'cargo-nextest',
+    check: () => {
+      const pin = readPin(rustQuality, /cargo-nextest@(\S+)/);
+      if (pin === undefined) {
+        return warn('musetric is not cloned, so the version its CI pins is unknown');
+      }
+      const result = run('cargo', ['nextest', '--version']);
+      if (!result.ok) {
+        return fail(`cargo-nextest is not on PATH: install its standalone release ${pin}`);
+      }
+      const version = /cargo-nextest (\S+)/.exec(result.firstLine)?.[1];
+      return version === pin ? pass(result.firstLine) : fail(`cargo-nextest ${version}, musetric's CI installs ${pin}`);
+    },
+  },
+  {
+    profile: 'core',
     name: 'wasm-bindgen',
     check: () => {
       const pin = readPin(
