@@ -234,6 +234,13 @@ browser's, and `packages/measure` checks either through their one protocol
   song falls only 5 to 16 dB, since nothing tells the two apart.
 - **Only the native engine does it**, since only it keeps what it played. The
   browser engine records the song in the microphone as it hears it.
+- **The volume stays as it is during the take.** The phone applies its
+  volume after the engine, so the song the engine keeps does not hold a change
+  made while the song plays: the fit cannot tell it from the voice, and more
+  of the song stays in the take. A take whose song reaches the microphone
+  shows a notice for as long as it runs: keep the volume low, and don't change
+  it during the take. Both engines show it, since both record the song the
+  microphone hears.
 
 ## Input comes before playback
 
