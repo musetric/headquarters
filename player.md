@@ -152,9 +152,11 @@ browser's, and `packages/measure` checks either through their one protocol
   at -14 LUFS. Fewer than 3 s sung changes nothing; a voice less than 20 dB
   over the room is kept, and the step says the room will be heard in the
   takes. The gain stays within -20 to +45 dB and is kept per microphone on
-  the device. A microphone not set yet records at 0 dB, or at +25 dB when it
-  is an Android phone's own, and the audio settings say it is not set;
-  nothing asks before the user does.
+  the device. A microphone not set yet records at 0 dB, or at +18 dB when it
+  is an Android phone's own, about where ordinary singing into a phone sets
+  it, so that the peaks of ordinary singing stay under the take's full scale;
+  the audio settings say it is not set, and nothing asks before the user
+  does.
 - **Quiet and loud singing land at the same level.** A singer who sets the
   level singing quietly hears quiet singing at the take's level, and one who
   sets it singing fully hears full singing there; a singer who switches sets
