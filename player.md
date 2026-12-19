@@ -285,7 +285,9 @@ browser's, and `packages/measure` checks either through their one protocol
   it, so the same button brings the cleaned take back; a voice once separated
   is kept, and the next switch runs no model. The switch is not an edit: Undo
   and Redo act on the whole take as it shows, so a take undone with its voice
-  comes back with it. The model may colour the voice, which is why the
+  comes back with it. Once the next take is recorded, this one keeps the form
+  it shows and the button moves on to the new take. The cleaned run and the
+  voice stay beside the take for as long as the run as sung does. The model may colour the voice, which is why the
   cleaned take stays one press away. A separation waits for the cleaning's
   turn and takes the executor in turn with the analysis of songs; while it
   works the button shows it, and when it fails the take stays as it was and
