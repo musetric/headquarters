@@ -331,10 +331,13 @@ browser's, and `packages/measure` checks either through their one protocol
   codec turns its volume in its hardware, so the change sounds at the frame
   the speaker plays when the system tells of it, within about 6 ms, some 40 ms
   behind the frames written; the engine places it there. On macOS the engine
-  follows the volume of the Mac's built-in output devices in decibels, silence
-  where muted. iOS's output volume is not followed yet: neither its curve nor
-  where a turn sounds is measured, so a turn of the volume during a take on an
-  iPhone or an iPad leaves more of the song in it. A take whose
+  must follow the volume of each built-in output in decibels, with silence
+  when muted. To apply a change to the song it keeps, the engine needs both
+  the level the app reads and the frame at which the speaker changes volume.
+  That frame is still unknown on macOS and iOS, as is the volume curve in
+  decibels on iOS ([#1897](https://github.com/musetric/musetric/issues/1897)).
+  Changing the volume during a take on a Mac, an iPhone or an iPad can
+  therefore leave more of the song in it. A take whose
   song reaches the microphone shows a notice for as long as it runs: keep the
   volume low. Both engines show it, since both record the song the microphone
   hears.
