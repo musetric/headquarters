@@ -275,45 +275,6 @@ browser's, and `packages/measure` checks either through their one protocol
   tells the two apart; with the path of an earlier run on the same phone about
   26 dB of it goes there as well. On an iPhone, an iPad and a Mac it is not
   measured yet.
-- **The voice alone, by a button.** What the cleaning leaves of the song can
-  still be heard. Beside Undo and Redo a button keeps only the voice of the
-  last take in the recording, once that take was sung on the speaker and each
-  of its runs is cleaned. A take cleaned by an earlier version, which did not
-  keep the cleaned run, offers no button. The host runs the song's vocal model
-  on the cleaned run: the voice is the model's lead and backing, at the take's
-  rate and length, and silent where the microphone lost the take. The voice
-  takes the place of the cleaned run in the pieces at the frames where the run
-  lies in them, or, in a piece the runs kept beside the take do not plan, where
-  its sound is found. The cleaned run is kept beside it, so the same button
-  brings the cleaned take back; a voice once separated is kept, and the next
-  switch runs no model. The switch is not an edit: Undo and Redo act on the
-  whole take as it shows, so a take undone with its voice comes back with it,
-  and a switch asked before an Undo still ends, so Redo brings the take back
-  with its voice. Once the next take is recorded, this one keeps the form it
-  shows and the button moves on to the new take. The cleaned run and the voice
-  stay beside the take for as long as the run as sung does. The model may
-  colour the voice, which is why the cleaned take stays one press away.
-- **A separation takes the executor in turn with the analysis of songs.** It
-  fetches the model first, and two that need one model file fetch it once: the
-  one that waits shows how far the other has got, so an analysis step waiting
-  for the file is not counted as stuck. Then it separates every run of the take
-  in one turn and reloads the executor once, after the last run. It keeps the
-  voice of each run as soon as it has it and shows the take's voice once every
-  run has one, so a separation that fails keeps what it did and the next press
-  separates only the rest. It waits for a lost executor to come back, and fails
-  when it makes no progress for ten minutes, as an analysis step does; an
-  analysis step waiting for its turn is not counted as stuck. A job the host
-  gives up, a stuck one, one a pause cancels or one whose unit the host
-  refuses, gets the executor's page reloaded before the host closes it, so the
-  job stops and its memory is freed; a pause of the processing otherwise waits
-  for a running separation to end before it reloads the executor. A separation
-  never holds back the cleaning of a new take, and its work on the host runs
-  below normal priority. While it works the button shows it; when it fails, or
-  a run it needs is missing from storage, the take stays as it was and the page
-  says so. On a laptop the research took 24 to 31 dB of the song out with the
-  cleaning and the model together, and on an Android phone the model added 1 to
-  2 dB to the cleaning
-  ([#1897](https://github.com/musetric/musetric/issues/1897)).
 - **Only the native engine does it**, since only it keeps what it played. The
   browser engine records the song in the microphone as it hears it.
 - **A change of the volume during the take is followed.** The phone applies
