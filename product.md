@@ -94,8 +94,9 @@ code ([design.md](practices/design.md#domain-driven-design)).
     audio thread of the platform's output, with the microphone read in the same
     callback: AAudio on Android, Core Audio on macOS and iOS, WASAPI on
     Windows. It runs in the app's process beside the host, reads the pages of
-    the song from it and writes a take straight into it, so no sound passes
-    through the WebView and a take outlives a page that hangs or is gone.
+    the song from it and writes a take straight into it, so project playback
+    and recording do not pass through the WebView and a take outlives a page
+    that hangs or is gone.
   - **The browser engine**, in a browser and in the Linux app, which has no
     native engine: the same core built to WebAssembly in an AudioWorklet, the
     microphone through `getUserMedia` and the output through Web Audio. A
@@ -128,6 +129,10 @@ code ([design.md](practices/design.md#domain-driven-design)).
     once per screen frame. The page asks the engine what it supports, never
     the platform, and `packages/measure` measures either engine through it
     ([musetric/musetric#1491](https://github.com/musetric/musetric/issues/1491)).
+    Before a project exists, the page previews the selected file through its
+    own audio element; that preview is separate from project playback. Where
+    the page presents the system's media card, a silent audio element may keep
+    the card available; it carries no project sound.
   - **Monitoring**, the singer's own voice in the headphones while they sing,
     is in the apps on Android and iOS alone. Only the native engine can do it,
     since it hears the microphone and plays in one callback; the browser
