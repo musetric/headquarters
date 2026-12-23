@@ -214,10 +214,14 @@ browser's, and `packages/measure` checks either through their one protocol
 - **Only the native engine monitors**, since only it hears the microphone and
   plays in one callback; the browser says plainly that it cannot.
 - **The voice in the headphones holds the take's level**
-  ([The voice's level](#the-voices-level)), raised by a boost the singer
-  sets from 0 to +18 dB, +6 dB at first, and by "Your voice" in the mix,
-  0 to 200 %. The louder the voice, the more often the song dips under its
-  peaks, so the controls warn above +6 dB and above 100 %.
+  ([The voice's level](#the-voices-level)) and has one volume, "Your voice"
+  in the mix, 0 to 150 %. 100 % is 9 dB over the take's level: there a singer
+  hears themselves well over the song, as was found by ear on a phone with
+  wired headphones. 150 % is 3.5 dB more. At full scale the engine lowers the
+  song and the voice together, and the louder the voice, the more often this
+  happens. So over 100 % the volume mostly gives more of the voice than of the
+  song, and its bar warns there
+  ([#2036](https://github.com/musetric/musetric/issues/2036)).
 
 ## A take on the speaker
 
