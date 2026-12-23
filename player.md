@@ -396,7 +396,10 @@ moves it
   a control: a drag of it moves the edge, at least 1 s from the other,
   scrolls the view when it nears the side of the screen, and plays a second
   at the edge when let go
-  ([#1051](https://github.com/musetric/musetric/issues/1051)). **A tap in the
+  ([#1051](https://github.com/musetric/musetric/issues/1051)). The cursor line
+  often lies on the first edge, and there **a press on the handle is the
+  edge's** from its start to its end, by the mouse and by a finger that moves at
+  once or rests first; above the handle the line is the cursor's. **A tap in the
   dark beside the loop is a command**: it takes the loop to the line before or
   after, or by its own length in a song with no lyrics. The loop and the view
   glide there together over 0.5 s: the edges stand still on the screen, and the
