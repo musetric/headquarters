@@ -434,14 +434,28 @@ moves it
 
 ### The volume of a track
 
+- **100 % is the track as it is, and the bar goes on to 150 %**, for a voice
+  that is too quiet in the song
+  ([#2034](https://github.com/musetric/musetric/issues/2034)). Up to 100 % on
+  every track nothing touches the sound, bit for bit. While any track stands
+  over it, the player holds the whole mix under full scale.
+- **Nobody goes over 100 % by chance.** Every bar has a stop at 100 %, and the
+  place of the press decides what it does. A drag from the part up to 100 %
+  ends there. A volume that already stands over 100 % follows such a drag
+  freely until it first comes down to 100 %, and then the stop holds. A drag
+  from the part over 100 %, the yellow one, has no stop. The arrow keys stop
+  once at 100 %, and a held key stays there.
+- **The stop answers.** Each push against it flashes its mark, and the second
+  one lights the yellow part and says to drag it.
 - **On the tracks a drag sets it and a tap turns it off and on**, by a finger
-  and the mouse alike. The volume moves twice as fast as the drag, at the same
-  rate along the whole bar, so a drag over half the bar takes it from silence
-  to full. A tap takes it to silence, and the next one brings back the last
-  volume set; a press that moved is a drag and never does.
+  and the mouse alike. The volume follows the mouse one to one, a pixel for a
+  percent, and moves twice as far as a finger, which has less room. A tap
+  takes it to silence, and the next one brings back the last volume set; a
+  press that moved is a drag and never does.
 - **In the mixer it is under the finger**, as the tempo and the key are
   chosen: a press sets the volume where it lands, and a drag carries it with
-  the finger ([#1667](https://github.com/musetric/musetric/issues/1667)).
+  the finger ([#1667](https://github.com/musetric/musetric/issues/1667)). A
+  press on the knob takes the knob, and the volume does not jump.
 
 ## Seeks and waits
 
