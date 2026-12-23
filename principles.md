@@ -45,6 +45,8 @@ principle, never by an exception to it.
   notice over the page, as a notification is; it never takes room in the
   layout or moves what the user works with. A notice of what happened to the
   song or a take, such as a take that the microphone ended, goes away at the
-  next Play or Record, as it does when it is closed.
+  next Play or Record, as it does when it is closed. One notice
+  is seen at a time: what stops the app or the take comes first, advice comes
+  last, and the next notice waits until the one before it is gone.
 - **Clear without explanation.** What the product does, and what a change
   does to what the user made, is clear from what the user sees and hears.
