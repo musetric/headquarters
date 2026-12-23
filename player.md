@@ -442,13 +442,25 @@ moves it
 - **A wait for missing audio shows nothing**: every view stands still at the
   target until the sound starts.
 - **A missing piece of audio never moves the position**, and inside a loop a
-  seek stays within it
+  seek of the user stays within it
   ([#1051](https://github.com/musetric/musetric/issues/1051)).
 
 ## Loops, tempo and the screen
 
 - **Opening a loop** over a line sets the song to the loop's start, as the
   owner intends.
+- **A try begins with a count.** Record in a loop takes the song to a run-up
+  of whole beats before the moment to sing, the fewest that last 3 s as they
+  are heard; the beats that a song has not begun with yet pass in silence. The
+  moment to sing is the first word of the loop, or the loop's start when that
+  word comes more than 1 s after it, and the try is written from the loop's
+  start. A press on the picture, the microphone or Stop takes the count back
+  and leaves the song at the loop's start; any other seek takes it back and
+  goes where it was asked to
+  ([#2032](https://github.com/musetric/musetric/issues/2032)).
+- **A Stop after the last word of the loop keeps the try**, and before it
+  drops the try
+  ([#2028](https://github.com/musetric/musetric/issues/2028)).
 - **A loop's turn** wraps the cursor to the loop's start with no step back and
   nothing shown past its end, and the sound crosses from the loop's end to its
   start over 31 ms, at equal power, as the owner chose by ear
