@@ -376,12 +376,22 @@ moves it
 ([#1421](https://github.com/musetric/musetric/issues/1421)).
 
 - **A drag moves the picture**: along time it moves the song under the line,
-  across it moves the pitches, and a flick goes on with inertia.
+  across it looks aside at higher or lower pitches, and a flick goes on with
+  inertia.
+- **One finger looks aside, two fingers choose.** A finger drifts by chance
+  and two do not. So a drag across the pitches comes back 5 s after the user's
+  last touch, while the song plays or records, as the lyrics do, and at once
+  by "Back to the voice" in Notes. A seek brings it back too, and a stopped
+  song moves nothing by itself
+  ([#2021](https://github.com/musetric/musetric/issues/2021)).
 - **A tap or a click seeks nowhere.** It stops the song while it presses, and
   the song plays on from where it stood.
 - **A pinch zooms**: time around the cursor line, so the moment under the line
   stays, and pitch around the fingers. With the mouse, a drag with Shift
   zooms.
+- **A zoom of the pitches is the user's choice and stays while the song is
+  open**, over a pause, a seek, another view and a loop. In Spectrum the part
+  chosen stands still, and a drag across the pitches moves it for good.
 - **The wheel is a command**: Shift and the wheel zoom time around the cursor
   line, Ctrl and the wheel zoom pitch around the pointer, and the song neither
   stops nor seeks.
