@@ -30,6 +30,11 @@ browser's, and `packages/measure` checks either through their one protocol
   about 0.4 s, cannot be changed, so the picture waits for the sound instead
   of running ahead of it. After a calibration the cursor is within 5 ms of
   what is heard ([#1072](https://github.com/musetric/musetric/issues/1072)).
+  In Safari the site can measure the delays of the output and the microphone
+  only together: a take is placed right, but the cursor runs ahead of the
+  sound by what Safari does not report of the output's delay, about 10 ms on
+  a Mac's loudspeakers and wired headphones and not measured on Bluetooth or
+  an iPhone ([#1658](https://github.com/musetric/musetric/pull/1658)).
   A calibration is of one output: if the output changes during it, for
   example when headphones are plugged in, it stops, keeps nothing, and a
   notice over the page asks to run it again, so a delay measured partly on
