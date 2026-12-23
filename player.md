@@ -189,6 +189,28 @@ browser's, and `packages/measure` checks either through their one protocol
   take, the input level in the audio settings, with a mark where the usual
   singing reaches, and the voice in the headphones.
 
+### What is said after a take
+
+- **After a take the app says what the ear would tell too late**: that the
+  microphone heard nobody, that the take stands far aside from the singer, or
+  that its loudness moves. A take that stands well gets no words. A word says
+  what is off and offers one press; nothing changes before the press.
+- **At most one word after a take**, the first that applies: no voice, 8 dB or
+  more aside, a loudness that moves by more than 4 dB along the take. It is a
+  [notice](principles.md), it stays until it is closed, and the next Play or
+  Record takes it away. In a loop nothing speaks between the tries, only once
+  they have stopped.
+- **The same is not said twice.** A word about the same difference is not
+  repeated after the next take, and the moving loudness is told once in a
+  song; it is news again when it differs by 2 dB or more, or after a
+  calibration.
+- **The take is compared with the singer block by block.** Both are read in
+  blocks of 100 ms, as they sound at 100 % in the mix, and compared where both
+  sing. The room is found in the singer's pauses, so no silence is asked for;
+  a knock on the microphone is left out. Less than 4 s sung together say
+  nothing. A take on a device's own speaker holds the song, so nothing is said
+  of it.
+
 ## The singer's own voice
 
 - **The voice in the headphones** is in the apps on Android and iOS. It is
