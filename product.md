@@ -32,6 +32,11 @@ code ([design.md](practices/design.md#domain-driven-design)).
   keeps several named recordings, so that parts, tempos and tries are practised
   without one overwriting another. Exactly one is active: it plays, it is
   shown, and new takes go into it. The last one is never deleted.
+- **Tracks**: what sounds in the mix, the instrumental, the backing, the lead
+  and the active recording, each with its own volume. Wherever the app shows
+  them one under another, they stand in this order from top to bottom, and the
+  singer's own voice after them, so that a user finds a voice in the same place
+  in every view ([musetric/musetric#2035](https://github.com/musetric/musetric/issues/2035)).
 - **Loop and tries**: a line plays again and again, and each pass records a
   try. The range of a loop moves freely while it has no try and stands still
   while it has one, so that all its tries are of one place. The tries are
