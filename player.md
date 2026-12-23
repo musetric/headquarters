@@ -141,31 +141,35 @@ browser's, and `packages/measure` checks either through their one protocol
 
 ## The voice's level
 
-- **The voice level is how loud a singer usually sings into one microphone,
-  found once by singing**
-  ([#1886](https://github.com/musetric/musetric/issues/1886)). "Set your
-  voice level" plays the song from the cursor, hears the room for 1.5 s
-  while the singer stays silent, then 8 s of singing as the singer means to
-  sing. The blocks of 100 ms that stand at least 12 dB over the room count as
-  sung, and their loudness sets the gain of that microphone so that the
-  singing lands at -16.5 LUFS, where a song's own singer sits against a song
-  at -14 LUFS. Fewer than 3 s sung changes nothing; a voice less than 20 dB
-  over the room is kept, and the step says the room will be heard in the
-  takes. The gain stays within -20 to +45 dB and is kept per microphone on
-  the device. A microphone not set yet records at 0 dB, or at +18 dB when it
-  is an Android phone's own, about where ordinary singing into a phone sets
-  it, so that the peaks of ordinary singing stay under the take's full scale;
-  the audio settings say it is not set, and nothing asks before the user
-  does.
-- **Quiet and loud singing land at the same level.** A singer who sets the
-  level singing quietly hears quiet singing at the take's level, and one who
-  sets it singing fully hears full singing there; a singer who switches sets
-  it again. Inside a take the gain is one number, so the dynamics stay as
-  sung ([principles.md](principles.md)). A take is written 12 dB under its
-  level and sounds 12 dB up, so singing up to about 10 dB louder than set
-  never reaches the take's limiter. Louder singing is held under full scale
-  by it, in both engines and on every route: a peak over -1 dBFS is taken
-  down at once and let go over 50 ms, never clipped.
+- **A take stands as loud as the song's singer.** The microphone has one
+  number, how far the voice stands from the singer in dB: 0 dB is as loud
+  ([#2017](https://github.com/musetric/musetric/issues/2017)). It says where
+  the voice stands in the song, not what the microphone gets, so it reads the
+  same on every device. In a song with no singer the voice is put at
+  -16.5 LUFS, where a singer usually stands against a song at -14 LUFS.
+- **What is kept is the microphone's, not the song's**: how loud the voice
+  comes in where the singer is as loud as in the whole song. The gain of a
+  take is what lies between that and the singer of the open song, so a song
+  with a quiet singer gets quiet takes without a new calibration.
+- **It is found by singing along.** "Calibrate" plays the song from the
+  cursor, hears the room for 1.5 s while the user stays silent, then 8 s of
+  singing as the user means to sing. The blocks of 100 ms that stand at least
+  12 dB over the room count as sung, and their loudness is compared with the
+  singer in the same place of the song, so a quiet verse and a loud chorus
+  give the same answer. Where the singer is heard for less than 3 s, the
+  singer of the whole song stands in. Fewer than 3 s sung changes nothing; a
+  voice less than 20 dB over the room is kept, and the step says the room will
+  be heard in the takes. The gain stays within -20 to +45 dB. A microphone not
+  set yet records at 0 dB, or at +18 dB when it is an Android phone's own,
+  about where ordinary singing into a phone sets it, so that the peaks of
+  ordinary singing stay under the take's full scale; the audio settings say it
+  is not set, and nothing asks before the user does.
+- **One gain for a whole take**, so the dynamics stay as sung
+  ([principles.md](principles.md)). A take is written 12 dB under its level
+  and sounds 12 dB up, so singing up to about 10 dB louder than in the
+  calibration never reaches the take's limiter. Louder singing is held under
+  full scale by it, in both engines and on every route: a peak over -1 dBFS
+  is taken down at once and let go over 50 ms, never clipped.
 - **The step runs in both engines and on every platform, wherever the voice
   can be told from the song.** Headphones of any kind allow it. On a device's
   own speaker with its own microphone, an engine that marks a take there takes
@@ -179,7 +183,7 @@ browser's, and `packages/measure` checks either through their one protocol
   would hide the voice or raise its level by 2 to 3 dB. That is the native
   engine on every system. In the browser engine a built-in speaker with a
   built-in microphone refuses the step before it starts, since the microphone
-  hears the song louder than a voice; the level set in headphones still
+  hears the song louder than a voice; what was found in headphones still
   applies to takes on the speaker.
 - **Everything that plays or judges the voice starts from that gain**: the
   take, the input level in the audio settings, with a mark where the usual
