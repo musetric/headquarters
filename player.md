@@ -418,8 +418,8 @@ moves it
   makes; then, while the song plays or records, they come back to the active
   line.
 - **A tap on a word is a command**: it seeks to just before the word and
-  holds nothing. While a loop's range is set, a tap on a word outside the loop
-  moves the loop to that word's line.
+  holds nothing. While a loop has no try, a tap on a word outside it moves the
+  loop to that word's line.
 - **A drag over words sets a loop over them**; a finger starts it with a still
   press of 350 ms.
 
