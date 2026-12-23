@@ -186,9 +186,9 @@ flowchart LR
 Separation splits the song into the instrumental, the lead and the backing in
 one pass of one model; the vocals, the lead and the backing together, stay
 internal. Transcription writes
-the lyrics with the time of each word, voice range finds the range of the
-lead, rhythm finds the beats, the downbeats and the tempo, and key and chords
-read the instrumental.
+the lyrics with the time of each word, voice range finds the pitch of the lead
+along the whole song and the range it covers, rhythm finds the beats, the
+downbeats and the tempo, and key and chords read the instrumental.
 
 ## What it keeps
 
