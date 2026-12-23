@@ -262,9 +262,8 @@ browser's, and `packages/measure` checks either through their one protocol
   cores, so that the sound and the views keep their time; with the player idle
   it takes every core but one. Then the cleaned run takes the place of
   the run as it was sung, and the take's waves and spectrogram follow. A part
-  that a later take covered in the meantime keeps the later take; an undone
-  take is cleaned as well, so a redo brings it back cleaned. The pieces of the
-  recording hold the cleaned run, and the run as it was sung is kept beside
+  that a later take covered in the meantime keeps the later take. The pieces of
+  the recording hold the cleaned run, and the run as it was sung is kept beside
   them, so a cleaning that did not end, for example when the app was killed,
   runs again when the app starts.
 - **What is left.** On an Android phone the song falls about 19 dB, as far
@@ -426,10 +425,11 @@ moves it
 
 ### The volume of a track
 
-- **On the tracks only a drag changes it**, by a finger and the mouse alike,
-  and a tap changes nothing. The volume moves twice as fast as the drag, at
-  the same rate along the whole bar, so a drag over half the bar takes it from
-  silence to full.
+- **On the tracks a drag sets it and a tap turns it off and on**, by a finger
+  and the mouse alike. The volume moves twice as fast as the drag, at the same
+  rate along the whole bar, so a drag over half the bar takes it from silence
+  to full. A tap takes it to silence, and the next one brings back the last
+  volume set; a press that moved is a drag and never does.
 - **In the mixer it is under the finger**, as the tempo and the key are
   chosen: a press sets the volume where it lands, and a drag carries it with
   the finger ([#1667](https://github.com/musetric/musetric/issues/1667)).
