@@ -421,6 +421,13 @@ moves it
   The picture and the names of its notes read the place from one function, so
   neither waits for the other
   ([#2023](https://github.com/musetric/musetric/issues/2023)).
+- **The user's own voice only opens the view.** When it stays beyond an edge
+  for a quarter of a second, while it is recorded or heard, Notes opens on
+  that side to hold both lines, and closes 5 s after the voice came back. It
+  opens no further than the thinnest rows. Past that, and at once in a view of
+  a chosen size, which a voice does not open, an arrow at the cursor line
+  says that the voice is above or below
+  ([#2023](https://github.com/musetric/musetric/issues/2023)).
 - **The buttons over the picture take the press whole**, also where the cursor
   line crosses them, and stand clear of the handles of a loop.
 - **The wheel is a command**: Shift and the wheel zoom time around the cursor
@@ -533,10 +540,12 @@ moves it
   are heard; the beats that a song has not begun with yet pass in silence. The
   moment to sing is the first word of the loop, or the loop's start when that
   word comes more than 1 s after it, and the try is written from the loop's
-  start. A press on the picture, the microphone or Stop takes the count back
-  and leaves the song at the loop's start; any other seek takes it back and
-  goes where it was asked to
-  ([#2032](https://github.com/musetric/musetric/issues/2032)).
+  start ([#2032](https://github.com/musetric/musetric/issues/2032)).
+- **Taking the count back undoes Record.** A press on the picture, the
+  microphone or the key R gives back the loop as it was, standing or playing,
+  from its start. Stop leaves the song standing there. Any other seek takes
+  the count back too and goes where it was asked to
+  ([#2127](https://github.com/musetric/musetric/issues/2127)).
 - **A Stop after the last word of the loop keeps the try**, and before it
   drops the try
   ([#2028](https://github.com/musetric/musetric/issues/2028)).
