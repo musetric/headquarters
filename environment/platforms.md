@@ -87,6 +87,16 @@ updates the project does not control.
   the page cancels the `touchmove` of its touch. That listener cannot be
   passive, so Chromium waits for the page at each move, and a drag played
   through the DevTools protocol runs slower than it was asked to.
+- **Chromium gives a finger's press to the nearest element that answers a
+  click**, within about 9 px of a small finger and 15 px of a finger 16 px in
+  radius, so a press beside a button is the button's, though a mouse there
+  misses it. A surface that is dragged answers a click too, with a listener
+  that does nothing: the bar and the tracks since
+  [#2189](https://github.com/musetric/musetric/pull/2189), the picture since
+  [#2216](https://github.com/musetric/musetric/pull/2216). The listener is on
+  an element beside the buttons, not on one that holds them, which Chromium
+  leaves out for the button inside it. A small button then has no more than its
+  own place for a press, so it is given one as high as a finger needs.
 - **A declared limit is not a proven one.** The limits an adapter reports,
   such as the largest buffer it binds, are not proof that a buffer of that
   size works on it; a model that needs one probes it on the device.
