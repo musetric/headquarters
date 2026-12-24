@@ -40,10 +40,11 @@ code ([design.md](practices/design.md#domain-driven-design)).
 - **Loop and tries**: a line plays again and again, and each pass records a
   try. The range of a loop moves freely while it has no try and stands still
   while it has one, so that all its tries are of one place. The tries are
-  compared, and leaving the loop puts the chosen try into the recording or
-  drops them all, so that practice on one phrase feeds the recording without
-  its weaker tries. Playing a range of the song, once or in
-  a cycle, belongs to the player and serves more than the loop.
+  compared by ear, and what is heard is what stays: the chosen try goes into
+  the recording, or the original stays there and the tries are dropped, so that
+  practice on one phrase feeds the recording without its weaker tries. Playing
+  a range of the song, once or in a cycle, belongs to the player and serves
+  more than the loop.
 - **Key, tempo and octave**: the key moves by semitones, up to six up or
   down, and by an octave up or down. The octave does not shift the song,
   since every way tried to shift a whole mix by an octave distorted it: it
