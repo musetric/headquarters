@@ -594,6 +594,10 @@ moves it
 - **They move only with the song and the user's seeks**: when a new line
   becomes active while the song plays or records, and at once at every seek
   the user makes. With the song stopped and no seek, nothing moves them.
+- **A change of their size leaves the line where it stood**, playing or
+  stopped: the line sung stays at the same height of the view, in the middle if
+  it was there. Lyrics that the user has scrolled keep the line the user looked
+  at, and their 5 s run on: a change of the size is no scroll by the user.
 - **A scroll by the user sets them free for 5 s.** For 5 s after the user's
   last scroll they stay where the user left them, except at a seek the user
   makes; then, while the song plays or records, they come back to the active
