@@ -151,19 +151,29 @@ browser's, and `packages/measure` checks either through their one protocol
   comes in where the singer is as loud as in the whole song. The gain of a
   take is what lies between that and the singer of the open song, so a song
   with a quiet singer gets quiet takes without a new calibration.
-- **It is found by singing along.** "Calibrate" plays the song from the
-  cursor, hears the room for 1.5 s while the user stays silent, then 8 s of
-  singing as the user means to sing. The blocks of 100 ms that stand at least
-  12 dB over the room count as sung, and their loudness is compared with the
-  singer in the same place of the song, so a quiet verse and a loud chorus
-  give the same answer. Where the singer is heard for less than 3 s, the
-  singer of the whole song stands in. Fewer than 3 s sung changes nothing; a
-  voice less than 20 dB over the room is kept, and the step says the room will
-  be heard in the takes. The gain stays within -20 to +45 dB. A microphone not
-  set yet records at 0 dB, or at +18 dB when it is an Android phone's own,
-  about where ordinary singing into a phone sets it, so that the peaks of
-  ordinary singing stay under the take's full scale; the audio settings say it
-  is not set, and nothing asks before the user does.
+- **It is found by singing a piece of the song.** "Calibrate" opens a window
+  with the song's words and the singer's loudness along it. The user picks a
+  piece as one picks a loop, sings it with the singer after the same count, and
+  sees the own loudness lie on the singer's. A piece is chosen by time and not
+  by line: it holds at least 8 s in which the singer sings, so a pause does not
+  count, and no edge can make it shorter.
+- **The piece is a try that is kept nowhere.** The loop, its tries, the mixer
+  and the place in the song are set aside while the window is open and come
+  back as they were. What was sung is judged by the code that speaks after a
+  take, so the two cannot disagree, and is then heard at the level the next
+  take will have: with the song, alone, or the singer alone. With less than
+  4 s of singing heard nothing changes. The gain stays within -20 to +45 dB,
+  and the window says how much is missing when that is not enough.
+- **The older step stays where a piece cannot be sung**: in a song without
+  words or without a singer, and on a device's own speaker, where the engine
+  takes the song out of the microphone inside that step. It plays the song from
+  the cursor, hears the room for 1.5 s while the user stays silent, then 8 s of
+  singing. The blocks of 100 ms that stand at least 12 dB over the room count
+  as sung; fewer than 3 s of them change nothing.
+- **A microphone not set yet** records at 0 dB, or at +18 dB when it is an
+  Android phone's own, about where ordinary singing into a phone sets it, so
+  that the peaks of ordinary singing stay under the take's full scale. The
+  audio settings say it is not set, and nothing asks before the user does.
 - **One gain for a whole take**, so the dynamics stay as sung
   ([principles.md](principles.md)). A take is written 12 dB under its level
   and sounds 12 dB up, so singing up to about 10 dB louder than in the
