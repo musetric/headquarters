@@ -663,6 +663,9 @@ moves it
   from its start. Stop leaves the song standing there. Any other seek takes
   the count back too and goes where it was asked to
   ([#2127](https://github.com/musetric/musetric/issues/2127)).
+- **The interface names a try by its number alone**, and calls it a pass where a
+  sentence needs a word
+  ([#2228](https://github.com/musetric/musetric/issues/2228)).
 - **A Stop after the last word of the loop keeps the try**, and before it
   drops the try
   ([#2028](https://github.com/musetric/musetric/issues/2028)).
