@@ -220,24 +220,36 @@ browser's, and `packages/measure` checks either through their one protocol
 ### What is said after a take
 
 - **After a take the app says what the ear would tell too late**: that the
-  microphone heard nobody, that the take stands far aside from the singer,
-  that the whole of it lies late or early, or that its loudness moves. A take
-  that stands well gets no words. A word says what is off and offers one
-  press; nothing changes before the press.
+  microphone heard nobody, that the take stands far aside from the singer, that
+  the whole of it lies late or early, that it is evenly a little aside, or that
+  its loudness moves. A take that stands well gets no words. A word says what
+  is off and offers one press; nothing changes before the press.
 - **At most one word after a take**, the first that applies: no voice, 8 dB or
-  more aside, a steady shift of 0.12 s or more, a loudness that moves by more
-  than 4 dB along the take. It is a [notice](principles.md), it stays until it
-  is closed, and the next Play or Record takes it away. In a loop nothing
-  speaks between the tries, only once they have stopped.
+  more aside, a steady shift of 0.12 s or more, an even difference of 1.5 dB or
+  more, a loudness that moves by more than 4 dB along the take. It is a
+  [notice](principles.md), it stays until it is closed, and the next Play or
+  Record takes it away. In a loop nothing speaks between the tries, only once
+  they have stopped.
 - **The offer to shift the notes by an octave goes first.** While it stands, the
   word waits, and comes once the offer is answered, closed or gone. A Play or a
   Record that comes before that takes the word away unsaid, and the next take
   may say it
   ([#2024](https://github.com/musetric/musetric/issues/2024)).
 - **The same is not said twice.** A word about the same difference is not
-  repeated after the next take, and the moving loudness is told once in a
-  song; it is news again when it differs by 2 dB or more, a shift by 0.05 s or
-  more, or after a calibration.
+  repeated after the next take, and the even difference and the moving loudness
+  are told once in a song; it is news again when it differs by 2 dB or more, a
+  shift by 0.05 s or more, or after a calibration.
+- **An even difference is put right by one press, in the take and the microphone
+  together**: "Raise both" or "Lower both". Only the singer knows whether they
+  sang quieter on purpose, so nothing is changed before the press. The take
+  gets one gain and its sound stays as recorded; the microphone moves by the
+  same number for the next takes. If the take cannot be changed, the microphone
+  is not changed either. Undo gives both back exactly, also after a Play, until
+  the next Record. The press is offered only where it can be whole: at 10 s or
+  more sung together, with the microphone the take was sung into, and while the
+  corrected gain stays within its limits. 8 dB or more aside offers the
+  calibration alone, since that much gain would raise the noise as well
+  ([#2045](https://github.com/musetric/musetric/issues/2045)).
 - **The take is compared with the singer block by block.** Both are read in
   blocks of 100 ms, as they sound at 100 % in the mix, and compared where both
   sing. The room is found in the singer's pauses, so no silence is asked for;
