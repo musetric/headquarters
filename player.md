@@ -562,6 +562,16 @@ moves it
   nothing shown past its end, and the sound crosses from the loop's end to its
   start over 31 ms, at equal power, as the owner chose by ear
   ([#1279](https://github.com/musetric/musetric/issues/1279)).
+- **A place to sing again is heard twice**, the singer alone and then the
+  recording alone: the same stretch with 0.2 s before and after it, at full
+  volume however low the mixer has them, without the clicks of the metronome.
+  The picture stands on the place meanwhile and names whose voice sounds. The
+  mixer is as it was afterwards. A seek inside the stretch goes on with the
+  same voice, and any other plays the song on from there
+  ([#1132](https://github.com/musetric/musetric/issues/1132)).
+- **Singing a place again** opens the loop of its line, and the place stays
+  marked on the picture until the first try begins
+  ([#1132](https://github.com/musetric/musetric/issues/1132)).
 - **A new tempo** changes the cursor's speed when the new tempo is heard, with
   no jump; a new key never cuts the sound.
 - **Back on screen** while the song plays, every view jumps at once to the
