@@ -134,6 +134,10 @@ browser's, and `packages/measure` checks either through their one protocol
   ([#1437](https://github.com/musetric/musetric/pull/1437),
   [#1488](https://github.com/musetric/musetric/issues/1488),
   [#1555](https://github.com/musetric/musetric/issues/1555)).
+- **Red means a take that runs.** The bar with Record and Stop and the name of
+  the recording over the notes are red while the take is written, in a loop
+  while the try is; every wait before it, for the browser's question, for the
+  microphone or through a loop's count, shows as a wait.
 - **One take at a time in a project.** While a take is recorded, the host
   refuses a Record into the same project from any page or device and says
   that a take is in progress. A take whose connection has been out for 10 s
