@@ -47,6 +47,9 @@ principle, never by an exception to it.
   song or a take, such as a take that the microphone ended, goes away at the
   next Play or Record, as it does when it is closed. One notice
   is seen at a time: what stops the app or the take comes first, advice comes
-  last, and the next notice waits until the one before it is gone.
+  last, and the next notice waits until the one before it is gone. A menu,
+  a picker or a question the user has opened has the place: a notice lies
+  under it and is there again once it closes. Only what stops or fails while
+  it is open comes over it.
 - **Clear without explanation.** What the product does, and what a change
   does to what the user made, is clear from what the user sees and hears.
