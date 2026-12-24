@@ -32,11 +32,19 @@ code ([design.md](practices/design.md#domain-driven-design)).
   keeps several named recordings, so that parts, tempos and tries are practised
   without one overwriting another. Exactly one is active: it plays, it is
   shown, and new takes go into it. The last one is never deleted.
+- **Tracks**: what sounds in the mix, the instrumental, the backing, the lead
+  and the active recording, each with its own volume. Wherever the app shows
+  them one under another, they stand in this order from top to bottom, and the
+  singer's own voice after them, so that a user finds a voice in the same place
+  in every view ([musetric/musetric#2035](https://github.com/musetric/musetric/issues/2035)).
 - **Loop and tries**: a line plays again and again, and each pass records a
-  try. The tries are compared, and leaving the loop puts the chosen try into
-  the recording or drops them all, so that practice on one phrase feeds the
-  recording without its weaker tries. Playing a range of the song, once or in
-  a cycle, belongs to the player and serves more than the loop.
+  try. The range of a loop moves freely while it has no try and stands still
+  while it has one, so that all its tries are of one place. The tries are
+  compared by ear, and what is heard is what stays: the chosen try goes into
+  the recording, or the original stays there and the tries are dropped, so that
+  practice on one phrase feeds the recording without its weaker tries. Playing
+  a range of the song, once or in a cycle, belongs to the player and serves
+  more than the loop.
 - **Key, tempo and octave**: the key moves by semitones, up to six up or
   down, and by an octave up or down. The octave does not shift the song,
   since every way tried to shift a whole mix by an octave distorted it: it
@@ -54,6 +62,14 @@ code ([design.md](practices/design.md#domain-driven-design)).
   the onset of vibrato, belong to their note, and no written score is needed:
   rounding would hide what makes a student's singing differ from the
   singer's.
+- **Places to sing again**: at most three places of a recording that are the
+  farthest from the singer, in how high the notes are, in whichever octave, or
+  in when they come. The app names them only when a recording has ended, never
+  while the user sings, says of each what to do there, and gives no mark: the
+  words, the breath and the feeling are for the ear, and another note may be
+  the user's own choice. A place is named only where the song's own lead and
+  the user's voice are both certain, and only after 15 s sung over the lines,
+  since a wrong remark costs more trust than a missed one.
 - **Export**: a file of the mix, the key and the tempo the user hears, which
   can be changed in the export the same way as in the player.
 
@@ -179,9 +195,9 @@ flowchart LR
 Separation splits the song into the instrumental, the lead and the backing in
 one pass of one model; the vocals, the lead and the backing together, stay
 internal. Transcription writes
-the lyrics with the time of each word, voice range finds the range of the
-lead, rhythm finds the beats, the downbeats and the tempo, and key and chords
-read the instrumental.
+the lyrics with the time of each word, voice range finds the pitch of the lead
+along the whole song and the range it covers, rhythm finds the beats, the
+downbeats and the tempo, and key and chords read the instrumental.
 
 ## What it keeps
 
