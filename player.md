@@ -30,6 +30,11 @@ browser's, and `packages/measure` checks either through their one protocol
   about 0.4 s, cannot be changed, so the picture waits for the sound instead
   of running ahead of it. After a calibration the cursor is within 5 ms of
   what is heard ([#1072](https://github.com/musetric/musetric/issues/1072)).
+  In Safari the site can measure the delays of the output and the microphone
+  only together: a take is placed right, but the cursor runs ahead of the
+  sound by what Safari does not report of the output's delay, about 10 ms on
+  a Mac's loudspeakers and wired headphones and not measured on Bluetooth or
+  an iPhone ([#1658](https://github.com/musetric/musetric/pull/1658)).
   A calibration is of one output: if the output changes during it, for
   example when headphones are plugged in, it stops, keeps nothing, and a
   notice over the page asks to run it again, so a delay measured partly on
@@ -240,10 +245,14 @@ browser's, and `packages/measure` checks either through their one protocol
 - **Only the native engine monitors**, since only it hears the microphone and
   plays in one callback; the browser says plainly that it cannot.
 - **The voice in the headphones holds the take's level**
-  ([The voice's level](#the-voices-level)), raised by a boost the singer
-  sets from 0 to +18 dB, +6 dB at first, and by "Your voice" in the mix,
-  0 to 200 %. The louder the voice, the more often the song dips under its
-  peaks, so the controls warn above +6 dB and above 100 %.
+  ([The voice's level](#the-voices-level)) and has one volume, "Your voice"
+  in the mix, 0 to 150 %. 100 % is 9 dB over the take's level: there a singer
+  hears themselves well over the song, as was found by ear on a phone with
+  wired headphones. 150 % is 3.5 dB more. At full scale the engine lowers the
+  song and the voice together, and the louder the voice, the more often this
+  happens. So over 100 % the volume mostly gives more of the voice than of the
+  song, and its bar warns there
+  ([#2036](https://github.com/musetric/musetric/issues/2036)).
 
 ## A take on the speaker
 
@@ -359,7 +368,8 @@ mouse do on each view what this section states, and nothing more.
   song sounds from the moment where the glide stopped. After Stop the song
   stays stopped where the glide stops.
 - **A command acts once and holds nothing**: a key, the wheel or a button.
-  Space plays and stops, and the arrows seek 5 s back or ahead.
+  Space plays and stops, the arrows seek 5 s back or ahead, and in a loop the
+  arrows with Shift take it to the line before or after.
 - **During a take** the user may still hold, drag and seek: the take keeps
   what was sung before the hold, records nothing while held and goes on at
   the release; a seek drops a loop's try in progress
@@ -402,12 +412,30 @@ moves it
 ([#1421](https://github.com/musetric/musetric/issues/1421)).
 
 - **A drag moves the picture**: along time it moves the song under the line,
-  across it moves the pitches, and a flick goes on with inertia.
+  across it looks aside at higher or lower pitches, and a flick goes on with
+  inertia.
+- **One finger looks aside, two fingers choose.** A finger drifts by chance
+  and two do not. So a drag across the pitches comes back 5 s after the user's
+  last touch, while the song plays or records, as the lyrics do, and at once
+  by "Back to the voice" in Notes. A seek brings it back too, and a stopped
+  song moves nothing by itself
+  ([#2021](https://github.com/musetric/musetric/issues/2021)).
 - **A tap or a click seeks nowhere.** It stops the song while it presses, and
   the song plays on from where it stood.
 - **A pinch zooms**: time around the cursor line, so the moment under the line
   stays, and pitch around the fingers. With the mouse, a drag with Shift
-  zooms.
+  zooms, and so do a drag up or down and the wheel on the names of the notes.
+- **A zoom of the pitches is the user's choice and stays while the song is
+  open**, over a pause, a seek, another view and a loop. Notes shows from 12 to
+  48 semitones. In Spectrum the part chosen, an octave at least, stands still,
+  and a drag across the pitches moves it for good; its low part, its high part
+  and the whole range are also in the menu of the lanes. While a choice holds,
+  one button gives the usual size back, "Auto size" in Notes and "Whole range"
+  in Spectrum, as a double click on the names of the notes does outside a loop.
+  A zoom that ends within 7 % of the usual size is no choice
+  ([#2021](https://github.com/musetric/musetric/issues/2021)).
+- **The buttons over the picture take the press whole**, also where the cursor
+  line crosses them, and stand clear of the handles of a loop.
 - **The wheel is a command**: Shift and the wheel zoom time around the cursor
   line, Ctrl and the wheel zoom pitch around the pointer, and the song neither
   stops nor seeks.
@@ -421,7 +449,17 @@ moves it
   a control: a drag of it moves the edge, at least 1 s from the other,
   scrolls the view when it nears the side of the screen, and plays a second
   at the edge when let go
-  ([#1051](https://github.com/musetric/musetric/issues/1051)).
+  ([#1051](https://github.com/musetric/musetric/issues/1051)). The cursor line
+  often lies on the first edge, and there **a press on the handle is the
+  edge's** from its start to its end, by the mouse and by a finger that moves at
+  once or rests first; above the handle the line is the cursor's. **A tap in the
+  dark beside the loop is a command**: it takes the loop to the line before or
+  after, or by its own length in a song with no lyrics. The loop and the view
+  glide there together over 0.5 s: the edges stand still on the screen, and the
+  cursor goes from the first of them with the song, which plays from the
+  loop's start at once. A drag, a pinch or the wheel that begins in the dark is
+  the picture's
+  ([#2029](https://github.com/musetric/musetric/issues/2029)).
 
 ### The tracks and the progress bar: the mouse clicks, a finger moves
 
@@ -429,6 +467,12 @@ moves it
   follows the pointer.
 - **A finger only moves the song**: a drag moves it, the width of the lanes
   or of the bar standing for the whole song, and a tap seeks nowhere.
+- **In a loop the progress bar stands for the loop**: it shows the same window
+  of time as the picture, with the loop's edges and the dark beside them, and
+  both work there as on the picture. A press inside the loop seeks there, by a
+  finger too, since a loop is wide enough on the bar to be hit. The whole song
+  stays as a thin line above, and a press on it takes the loop to the line sung
+  there ([#2029](https://github.com/musetric/musetric/issues/2029)).
 
 ### The lyrics
 
@@ -443,22 +487,40 @@ moves it
   last scroll they stay where the user left them, except at a seek the user
   makes; then, while the song plays or records, they come back to the active
   line.
+- **In a loop only its own lines are active**: the first one from the loop's
+  start and the last one to its end, whatever is sung beside them, and none in a
+  loop without words. So the lyrics never move to a line the loop does not sing
+  ([#2101](https://github.com/musetric/musetric/issues/2101)).
 - **A tap on a word is a command**: it seeks to just before the word and
-  holds nothing. While a loop's range is set, a tap on a word outside the loop
-  moves the loop to that word's line.
+  holds nothing. A tap on a word outside a loop moves the loop to that word's
+  line; with finished tries it first asks which of them stays.
 - **A drag over words sets a loop over them**; a finger starts it with a still
   press of 350 ms.
 
 ### The volume of a track
 
+- **100 % is the track as it is, and the bar goes on to 150 %**, for a voice
+  that is too quiet in the song
+  ([#2034](https://github.com/musetric/musetric/issues/2034)). Up to 100 % on
+  every track nothing touches the sound, bit for bit. While any track stands
+  over it, the player holds the whole mix under full scale.
+- **Nobody goes over 100 % by chance.** Every bar has a stop at 100 %, and the
+  place of the press decides what it does. A drag from the part up to 100 %
+  ends there. A volume that already stands over 100 % follows such a drag
+  freely until it first comes down to 100 %, and then the stop holds. A drag
+  from the part over 100 %, the yellow one, has no stop. The arrow keys stop
+  once at 100 %, and a held key stays there.
+- **The stop answers.** Each push against it flashes its mark, and the second
+  one lights the yellow part and says to drag it.
 - **On the tracks a drag sets it and a tap turns it off and on**, by a finger
-  and the mouse alike. The volume moves twice as fast as the drag, at the same
-  rate along the whole bar, so a drag over half the bar takes it from silence
-  to full. A tap takes it to silence, and the next one brings back the last
-  volume set; a press that moved is a drag and never does.
+  and the mouse alike. The volume follows the mouse one to one, a pixel for a
+  percent, and moves twice as far as a finger, which has less room. A tap
+  takes it to silence, and the next one brings back the last volume set; a
+  press that moved is a drag and never does.
 - **In the mixer it is under the finger**, as the tempo and the key are
   chosen: a press sets the volume where it lands, and a drag carries it with
-  the finger ([#1667](https://github.com/musetric/musetric/issues/1667)).
+  the finger ([#1667](https://github.com/musetric/musetric/issues/1667)). A
+  press on the knob takes the knob, and the volume does not jump.
 
 ## Seeks and waits
 
@@ -468,13 +530,29 @@ moves it
 - **A wait for missing audio shows nothing**: every view stands still at the
   target until the sound starts.
 - **A missing piece of audio never moves the position**, and inside a loop a
-  seek stays within it
+  seek of the user stays within it
   ([#1051](https://github.com/musetric/musetric/issues/1051)).
 
 ## Loops, tempo and the screen
 
 - **Opening a loop** over a line sets the song to the loop's start, as the
   owner intends.
+- **A try begins with a count.** Record in a loop takes the song to a run-up
+  of whole beats before the moment to sing, the fewest that last 3 s as they
+  are heard; the beats that a song has not begun with yet pass in silence. The
+  moment to sing is the first word of the loop, or the loop's start when that
+  word comes more than 1 s after it, and the try is written from the loop's
+  start. A press on the picture, the microphone or Stop takes the count back
+  and leaves the song at the loop's start; any other seek takes it back and
+  goes where it was asked to
+  ([#2032](https://github.com/musetric/musetric/issues/2032)).
+- **A Stop after the last word of the loop keeps the try**, and before it
+  drops the try
+  ([#2028](https://github.com/musetric/musetric/issues/2028)).
+- **Another try is heard from the same place** of the song, so that the two are
+  compared there; the one already heard, pressed again, starts the loop anew. A
+  press on a try while another is sung drops the unfinished one
+  ([#2030](https://github.com/musetric/musetric/issues/2030)).
 - **A loop's turn** wraps the cursor to the loop's start with no step back and
   nothing shown past its end, and the sound crosses from the loop's end to its
   start over 31 ms, at equal power, as the owner chose by ear
