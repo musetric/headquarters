@@ -421,6 +421,13 @@ moves it
   The picture and the names of its notes read the place from one function, so
   neither waits for the other
   ([#2023](https://github.com/musetric/musetric/issues/2023)).
+- **The user's own voice only opens the view.** When it stays beyond an edge
+  for a quarter of a second, while it is recorded or heard, Notes opens on
+  that side to hold both lines, and closes 5 s after the voice came back. It
+  opens no further than the thinnest rows. Past that, and at once in a view of
+  a chosen size, which a voice does not open, an arrow at the cursor line
+  says that the voice is above or below
+  ([#2023](https://github.com/musetric/musetric/issues/2023)).
 - **The buttons over the picture take the press whole**, also where the cursor
   line crosses them, and stand clear of the handles of a loop.
 - **The wheel is a command**: Shift and the wheel zoom time around the cursor
