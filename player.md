@@ -212,6 +212,11 @@ browser's, and `packages/measure` checks either through their one protocol
   than 4 dB along the take. It is a [notice](principles.md), it stays until it
   is closed, and the next Play or Record takes it away. In a loop nothing
   speaks between the tries, only once they have stopped.
+- **The offer to shift the notes by an octave goes first.** While it stands, the
+  word waits, and comes once the offer is answered, closed or gone. A Play or a
+  Record that comes before that takes the word away unsaid, and the next take
+  may say it
+  ([#2024](https://github.com/musetric/musetric/issues/2024)).
 - **The same is not said twice.** A word about the same difference is not
   repeated after the next take, and the moving loudness is told once in a
   song; it is news again when it differs by 2 dB or more, a shift by 0.05 s or
@@ -489,12 +494,12 @@ moves it
   size that can be read, 14 to 22 px, and the place moves. A song that fits
   whole stands still. In any other the place is planned ahead from the pitch
   line of the lead: it stands while a phrase stays in view, glides in a rest
-  where there is one, at most 6 semitones a second, and opens for a phrase
-  that is wider than the view. It depends only on the moment of the song, so
-  it is the same after a seek and on a pause, and a loop whose notes fit
-  stands still. A chosen size does not open, but the song leads its place too.
-  The picture and the names of its notes read the place from one function, so
-  neither waits for the other
+  where there is one, each glide at most 6 semitones a second, and opens for a
+  phrase that is wider than the view. It depends only on the moment of the
+  song, so it is the same after a seek and on a pause, and a loop whose notes
+  fit stands still. A chosen size does not open, but the song leads its place
+  too. The picture and the names of its notes read the place from one
+  function, so neither waits for the other
   ([#2023](https://github.com/musetric/musetric/issues/2023)).
 - **The user's own voice only opens the view.** When it stays beyond an edge
   for a quarter of a second, while it is recorded or heard, Notes opens on
