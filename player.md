@@ -198,24 +198,39 @@ browser's, and `packages/measure` checks either through their one protocol
 
 - **The voice in the headphones** is in the apps on Android and iOS. It is
   offered only where the time from the microphone to the ear is at most
-  30 ms, 10 ms the goal, and the app shows that time. Only wired and USB
-  headphones reach it: Bluetooth is refused, since the app cannot learn its
-  delay, and the speaker always, since the voice would howl. A USB interface
-  may drive speakers as well, so the app asks once whether the headphones are
-  on ([#1496](https://github.com/musetric/musetric/issues/1496)), and the
-  voice must not howl there either
+  60 ms, 10 ms the goal. Up to 30 ms the app says nothing of it; over that it
+  says that the voice comes a little late, and by how much. Where no
+  calibration has measured the output, the number holds what calibrations
+  found on that kind of path, so that it does not say too little
+  ([#1430](https://github.com/musetric/musetric/issues/1430)). Only wired and
+  USB headphones reach it: Bluetooth is refused, since the app cannot learn
+  its delay, and the speaker always, since the voice would howl. A USB
+  interface may drive speakers as well, so the app asks once whether the
+  headphones are on
+  ([#1496](https://github.com/musetric/musetric/issues/1496)), and the voice
+  must not howl there either
   ([#1672](https://github.com/musetric/musetric/issues/1672)).
-- **The apps on Windows and macOS do not play the voice, and say so**, since
-  it would come too late. On Windows the system's mixer and the driver take
+- **"Hear yourself" in the mixer is its one control**, after the tracks and
+  past a divider, since the voice is in no take and no export
+  ([#2038](https://github.com/musetric/musetric/issues/2038)). It stands only
+  where the voice can be heard. 0 % closes the microphone and more opens it,
+  so there is no switch. It stands at 0 % each time the app starts, so nothing
+  opens the microphone by itself, and its icon brings the last volume back,
+  100 % the first time. When the headphones are unplugged the voice is silent
+  at once, and it comes back with the next ones that can carry it. A voice
+  that came too late leaves the mixer. One stall of the phone can do that, so
+  it is tried anew after a calibration, with another microphone or output, or
+  by "Try again" in the audio settings.
+- **The apps on Windows and macOS do not play the voice, and say so.** On
+  Windows it would come too late: the system's mixer and the driver take
   longer than the limit on every output measured
-  ([#1775](https://github.com/musetric/musetric/issues/1775)), and on a Mac
-  the built-in microphone does so by itself
-  ([#1498](https://github.com/musetric/musetric/issues/1498#issuecomment-7354254111)).
-  The systems do not report the whole delay, so the app says how late the
-  voice would come at least only where a calibration is kept, and opens no
-  microphone to learn more. It points the singer to the direct monitoring of
-  an audio interface. It does not take a device away from other programs to
-  play the voice sooner.
+  ([#1775](https://github.com/musetric/musetric/issues/1775)). On a Mac the
+  way out of the speakers and back in takes about 50 ms, 31 ms of it the
+  built-in microphone
+  ([#1498](https://github.com/musetric/musetric/issues/1498#issuecomment-7354254111));
+  whether the voice in wired headphones fits the limit is not measured there.
+  The app does not take a device away from other programs to play the voice
+  sooner.
 - **The voice stays as it was sung**: dry, with one light room reverb that
   the singer can turn to zero, and no correction of its pitch. The reverb
   sounds in the headphones only; the take is recorded dry, and the control
@@ -223,10 +238,10 @@ browser's, and `packages/measure` checks either through their one protocol
 - **Only the native engine monitors**, since only it hears the microphone and
   plays in one callback; the browser says plainly that it cannot.
 - **The voice in the headphones holds the take's level**
-  ([The voice's level](#the-voices-level)) and has one volume, "Your voice"
-  in the mix, 0 to 150 %. 100 % is 9 dB over the take's level: there a singer
-  hears themselves well over the song, as was found by ear on a phone with
-  wired headphones. 150 % is 3.5 dB more. At full scale the engine lowers the
+  ([The voice's level](#the-voices-level)) and has one volume, "Hear
+  yourself" in the mix, 0 to 150 %. 100 % is 9 dB over the take's level: there
+  a singer hears themselves well over the song, as was found by ear on a phone
+  with wired headphones. 150 % is 3.5 dB more. At full scale the engine lowers the
   song and the voice together, and the louder the voice, the more often this
   happens. So over 100 % the volume mostly gives more of the voice than of the
   song, and its bar warns there
@@ -425,6 +440,13 @@ moves it
   The picture and the names of its notes read the place from one function, so
   neither waits for the other
   ([#2023](https://github.com/musetric/musetric/issues/2023)).
+- **The user's own voice only opens the view.** When it stays beyond an edge
+  for a quarter of a second, while it is recorded or heard, Notes opens on
+  that side to hold both lines, and closes 5 s after the voice came back. It
+  opens no further than the thinnest rows. Past that, and at once in a view of
+  a chosen size, which a voice does not open, an arrow at the cursor line
+  says that the voice is above or below
+  ([#2023](https://github.com/musetric/musetric/issues/2023)).
 - **The buttons over the picture take the press whole**, also where the cursor
   line crosses them, and stand clear of the handles of a loop.
 - **The wheel is a command**: Shift and the wheel zoom time around the cursor
@@ -559,6 +581,16 @@ moves it
   nothing shown past its end, and the sound crosses from the loop's end to its
   start over 31 ms, at equal power, as the owner chose by ear
   ([#1279](https://github.com/musetric/musetric/issues/1279)).
+- **A place to sing again is heard twice**, the singer alone and then the
+  recording alone: the same stretch with 0.2 s before and after it, at full
+  volume however low the mixer has them, without the clicks of the metronome.
+  The picture stands on the place meanwhile and names whose voice sounds. The
+  mixer is as it was afterwards. A seek inside the stretch goes on with the
+  same voice, and any other plays the song on from there
+  ([#1132](https://github.com/musetric/musetric/issues/1132)).
+- **Singing a place again** opens the loop of its line, and the place stays
+  marked on the picture until the first try begins
+  ([#1132](https://github.com/musetric/musetric/issues/1132)).
 - **A new tempo** changes the cursor's speed when the new tempo is heard, with
   no jump; a new key never cuts the sound.
 - **Back on screen** while the song plays, every view jumps at once to the
