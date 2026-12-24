@@ -595,7 +595,10 @@ moves it
   another line, leaving the song and opening another recording first ask what
   stays, the chosen try or the original. Dismissing the question leaves all as
   it was. A try still being sung is dropped unasked
-  ([#2027](https://github.com/musetric/musetric/issues/2027)).
+  ([#2027](https://github.com/musetric/musetric/issues/2027)). Before a reload,
+  a closed tab or another address the browser asks in its own words, also while
+  a try is being sung; Safari on the iPhone never does
+  ([#2192](https://github.com/musetric/musetric/issues/2192)).
 - **A loop's turn** wraps the cursor to the loop's start with no step back and
   nothing shown past its end, and the sound crosses from the loop's end to its
   start over 31 ms, at equal power, as the owner chose by ear
