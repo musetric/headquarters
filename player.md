@@ -447,6 +447,10 @@ moves it
   last scroll they stay where the user left them, except at a seek the user
   makes; then, while the song plays or records, they come back to the active
   line.
+- **In a loop only its own lines are active**: the first one from the loop's
+  start and the last one to its end, whatever is sung beside them, and none in a
+  loop without words. So the lyrics never move to a line the loop does not sing
+  ([#2101](https://github.com/musetric/musetric/issues/2101)).
 - **A tap on a word is a command**: it seeks to just before the word and
   holds nothing. A tap on a word outside a loop moves the loop to that word's
   line; with finished tries it first asks which of them stays.
