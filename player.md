@@ -523,6 +523,10 @@ moves it
 - **A Stop after the last word of the loop keeps the try**, and before it
   drops the try
   ([#2028](https://github.com/musetric/musetric/issues/2028)).
+- **Another try is heard from the same place** of the song, so that the two are
+  compared there; the one already heard, pressed again, starts the loop anew. A
+  press on a try while another is sung drops the unfinished one
+  ([#2030](https://github.com/musetric/musetric/issues/2030)).
 - **A loop's turn** wraps the cursor to the loop's start with no step back and
   nothing shown past its end, and the sound crosses from the loop's end to its
   start over 31 ms, at equal power, as the owner chose by ear
