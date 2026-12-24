@@ -408,6 +408,17 @@ moves it
   in Spectrum, as a double click on the names of the notes does outside a loop.
   A zoom that ends within 7 % of the usual size is no choice
   ([#2021](https://github.com/musetric/musetric/issues/2021)).
+- **Notes goes along with the song, as the lyrics do**: a semitone keeps a
+  size that can be read, 14 to 22 px, and the place moves. A song that fits
+  whole stands still. In any other the place is planned ahead from the pitch
+  line of the lead: it stands while a phrase stays in view, glides in a rest
+  where there is one, at most 6 semitones a second, and opens for a phrase
+  that is wider than the view. It depends only on the moment of the song, so
+  it is the same after a seek and on a pause, and a loop whose notes fit
+  stands still. A chosen size does not open, but the song leads its place too.
+  The picture and the names of its notes read the place from one function, so
+  neither waits for the other
+  ([#2023](https://github.com/musetric/musetric/issues/2023)).
 - **The buttons over the picture take the press whole**, also where the cursor
   line crosses them, and stand clear of the handles of a loop.
 - **The wheel is a command**: Shift and the wheel zoom time around the cursor
