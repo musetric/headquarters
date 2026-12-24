@@ -463,7 +463,8 @@ moves it
   edge's** from its start to its end, by the mouse and by a finger that moves at
   once or rests first; above the handle the line is the cursor's. **A tap in the
   dark beside the loop is a command**: it takes the loop to the line before or
-  after, or by its own length in a song with no lyrics. The loop and the view
+  after. In a song with no lyrics it takes the loop on or back by its own number
+  of bars, or by its length when it does not lie on bars. The loop and the view
   glide there together over 0.5 s: the edges stand still on the screen, and the
   cursor goes from the first of them with the song, which plays from the
   loop's start at once. A drag, a pinch or the wheel that begins in the dark is
