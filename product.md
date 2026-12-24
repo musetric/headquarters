@@ -62,6 +62,14 @@ code ([design.md](practices/design.md#domain-driven-design)).
   the onset of vibrato, belong to their note, and no written score is needed:
   rounding would hide what makes a student's singing differ from the
   singer's.
+- **Places to sing again**: at most three places of a recording that are the
+  farthest from the singer, in how high the notes are, in whichever octave, or
+  in when they come. The app names them only when a recording has ended, never
+  while the user sings, says of each what to do there, and gives no mark: the
+  words, the breath and the feeling are for the ear, and another note may be
+  the user's own choice. A place is named only where the song's own lead and
+  the user's voice are both certain, and only after 15 s sung over the lines,
+  since a wrong remark costs more trust than a missed one.
 - **Export**: a file of the mix, the key and the tempo the user hears, which
   can be changed in the export the same way as in the player.
 
