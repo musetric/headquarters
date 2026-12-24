@@ -30,6 +30,11 @@ browser's, and `packages/measure` checks either through their one protocol
   about 0.4 s, cannot be changed, so the picture waits for the sound instead
   of running ahead of it. After a calibration the cursor is within 5 ms of
   what is heard ([#1072](https://github.com/musetric/musetric/issues/1072)).
+  In Safari the site can measure the delays of the output and the microphone
+  only together: a take is placed right, but the cursor runs ahead of the
+  sound by what Safari does not report of the output's delay, about 10 ms on
+  a Mac's loudspeakers and wired headphones and not measured on Bluetooth or
+  an iPhone ([#1658](https://github.com/musetric/musetric/pull/1658)).
   A calibration is of one output: if the output changes during it, for
   example when headphones are plugged in, it stops, keeps nothing, and a
   notice over the page asks to run it again, so a delay measured partly on
@@ -214,10 +219,14 @@ browser's, and `packages/measure` checks either through their one protocol
 - **Only the native engine monitors**, since only it hears the microphone and
   plays in one callback; the browser says plainly that it cannot.
 - **The voice in the headphones holds the take's level**
-  ([The voice's level](#the-voices-level)), raised by a boost the singer
-  sets from 0 to +18 dB, +6 dB at first, and by "Your voice" in the mix,
-  0 to 200 %. The louder the voice, the more often the song dips under its
-  peaks, so the controls warn above +6 dB and above 100 %.
+  ([The voice's level](#the-voices-level)) and has one volume, "Your voice"
+  in the mix, 0 to 150 %. 100 % is 9 dB over the take's level: there a singer
+  hears themselves well over the song, as was found by ear on a phone with
+  wired headphones. 150 % is 3.5 dB more. At full scale the engine lowers the
+  song and the voice together, and the louder the voice, the more often this
+  happens. So over 100 % the volume mostly gives more of the voice than of the
+  song, and its bar warns there
+  ([#2036](https://github.com/musetric/musetric/issues/2036)).
 
 ## A take on the speaker
 
