@@ -186,6 +186,15 @@ for each task, as [practices/resources.md](../practices/resources.md) says.
   with `--adj`, though `--get` reads the volume. A run presses the volume keys
   through `input keyevent` and reads the volume back after each press. The
   Galaxy S24 Ultra takes `--set`.
+- **The OnePlus 9RT gives its short path to sound only to apps on a list.** Its
+  audio service asks a library of the maker whether an app may have an MMAP
+  stream of AAudio, and the answer is the list `aaudio-compatible-apps` in
+  `/system_ext/etc/Multimedia_Daemon_List.xml`: eight names, tests and meters
+  of latency and one karaoke. Musetric is not among them, so its output there
+  is always a legacy one, whatever it asks for, and a sound comes to the ear
+  about 20 ms later. OboeTester is on the list, so what it measures there is
+  not what the app gets. Only the maker changes the list
+  ([#2053](https://github.com/musetric/musetric/issues/2053)).
 - **A stream can outlive its app.** On the Galaxy S24 Ultra a client whose
   process was gone held the exclusive MMAP endpoint of AAudio until a reboot,
   and the app's output got only a slower path meanwhile
