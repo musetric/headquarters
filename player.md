@@ -398,10 +398,18 @@ moves it
   the song plays on from where it stood.
 - **A pinch zooms**: time around the cursor line, so the moment under the line
   stays, and pitch around the fingers. With the mouse, a drag with Shift
-  zooms.
+  zooms, and so do a drag up or down and the wheel on the names of the notes.
 - **A zoom of the pitches is the user's choice and stays while the song is
-  open**, over a pause, a seek, another view and a loop. In Spectrum the part
-  chosen stands still, and a drag across the pitches moves it for good.
+  open**, over a pause, a seek, another view and a loop. Notes shows from 12 to
+  48 semitones. In Spectrum the part chosen, an octave at least, stands still,
+  and a drag across the pitches moves it for good; its low part, its high part
+  and the whole range are also in the menu of the lanes. While a choice holds,
+  one button gives the usual size back, "Auto size" in Notes and "Whole range"
+  in Spectrum, as a double click on the names of the notes does outside a loop.
+  A zoom that ends within 7 % of the usual size is no choice
+  ([#2021](https://github.com/musetric/musetric/issues/2021)).
+- **The buttons over the picture take the press whole**, also where the cursor
+  line crosses them, and stand clear of the handles of a loop.
 - **The wheel is a command**: Shift and the wheel zoom time around the cursor
   line, Ctrl and the wheel zoom pitch around the pointer, and the song neither
   stops nor seeks.
@@ -457,6 +465,10 @@ moves it
   last scroll they stay where the user left them, except at a seek the user
   makes; then, while the song plays or records, they come back to the active
   line.
+- **In a loop only its own lines are active**: the first one from the loop's
+  start and the last one to its end, whatever is sung beside them, and none in a
+  loop without words. So the lyrics never move to a line the loop does not sing
+  ([#2101](https://github.com/musetric/musetric/issues/2101)).
 - **A tap on a word is a command**: it seeks to just before the word and
   holds nothing. A tap on a word outside a loop moves the loop to that word's
   line; with finished tries it first asks which of them stays.
@@ -515,6 +527,10 @@ moves it
 - **A Stop after the last word of the loop keeps the try**, and before it
   drops the try
   ([#2028](https://github.com/musetric/musetric/issues/2028)).
+- **Another try is heard from the same place** of the song, so that the two are
+  compared there; the one already heard, pressed again, starts the loop anew. A
+  press on a try while another is sung drops the unfinished one
+  ([#2030](https://github.com/musetric/musetric/issues/2030)).
 - **A loop's turn** wraps the cursor to the loop's start with no step back and
   nothing shown past its end, and the sound crosses from the loop's end to its
   start over 31 ms, at equal power, as the owner chose by ear
