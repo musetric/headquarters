@@ -399,6 +399,8 @@ moves it
 - **A pinch zooms**: time around the cursor line, so the moment under the line
   stays, and pitch around the fingers. With the mouse, a drag with Shift
   zooms, and so do a drag up or down and the wheel on the names of the notes.
+  A pinch on a trackpad zooms the pitches as far as one on a touch screen,
+  fingers twice as far apart twice the zoom, and does not hold the song.
 - **A zoom of the pitches is the user's choice and stays while the song is
   open**, over a pause, a seek, another view and a loop. Notes shows from 12 to
   48 semitones. In Spectrum the part chosen, an octave at least, stands still,
