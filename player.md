@@ -221,6 +221,13 @@ browser's, and `packages/measure` checks either through their one protocol
   that came too late leaves the mixer. One stall of the phone can do that, so
   it is tried anew after a calibration, with another microphone or output, or
   by "Try again" in the audio settings.
+- **The app says what to connect and what it gives, never what is wrong**
+  ([#2039](https://github.com/musetric/musetric/issues/2039)). One line in the
+  audio settings says it: under the output, or under the microphone when it is
+  about the microphone or about both. On a computer and in a browser it names
+  the apps on Android and iOS. The first wired or USB headphones bring one
+  notice, once ever: never while the song plays or a take is recorded, and
+  never after the singer has turned the voice on.
 - **The apps on Windows and macOS do not play the voice, and say so.** On
   Windows it would come too late: the system's mixer and the driver take
   longer than the limit on every output measured
