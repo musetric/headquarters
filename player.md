@@ -206,6 +206,17 @@ browser's, and `packages/measure` checks either through their one protocol
   ([#1496](https://github.com/musetric/musetric/issues/1496)), and the voice
   must not howl there either
   ([#1672](https://github.com/musetric/musetric/issues/1672)).
+- **"Hear yourself" in the mixer is its one control**, after the tracks and
+  past a divider, since the voice is in no take and no export
+  ([#2038](https://github.com/musetric/musetric/issues/2038)). It stands only
+  where the voice can be heard. 0 % closes the microphone and more opens it,
+  so there is no switch. It stands at 0 % each time the app starts, so nothing
+  opens the microphone by itself, and its icon brings the last volume back,
+  100 % the first time. When the headphones are unplugged the voice is silent
+  at once, and it comes back with the next ones that can carry it. A voice
+  that came too late leaves the mixer. One stall of the phone can do that, so
+  it is tried anew after a calibration, with another microphone or output, or
+  by "Try again" in the audio settings.
 - **The apps on Windows and macOS do not play the voice, and say so.** On
   Windows it would come too late: the system's mixer and the driver take
   longer than the limit on every output measured
@@ -214,11 +225,8 @@ browser's, and `packages/measure` checks either through their one protocol
   built-in microphone
   ([#1498](https://github.com/musetric/musetric/issues/1498#issuecomment-7354254111));
   whether the voice in wired headphones fits the limit is not measured there.
-  The systems do not report the whole delay, so the app says how late the
-  voice would come at least only where a calibration is kept, and opens no
-  microphone to learn more. It points the singer to the direct monitoring of
-  an audio interface. It does not take a device away from other programs to
-  play the voice sooner.
+  The app does not take a device away from other programs to play the voice
+  sooner.
 - **The voice stays as it was sung**: dry, with one light room reverb that
   the singer can turn to zero, and no correction of its pitch. The reverb
   sounds in the headphones only; the take is recorded dry, and the control
@@ -226,10 +234,10 @@ browser's, and `packages/measure` checks either through their one protocol
 - **Only the native engine monitors**, since only it hears the microphone and
   plays in one callback; the browser says plainly that it cannot.
 - **The voice in the headphones holds the take's level**
-  ([The voice's level](#the-voices-level)) and has one volume, "Your voice"
-  in the mix, 0 to 150 %. 100 % is 9 dB over the take's level: there a singer
-  hears themselves well over the song, as was found by ear on a phone with
-  wired headphones. 150 % is 3.5 dB more. At full scale the engine lowers the
+  ([The voice's level](#the-voices-level)) and has one volume, "Hear
+  yourself" in the mix, 0 to 150 %. 100 % is 9 dB over the take's level: there
+  a singer hears themselves well over the song, as was found by ear on a phone
+  with wired headphones. 150 % is 3.5 dB more. At full scale the engine lowers the
   song and the voice together, and the louder the voice, the more often this
   happens. So over 100 % the volume mostly gives more of the voice than of the
   song, and its bar warns there
