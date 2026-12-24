@@ -531,10 +531,12 @@ moves it
   are heard; the beats that a song has not begun with yet pass in silence. The
   moment to sing is the first word of the loop, or the loop's start when that
   word comes more than 1 s after it, and the try is written from the loop's
-  start. A press on the picture, the microphone or Stop takes the count back
-  and leaves the song at the loop's start; any other seek takes it back and
-  goes where it was asked to
-  ([#2032](https://github.com/musetric/musetric/issues/2032)).
+  start ([#2032](https://github.com/musetric/musetric/issues/2032)).
+- **Taking the count back undoes Record.** A press on the picture, the
+  microphone or the key R gives back the loop as it was, standing or playing,
+  from its start. Stop leaves the song standing there. Any other seek takes
+  the count back too and goes where it was asked to
+  ([#2127](https://github.com/musetric/musetric/issues/2127)).
 - **A Stop after the last word of the loop keeps the try**, and before it
   drops the try
   ([#2028](https://github.com/musetric/musetric/issues/2028)).
