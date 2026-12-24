@@ -636,7 +636,11 @@ moves it
   ([#2027](https://github.com/musetric/musetric/issues/2027)). Before a reload,
   a closed tab or another address the browser asks in its own words, also while
   a try is being sung; Safari on the iPhone never does
-  ([#2192](https://github.com/musetric/musetric/issues/2192)).
+  ([#2192](https://github.com/musetric/musetric/issues/2192)). In the app on a
+  computer closing the window asks as leaving the song does. The window can
+  always be closed: a second press while the question stands does it, and so
+  does a page that gives no answer in 3 seconds. Cmd+Q on the Mac asks nothing
+  ([#2200](https://github.com/musetric/musetric/issues/2200)).
 - **A loop's turn** wraps the cursor to the loop's start with no step back and
   nothing shown past its end, and the sound crosses from the loop's end to its
   start over 31 ms, at equal power, as the owner chose by ear
