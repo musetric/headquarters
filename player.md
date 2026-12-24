@@ -243,6 +243,13 @@ browser's, and `packages/measure` checks either through their one protocol
   that came too late leaves the mixer. One stall of the phone can do that, so
   it is tried anew after a calibration, with another microphone or output, or
   by "Try again" in the audio settings.
+- **The app says what to connect and what it gives, never what is wrong**
+  ([#2039](https://github.com/musetric/musetric/issues/2039)). One line in the
+  audio settings says it: under the output, or under the microphone when it is
+  about the microphone or about both. On a computer and in a browser it names
+  the apps on Android and iOS. The first wired or USB headphones bring one
+  notice, once ever: never while the song plays or a take is recorded, and
+  never after the singer has turned the voice on.
 - **The apps on Windows and macOS do not play the voice, and say so.** On
   Windows it would come too late: the system's mixer and the driver take
   longer than the limit on every output measured
@@ -253,10 +260,11 @@ browser's, and `packages/measure` checks either through their one protocol
   whether the voice in wired headphones fits the limit is not measured there.
   The app does not take a device away from other programs to play the voice
   sooner.
-- **The voice stays as it was sung**: dry, with one light room reverb that
-  the singer can turn to zero, and no correction of its pitch. The reverb
-  sounds in the headphones only; the take is recorded dry, and the control
-  says so ([#1496](https://github.com/musetric/musetric/issues/1496)).
+- **The voice stays as it was sung**, with no correction of its pitch and with
+  a reverb the singer chooses: Room, Plate or Hall, from 0 to 100 %, Room at
+  40 % at first ([#2051](https://github.com/musetric/musetric/issues/2051)).
+  The reverb sounds in the headphones only; the take is recorded dry, and the
+  control says so ([#1496](https://github.com/musetric/musetric/issues/1496)).
 - **Only the native engine monitors**, since only it hears the microphone and
   plays in one callback; the browser says plainly that it cannot.
 - **The voice in the headphones holds the take's level**
@@ -316,6 +324,12 @@ browser's, and `packages/measure` checks either through their one protocol
   the recording hold the cleaned run, and the run as it was sung is kept beside
   them, so a cleaning that did not end, for example when the app was killed,
   runs again when the app starts.
+- **A loop's try sung there is cleaned once it is kept**
+  ([#2033](https://github.com/musetric/musetric/issues/2033)). The engine
+  keeps the song beside the try as beside a run, and a kept try takes it into
+  the recording, where the host cleans it as any take. Until then the try is
+  heard as it was sung, with the song in it; a try that is not kept takes its
+  song with it.
 - **What is left.** On an Android phone the song falls about 19 dB, as far
   as the noise of the room and the microphone; of what stands over that noise
   about 30 dB goes, with a voice anywhere from 10 dB under the song to 20 dB
@@ -489,7 +503,8 @@ moves it
   edge's** from its start to its end, by the mouse and by a finger that moves at
   once or rests first; above the handle the line is the cursor's. **A tap in the
   dark beside the loop is a command**: it takes the loop to the line before or
-  after, or by its own length in a song with no lyrics. The loop and the view
+  after. In a song with no lyrics it takes the loop on or back by its own number
+  of bars, or by its length when it does not lie on bars. The loop and the view
   glide there together over 0.5 s: the edges stand still on the screen, and the
   cursor goes from the first of them with the song, which plays from the
   loop's start at once. A drag, a pinch or the wheel that begins in the dark is
