@@ -302,6 +302,12 @@ browser's, and `packages/measure` checks either through their one protocol
   the recording hold the cleaned run, and the run as it was sung is kept beside
   them, so a cleaning that did not end, for example when the app was killed,
   runs again when the app starts.
+- **A loop's try sung there is cleaned once it is kept**
+  ([#2033](https://github.com/musetric/musetric/issues/2033)). The engine
+  keeps the song beside the try as beside a run, and a kept try takes it into
+  the recording, where the host cleans it as any take. Until then the try is
+  heard as it was sung, with the song in it; a try that is not kept takes its
+  song with it.
 - **What is left.** On an Android phone the song falls about 19 dB, as far
   as the noise of the room and the microphone; of what stands over that noise
   about 30 dB goes, with a voice anywhere from 10 dB under the song to 20 dB
