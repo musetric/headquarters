@@ -79,6 +79,12 @@ browser's, and `packages/measure` checks either through their one protocol
   the player stops where the sound stopped and keeps a take in progress; when
   the system gives the sound back, nothing plays by itself until Play or
   Record ([#1452](https://github.com/musetric/musetric/issues/1452)).
+- **When the page is left while the song plays** and the browser brings the
+  same page back, by Back or Forward, the player stands where it was left, in
+  every browser: nothing plays by itself, and Play or Record goes on from
+  there. A leave that is called off at the browser's question is no leave: the
+  page and an unkept try stay as they were
+  ([#2205](https://github.com/musetric/musetric/issues/2205)).
 - **When the output in use vanishes**, because a plug is pulled, a USB
   device is unplugged or Bluetooth headphones turn off or run flat, the player
   stops at once where the sound stopped and keeps a take in progress, as when
