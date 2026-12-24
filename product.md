@@ -119,18 +119,18 @@ code ([design.md](practices/design.md#domain-driven-design)).
     workaround of a browser, such as its output clock and the alignment of
     its microphone, stays inside it. It holds one microphone for an open
     project page: the first use opens it, and every use shares it, the takes,
-    the tries, the level and the timing in the audio settings, a calibration
-    and the step that sets the voice level. It lets the microphone go after
-    three minutes without a use, and at once when the page is hidden, the
-    project closes or access is lost; another input opens it anew. The
-    browser shows the microphone in use while it is held. A fresh opening is
-    ready only once the browser has
-    settled it: until then a take, a try or a calibration waits under a
-    visible state that the microphone is being prepared, and the song starts
-    after it. WebKit on macOS treats every fresh opening as a voice call for
-    a few seconds, whatever the page asks, and takes out most of what the
-    microphone hears; a microphone that stays open hears the song after that
-    window, while one opened for each use would start every take inside it
+    the tries, the level and the timing in the audio settings, and the
+    calibrations of the timing and of the microphone's volume. It lets the
+    microphone go after three minutes without a use, and at once when the
+    page is hidden, the project closes or access is lost; another input opens
+    it anew. The browser shows the microphone in use while it is held. A fresh
+    opening is ready only once the browser has settled it: until then a take,
+    a try or a calibration waits under a visible state that the microphone is
+    being prepared, and the song starts after it. WebKit on macOS treats every
+    fresh opening as a voice call for a few seconds, whatever the page asks,
+    and takes out most of what the microphone hears; a microphone that stays
+    open hears the song after that window, while one opened for each use would
+    start every take inside it
     ([musetric/musetric#1870](https://github.com/musetric/musetric/issues/1870),
     [musetric/musetric#1872](https://github.com/musetric/musetric/issues/1872)).
     On iOS, where every browser is WebKit, that window is not there, and a
@@ -225,14 +225,15 @@ microphone the product may not use
   audio settings asks the system nothing and shows no box, and nothing opens
   a microphone only to learn whether it may.
 - **The audio settings show the state in place.** The output stays as it is
-  in every state. The microphone's part, its input, level and voice level
-  and the timing, which a calibration needs, shows while access is allowed.
-  Otherwise one row stands in its place: the microphone is not allowed yet,
-  with a button that asks the system, or there is no access and who blocks
-  it, with a button that opens the access box. This row is the microphone's part in that state, not a notice: it takes no more
-  room than the part it stands for and moves nothing else.
+  in every state. The microphone's part, its input, level and volume and the
+  timing, which a calibration needs, shows while access is allowed. Otherwise
+  one row stands in its place: the microphone is not allowed yet, with a
+  button that asks the system, or there is no access and who blocks it, with a
+  button that opens the access box. This row is the microphone's part in that
+  state, not a notice: it takes no more room than the part it stands for and
+  moves nothing else.
 - **A use while access is blocked opens the access box, and only it.** The
-  uses are Record and a loop's try, a calibration, the voice level's step,
+  uses are Record and a loop's try, a calibration of either kind,
   the singer's own voice and the choice of an input. The action does not
   start, and nothing of it opens under the box. While access is not asked,
   the use asks the system first: after a yes it goes on as pressed, and
