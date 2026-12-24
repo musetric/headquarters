@@ -147,13 +147,16 @@ browser's, and `packages/measure` checks either through their one protocol
   microphone or through a loop's count, shows as a wait.
 - **One take at a time in a project.** While a take is recorded, the host
   refuses a Record into the same project from any page or device and says
-  that a take is in progress. A take whose connection has been out for 10 s
-  or more no longer holds the project: a new Record ends it at once with what
-  reached the host, without waiting out its minute, and its page then finds
-  it ended and drops the rest. So a user who reloads after a drop and records
-  again starts anew, and the old take, which did not come back within 10 s,
-  is over. For now a project has one writer, as if one user worked in it at a
-  time; several at once wait for a case that needs them.
+  that a take is in progress. A page that is left while it records, by a
+  reload, another address, Back or a closed tab, ends its take itself: what
+  was sung is kept, and the next Record begins at once, from any page
+  ([#2190](https://github.com/musetric/musetric/issues/2190)). A take whose
+  connection broke holds the project for 10 s, and a Record meanwhile is
+  refused with the words that the last take is still being saved. After that
+  a new Record ends it at once with what reached the host, without waiting
+  out its minute, and its page then finds it ended and drops the rest. For now
+  a project has one writer, as if one user worked in it at a time; several at
+  once wait for a case that needs them.
 
 ## The voice's level
 
