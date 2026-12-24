@@ -45,14 +45,20 @@ code ([design.md](practices/design.md#domain-driven-design)).
   practice on one phrase feeds the recording without its weaker tries. Playing
   a range of the song, once or in a cycle, belongs to the player and serves
   more than the loop.
-- **Key, tempo and octave**: the key moves by semitones, up to six up or
-  down, and by an octave up or down. The octave does not shift the song,
-  since every way tried to shift a whole mix by an octave distorted it: it
-  moves the singer's line in the picture and in the comparison, so that a
-  user can sing an octave away and still see whether they hit the notes. Only
-  the lead voice is concerned. On request, the singer's voice and the user's
-  takes are heard in the user's octave: the lead stem is pitch-shifted with
-  its formants kept, which sounds processed
+- **Key, tempo and octave**: the key moves by semitones, up to six up or down,
+  and by an octave up or down. The octave does not shift the song, since every
+  way tried to shift a whole mix by an octave distorted it: it moves the
+  singer's line in the picture and in the comparison, so that a user can sing
+  an octave away and still see whether they hit the notes. Only the lead voice
+  is concerned. A take keeps the octave it was sung in. When the user has sung
+  an octave away for several seconds, the app says so, while they sing and
+  once more after it, and offers to shift the notes. That take then moves
+  whole to the singer's line, and its sound and its file stay. Nothing is said
+  of a fifth, of two octaves or of a voice that changes octaves. The choice of
+  the octave ends with the visit of the song
+  ([#2024](https://github.com/musetric/musetric/issues/2024)). On request, the
+  singer's voice and the user's takes are heard in the user's octave: the lead
+  stem is pitch-shifted with its formants kept, which sounds processed
   ([musetric/musetric#1041](https://github.com/musetric/musetric/pull/1041),
   [#1042](https://github.com/musetric/musetric/issues/1042)). The backing and
   the instrumental never move by an octave.
@@ -342,9 +348,10 @@ and it waits on three things:
   picture, such as pitch, timing, breath, gestures or vibrato, is explained
   the first time it appears in the student's singing. It never gives a score,
   a percentage or a similarity in place of the picture and an action, and
-  shows no hints or verdicts while the student sings: an amateur cannot judge
+  says nothing of the singing while the student sings: an amateur cannot judge
   their own singing, and neither a raw picture nor a number says what to
-  change, while one explained goal on a short piece does.
+  change, while one explained goal on a short piece does. Only what is wrong
+  with a setting is said at once, such as the octave of the notes.
 - **The browser version is the site**
   ([#1115](https://github.com/musetric/musetric/issues/1115)): a visitor tries
   Musetric with nothing installed and no server that receives the song.
