@@ -505,6 +505,11 @@ moves it
 - **A Stop after the last word of the loop keeps the try**, and before it
   drops the try
   ([#2028](https://github.com/musetric/musetric/issues/2028)).
+- **Finished tries never go without an answer.** Closing the loop, taking it to
+  another line, leaving the song and opening another recording first ask what
+  stays, the chosen try or the original. Dismissing the question leaves all as
+  it was. A try still being sung is dropped unasked
+  ([#2027](https://github.com/musetric/musetric/issues/2027)).
 - **A loop's turn** wraps the cursor to the loop's start with no step back and
   nothing shown past its end, and the sound crosses from the loop's end to its
   start over 31 ms, at equal power, as the owner chose by ear
