@@ -115,14 +115,14 @@ code ([design.md](practices/design.md#domain-driven-design)).
     calibrations of the timing and of the microphone's volume. It lets the
     microphone go after three minutes without a use, and at once when the
     page is hidden, the project closes or access is lost; another input opens
-    it anew. The browser shows the microphone in use while it is held. A fresh opening is
-    ready only once the browser has
-    settled it: until then a take, a try or a calibration waits under a
-    visible state that the microphone is being prepared, and the song starts
-    after it. WebKit on macOS treats every fresh opening as a voice call for
-    a few seconds, whatever the page asks, and takes out most of what the
-    microphone hears; a microphone that stays open hears the song after that
-    window, while one opened for each use would start every take inside it
+    it anew. The browser shows the microphone in use while it is held. A fresh
+    opening is ready only once the browser has settled it: until then a take,
+    a try or a calibration waits under a visible state that the microphone is
+    being prepared, and the song starts after it. WebKit on macOS treats every
+    fresh opening as a voice call for a few seconds, whatever the page asks,
+    and takes out most of what the microphone hears; a microphone that stays
+    open hears the song after that window, while one opened for each use would
+    start every take inside it
     ([musetric/musetric#1870](https://github.com/musetric/musetric/issues/1870),
     [musetric/musetric#1872](https://github.com/musetric/musetric/issues/1872)).
     On iOS, where every browser is WebKit, that window is not there, and a
