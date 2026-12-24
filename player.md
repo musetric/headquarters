@@ -399,6 +399,8 @@ moves it
 - **A pinch zooms**: time around the cursor line, so the moment under the line
   stays, and pitch around the fingers. With the mouse, a drag with Shift
   zooms, and so do a drag up or down and the wheel on the names of the notes.
+  A pinch on a trackpad zooms the pitches as far as one on a touch screen,
+  fingers twice as far apart twice the zoom, and does not hold the song.
 - **A zoom of the pitches is the user's choice and stays while the song is
   open**, over a pause, a seek, another view and a loop. Notes shows from 12 to
   48 semitones. In Spectrum the part chosen, an octave at least, stands still,
@@ -459,12 +461,16 @@ moves it
   follows the pointer.
 - **A finger only moves the song**: a drag moves it, the width of the lanes
   or of the bar standing for the whole song, and a tap seeks nowhere.
-- **In a loop the progress bar stands for the loop**: it shows the same window
-  of time as the picture, with the loop's edges and the dark beside them, and
-  both work there as on the picture. A press inside the loop seeks there, by a
-  finger too, since a loop is wide enough on the bar to be hit. The whole song
-  stays as a thin line above, and a press on it takes the loop to the line sung
-  there ([#2029](https://github.com/musetric/musetric/issues/2029)).
+- **In a loop the progress bar and the tracks stand for the loop**: they show
+  the same window of time as the picture, with the loop's edges and the dark
+  beside them, and both work there as on the picture. A press inside the loop
+  seeks there, by a finger too, since a loop is wide enough there to be hit. The
+  whole song stays as a thin line above the bar, and a press on it takes the
+  loop to the line sung there
+  ([#2029](https://github.com/musetric/musetric/issues/2029),
+  [#2031](https://github.com/musetric/musetric/issues/2031)).
+- **The recording's track shows what is heard of it**: in a loop the chosen try,
+  over its place in the recording, while it is sung and after.
 
 ### The lyrics
 
@@ -534,10 +540,12 @@ moves it
   are heard; the beats that a song has not begun with yet pass in silence. The
   moment to sing is the first word of the loop, or the loop's start when that
   word comes more than 1 s after it, and the try is written from the loop's
-  start. A press on the picture, the microphone or Stop takes the count back
-  and leaves the song at the loop's start; any other seek takes it back and
-  goes where it was asked to
-  ([#2032](https://github.com/musetric/musetric/issues/2032)).
+  start ([#2032](https://github.com/musetric/musetric/issues/2032)).
+- **Taking the count back undoes Record.** A press on the picture, the
+  microphone or the key R gives back the loop as it was, standing or playing,
+  from its start. Stop leaves the song standing there. Any other seek takes
+  the count back too and goes where it was asked to
+  ([#2127](https://github.com/musetric/musetric/issues/2127)).
 - **A Stop after the last word of the loop keeps the try**, and before it
   drops the try
   ([#2028](https://github.com/musetric/musetric/issues/2028)).
