@@ -38,9 +38,14 @@ browser's, and `packages/measure` checks either through their one protocol
   A calibration is of one output: if the output changes during it, for
   example when headphones are plugged in, it stops, keeps nothing, and a
   notice over the page asks to run it again, so a delay measured partly on
-  another output is never kept. The number can also be set by hand: after a
-  take, on that take, whose wave is laid on the singer's while the two are
-  heard in rounds. The take itself stays where it lies.
+  another output is never kept. Once kept, it is let go when the output's delay
+  has stayed more than 30 ms away from it for 3 s: that can be the only sign
+  that another output took over, while Chrome can also tell a wrong delay for a
+  moment. Record then looks at the delay once more before it asks for a new
+  calibration ([#2198](https://github.com/musetric/musetric/issues/2198)). The
+  number can also be set by hand: after a take, on that take, whose wave is
+  laid on the singer's while the two are heard in rounds. The take itself
+  stays where it lies.
 - **While playing, the cursor never steps back** except at a seek or a loop's
   turn, and never stands still unless the user holds it, the player waits for
   missing audio, or the output is silent for a moment, as while another one
