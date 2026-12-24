@@ -342,7 +342,8 @@ mouse do on each view what this section states, and nothing more.
   song sounds from the moment where the glide stopped. After Stop the song
   stays stopped where the glide stops.
 - **A command acts once and holds nothing**: a key, the wheel or a button.
-  Space plays and stops, and the arrows seek 5 s back or ahead.
+  Space plays and stops, the arrows seek 5 s back or ahead, and in a loop the
+  arrows with Shift take it to the line before or after.
 - **During a take** the user may still hold, drag and seek: the take keeps
   what was sung before the hold, records nothing while held and goes on at
   the release; a seek drops a loop's try in progress
@@ -385,12 +386,22 @@ moves it
 ([#1421](https://github.com/musetric/musetric/issues/1421)).
 
 - **A drag moves the picture**: along time it moves the song under the line,
-  across it moves the pitches, and a flick goes on with inertia.
+  across it looks aside at higher or lower pitches, and a flick goes on with
+  inertia.
+- **One finger looks aside, two fingers choose.** A finger drifts by chance
+  and two do not. So a drag across the pitches comes back 5 s after the user's
+  last touch, while the song plays or records, as the lyrics do, and at once
+  by "Back to the voice" in Notes. A seek brings it back too, and a stopped
+  song moves nothing by itself
+  ([#2021](https://github.com/musetric/musetric/issues/2021)).
 - **A tap or a click seeks nowhere.** It stops the song while it presses, and
   the song plays on from where it stood.
 - **A pinch zooms**: time around the cursor line, so the moment under the line
   stays, and pitch around the fingers. With the mouse, a drag with Shift
   zooms.
+- **A zoom of the pitches is the user's choice and stays while the song is
+  open**, over a pause, a seek, another view and a loop. In Spectrum the part
+  chosen stands still, and a drag across the pitches moves it for good.
 - **The wheel is a command**: Shift and the wheel zoom time around the cursor
   line, Ctrl and the wheel zoom pitch around the pointer, and the song neither
   stops nor seeks.
@@ -404,7 +415,17 @@ moves it
   a control: a drag of it moves the edge, at least 1 s from the other,
   scrolls the view when it nears the side of the screen, and plays a second
   at the edge when let go
-  ([#1051](https://github.com/musetric/musetric/issues/1051)).
+  ([#1051](https://github.com/musetric/musetric/issues/1051)). The cursor line
+  often lies on the first edge, and there **a press on the handle is the
+  edge's** from its start to its end, by the mouse and by a finger that moves at
+  once or rests first; above the handle the line is the cursor's. **A tap in the
+  dark beside the loop is a command**: it takes the loop to the line before or
+  after, or by its own length in a song with no lyrics. The loop and the view
+  glide there together over 0.5 s: the edges stand still on the screen, and the
+  cursor goes from the first of them with the song, which plays from the
+  loop's start at once. A drag, a pinch or the wheel that begins in the dark is
+  the picture's
+  ([#2029](https://github.com/musetric/musetric/issues/2029)).
 
 ### The tracks and the progress bar: the mouse clicks, a finger moves
 
@@ -427,8 +448,8 @@ moves it
   makes; then, while the song plays or records, they come back to the active
   line.
 - **A tap on a word is a command**: it seeks to just before the word and
-  holds nothing. While a loop has no try, a tap on a word outside it moves the
-  loop to that word's line.
+  holds nothing. A tap on a word outside a loop moves the loop to that word's
+  line; with finished tries it first asks which of them stays.
 - **A drag over words sets a loop over them**; a finger starts it with a still
   press of 350 ms.
 
