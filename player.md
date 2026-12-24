@@ -433,12 +433,16 @@ moves it
   follows the pointer.
 - **A finger only moves the song**: a drag moves it, the width of the lanes
   or of the bar standing for the whole song, and a tap seeks nowhere.
-- **In a loop the progress bar stands for the loop**: it shows the same window
-  of time as the picture, with the loop's edges and the dark beside them, and
-  both work there as on the picture. A press inside the loop seeks there, by a
-  finger too, since a loop is wide enough on the bar to be hit. The whole song
-  stays as a thin line above, and a press on it takes the loop to the line sung
-  there ([#2029](https://github.com/musetric/musetric/issues/2029)).
+- **In a loop the progress bar and the tracks stand for the loop**: they show
+  the same window of time as the picture, with the loop's edges and the dark
+  beside them, and both work there as on the picture. A press inside the loop
+  seeks there, by a finger too, since a loop is wide enough there to be hit. The
+  whole song stays as a thin line above the bar, and a press on it takes the
+  loop to the line sung there
+  ([#2029](https://github.com/musetric/musetric/issues/2029),
+  [#2031](https://github.com/musetric/musetric/issues/2031)).
+- **The recording's track shows what is heard of it**: in a loop the chosen try,
+  over its place in the recording, while it is sung and after.
 
 ### The lyrics
 
