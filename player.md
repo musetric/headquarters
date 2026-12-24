@@ -38,9 +38,14 @@ browser's, and `packages/measure` checks either through their one protocol
   A calibration is of one output: if the output changes during it, for
   example when headphones are plugged in, it stops, keeps nothing, and a
   notice over the page asks to run it again, so a delay measured partly on
-  another output is never kept. The number can also be set by hand: after a
-  take, on that take, whose wave is laid on the singer's while the two are
-  heard in rounds. The take itself stays where it lies.
+  another output is never kept. Once kept, it is let go when the output's delay
+  has stayed more than 30 ms away from it for 3 s: that can be the only sign
+  that another output took over, while Chrome can also tell a wrong delay for a
+  moment. Record then looks at the delay once more before it asks for a new
+  calibration ([#2198](https://github.com/musetric/musetric/issues/2198)). The
+  number can also be set by hand: after a take, on that take, whose wave is
+  laid on the singer's while the two are heard in rounds. The take itself
+  stays where it lies.
 - **While playing, the cursor never steps back** except at a seek or a loop's
   turn, and never stands still unless the user holds it, the player waits for
   missing audio, or the output is silent for a moment, as while another one
@@ -653,7 +658,11 @@ moves it
   ([#2027](https://github.com/musetric/musetric/issues/2027)). Before a reload,
   a closed tab or another address the browser asks in its own words, also while
   a try is being sung; Safari on the iPhone never does
-  ([#2192](https://github.com/musetric/musetric/issues/2192)).
+  ([#2192](https://github.com/musetric/musetric/issues/2192)). In the app on a
+  computer closing the window asks as leaving the song does. The window can
+  always be closed: a second press while the question stands does it, and so
+  does a page that gives no answer in 3 seconds. Cmd+Q on the Mac asks nothing
+  ([#2200](https://github.com/musetric/musetric/issues/2200)).
 - **A loop's turn** wraps the cursor to the loop's start with no step back and
   nothing shown past its end, and the sound crosses from the loop's end to its
   start over 31 ms, at equal power, as the owner chose by ear
