@@ -441,6 +441,12 @@ moves it
   follows the pointer.
 - **A finger only moves the song**: a drag moves it, the width of the lanes
   or of the bar standing for the whole song, and a tap seeks nowhere.
+- **In a loop the progress bar stands for the loop**: it shows the same window
+  of time as the picture, with the loop's edges and the dark beside them, and
+  both work there as on the picture. A press inside the loop seeks there, by a
+  finger too, since a loop is wide enough on the bar to be hit. The whole song
+  stays as a thin line above, and a press on it takes the loop to the line sung
+  there ([#2029](https://github.com/musetric/musetric/issues/2029)).
 
 ### The lyrics
 
@@ -455,6 +461,10 @@ moves it
   last scroll they stay where the user left them, except at a seek the user
   makes; then, while the song plays or records, they come back to the active
   line.
+- **In a loop only its own lines are active**: the first one from the loop's
+  start and the last one to its end, whatever is sung beside them, and none in a
+  loop without words. So the lyrics never move to a line the loop does not sing
+  ([#2101](https://github.com/musetric/musetric/issues/2101)).
 - **A tap on a word is a command**: it seeks to just before the word and
   holds nothing. A tap on a word outside a loop moves the loop to that word's
   line; with finished tries it first asks which of them stays.
@@ -463,14 +473,28 @@ moves it
 
 ### The volume of a track
 
+- **100 % is the track as it is, and the bar goes on to 150 %**, for a voice
+  that is too quiet in the song
+  ([#2034](https://github.com/musetric/musetric/issues/2034)). Up to 100 % on
+  every track nothing touches the sound, bit for bit. While any track stands
+  over it, the player holds the whole mix under full scale.
+- **Nobody goes over 100 % by chance.** Every bar has a stop at 100 %, and the
+  place of the press decides what it does. A drag from the part up to 100 %
+  ends there. A volume that already stands over 100 % follows such a drag
+  freely until it first comes down to 100 %, and then the stop holds. A drag
+  from the part over 100 %, the yellow one, has no stop. The arrow keys stop
+  once at 100 %, and a held key stays there.
+- **The stop answers.** Each push against it flashes its mark, and the second
+  one lights the yellow part and says to drag it.
 - **On the tracks a drag sets it and a tap turns it off and on**, by a finger
-  and the mouse alike. The volume moves twice as fast as the drag, at the same
-  rate along the whole bar, so a drag over half the bar takes it from silence
-  to full. A tap takes it to silence, and the next one brings back the last
-  volume set; a press that moved is a drag and never does.
+  and the mouse alike. The volume follows the mouse one to one, a pixel for a
+  percent, and moves twice as far as a finger, which has less room. A tap
+  takes it to silence, and the next one brings back the last volume set; a
+  press that moved is a drag and never does.
 - **In the mixer it is under the finger**, as the tempo and the key are
   chosen: a press sets the volume where it lands, and a drag carries it with
-  the finger ([#1667](https://github.com/musetric/musetric/issues/1667)).
+  the finger ([#1667](https://github.com/musetric/musetric/issues/1667)). A
+  press on the knob takes the knob, and the volume does not jump.
 
 ## Seeks and waits
 
@@ -480,13 +504,25 @@ moves it
 - **A wait for missing audio shows nothing**: every view stands still at the
   target until the sound starts.
 - **A missing piece of audio never moves the position**, and inside a loop a
-  seek stays within it
+  seek of the user stays within it
   ([#1051](https://github.com/musetric/musetric/issues/1051)).
 
 ## Loops, tempo and the screen
 
 - **Opening a loop** over a line sets the song to the loop's start, as the
   owner intends.
+- **A try begins with a count.** Record in a loop takes the song to a run-up
+  of whole beats before the moment to sing, the fewest that last 3 s as they
+  are heard; the beats that a song has not begun with yet pass in silence. The
+  moment to sing is the first word of the loop, or the loop's start when that
+  word comes more than 1 s after it, and the try is written from the loop's
+  start. A press on the picture, the microphone or Stop takes the count back
+  and leaves the song at the loop's start; any other seek takes it back and
+  goes where it was asked to
+  ([#2032](https://github.com/musetric/musetric/issues/2032)).
+- **A Stop after the last word of the loop keeps the try**, and before it
+  drops the try
+  ([#2028](https://github.com/musetric/musetric/issues/2028)).
 - **A loop's turn** wraps the cursor to the loop's start with no step back and
   nothing shown past its end, and the sound crosses from the loop's end to its
   start over 31 ms, at equal power, as the owner chose by ear
