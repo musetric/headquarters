@@ -62,6 +62,14 @@ code ([design.md](practices/design.md#domain-driven-design)).
   the onset of vibrato, belong to their note, and no written score is needed:
   rounding would hide what makes a student's singing differ from the
   singer's.
+- **Places to sing again**: at most three places of a recording that are the
+  farthest from the singer, in how high the notes are, in whichever octave, or
+  in when they come. The app names them only when a recording has ended, never
+  while the user sings, says of each what to do there, and gives no mark: the
+  words, the breath and the feeling are for the ear, and another note may be
+  the user's own choice. A place is named only where the song's own lead and
+  the user's voice are both certain, and only after 15 s sung over the lines,
+  since a wrong remark costs more trust than a missed one.
 - **Export**: a file of the mix, the key and the tempo the user hears, which
   can be changed in the export the same way as in the player.
 
@@ -217,14 +225,13 @@ microphone the product may not use
   audio settings asks the system nothing and shows no box, and nothing opens
   a microphone only to learn whether it may.
 - **The audio settings show the state in place.** The output stays as it is
-  in every state. The microphone's part, its input, level and volume,
-  the singer's own voice and the timing, which a calibration needs, shows
-  while access is allowed. Otherwise one row stands in its place: the
-  microphone
-  is not allowed yet, with a button that asks the system, or there is no
-  access and who blocks it, with a button that opens the access box. This
-  row is the microphone's part in that state, not a notice: it takes no more
-  room than the part it stands for and moves nothing else.
+  in every state. The microphone's part, its input, level and volume and the
+  timing, which a calibration needs, shows while access is allowed. Otherwise
+  one row stands in its place: the microphone is not allowed yet, with a
+  button that asks the system, or there is no access and who blocks it, with a
+  button that opens the access box. This row is the microphone's part in that
+  state, not a notice: it takes no more room than the part it stands for and
+  moves nothing else.
 - **A use while access is blocked opens the access box, and only it.** The
   uses are Record and a loop's try, a calibration of either kind,
   the singer's own voice and the choice of an input. The action does not
