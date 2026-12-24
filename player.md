@@ -194,19 +194,26 @@ browser's, and `packages/measure` checks either through their one protocol
 
 - **The voice in the headphones** is in the apps on Android and iOS. It is
   offered only where the time from the microphone to the ear is at most
-  30 ms, 10 ms the goal, and the app shows that time. Only wired and USB
-  headphones reach it: Bluetooth is refused, since the app cannot learn its
-  delay, and the speaker always, since the voice would howl. A USB interface
-  may drive speakers as well, so the app asks once whether the headphones are
-  on ([#1496](https://github.com/musetric/musetric/issues/1496)), and the
-  voice must not howl there either
+  60 ms, 10 ms the goal. Up to 30 ms the app says nothing of it; over that it
+  says that the voice comes a little late, and by how much. Where no
+  calibration has measured the output, the number holds what calibrations
+  found on that kind of path, so that it does not say too little
+  ([#1430](https://github.com/musetric/musetric/issues/1430)). Only wired and
+  USB headphones reach it: Bluetooth is refused, since the app cannot learn
+  its delay, and the speaker always, since the voice would howl. A USB
+  interface may drive speakers as well, so the app asks once whether the
+  headphones are on
+  ([#1496](https://github.com/musetric/musetric/issues/1496)), and the voice
+  must not howl there either
   ([#1672](https://github.com/musetric/musetric/issues/1672)).
-- **The apps on Windows and macOS do not play the voice, and say so**, since
-  it would come too late. On Windows the system's mixer and the driver take
+- **The apps on Windows and macOS do not play the voice, and say so.** On
+  Windows it would come too late: the system's mixer and the driver take
   longer than the limit on every output measured
-  ([#1775](https://github.com/musetric/musetric/issues/1775)), and on a Mac
-  the built-in microphone does so by itself
-  ([#1498](https://github.com/musetric/musetric/issues/1498#issuecomment-7354254111)).
+  ([#1775](https://github.com/musetric/musetric/issues/1775)). On a Mac the
+  way out of the speakers and back in takes about 50 ms, 31 ms of it the
+  built-in microphone
+  ([#1498](https://github.com/musetric/musetric/issues/1498#issuecomment-7354254111));
+  whether the voice in wired headphones fits the limit is not measured there.
   The systems do not report the whole delay, so the app says how late the
   voice would come at least only where a calibration is kept, and opens no
   microphone to learn more. It points the singer to the direct monitoring of
