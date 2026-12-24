@@ -38,7 +38,9 @@ browser's, and `packages/measure` checks either through their one protocol
   A calibration is of one output: if the output changes during it, for
   example when headphones are plugged in, it stops, keeps nothing, and a
   notice over the page asks to run it again, so a delay measured partly on
-  another output is never kept.
+  another output is never kept. The number can also be set by hand: after a
+  take, on that take, whose wave is laid on the singer's while the two are
+  heard in rounds. The take itself stays where it lies.
 - **While playing, the cursor never steps back** except at a seek or a loop's
   turn, and never stands still unless the user holds it, the player waits for
   missing audio, or the output is silent for a moment, as while another one
@@ -197,6 +199,47 @@ browser's, and `packages/measure` checks either through their one protocol
 - **Everything that plays or judges the voice starts from that gain**: the
   take, the input level in the audio settings, with a mark where the usual
   singing reaches, and the voice in the headphones.
+
+### What is said after a take
+
+- **After a take the app says what the ear would tell too late**: that the
+  microphone heard nobody, that the take stands far aside from the singer,
+  that the whole of it lies late or early, or that its loudness moves. A take
+  that stands well gets no words. A word says what is off and offers one
+  press; nothing changes before the press.
+- **At most one word after a take**, the first that applies: no voice, 8 dB or
+  more aside, a steady shift of 0.12 s or more, a loudness that moves by more
+  than 4 dB along the take. It is a [notice](principles.md), it stays until it
+  is closed, and the next Play or Record takes it away. In a loop nothing
+  speaks between the tries, only once they have stopped.
+- **The offer to shift the notes by an octave goes first.** While it stands, the
+  word waits, and comes once the offer is answered, closed or gone. A Play or a
+  Record that comes before that takes the word away unsaid, and the next take
+  may say it
+  ([#2024](https://github.com/musetric/musetric/issues/2024)).
+- **The same is not said twice.** A word about the same difference is not
+  repeated after the next take, and the moving loudness is told once in a
+  song; it is news again when it differs by 2 dB or more, a shift by 0.05 s or
+  more, or after a calibration.
+- **The take is compared with the singer block by block.** Both are read in
+  blocks of 100 ms, as they sound at 100 % in the mix, and compared where both
+  sing. The room is found in the singer's pauses, so no silence is asked for;
+  a knock on the microphone is left out. Less than 4 s sung together say
+  nothing. A take on a device's own speaker holds the song, so nothing is said
+  of it.
+- **Late or early is said only of a whole take that keeps one shift.** The
+  sound cannot tell an output that plays late from a singer who follows the
+  singer of the song, so the words name neither: before the output is
+  calibrated they offer the calibration, after it they say that it may simply
+  be a way of singing. A take that wanders, is short or is not sure is not
+  spoken of. Once a calibration has found the same number again, the shift is
+  the singer's own, and it is not said again for that output
+  ([#2168](https://github.com/musetric/musetric/issues/2168)).
+- **A calibration opened from these words offers to move the take that showed
+  the shift**, by the difference of the two numbers of the output and not by
+  what was heard in the take. It moves at the press, its sound is not touched,
+  and Undo puts it back exactly. Every other take stays where it is
+  ([#2130](https://github.com/musetric/musetric/issues/2130)).
 
 ## The singer's own voice
 
@@ -595,7 +638,10 @@ moves it
   another line, leaving the song and opening another recording first ask what
   stays, the chosen try or the original. Dismissing the question leaves all as
   it was. A try still being sung is dropped unasked
-  ([#2027](https://github.com/musetric/musetric/issues/2027)).
+  ([#2027](https://github.com/musetric/musetric/issues/2027)). Before a reload,
+  a closed tab or another address the browser asks in its own words, also while
+  a try is being sung; Safari on the iPhone never does
+  ([#2192](https://github.com/musetric/musetric/issues/2192)).
 - **A loop's turn** wraps the cursor to the loop's start with no step back and
   nothing shown past its end, and the sound crosses from the loop's end to its
   start over 31 ms, at equal power, as the owner chose by ear

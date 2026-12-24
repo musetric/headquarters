@@ -28,7 +28,9 @@ code ([design.md](practices/design.md#domain-driven-design)).
   singing and speeding up again is the core of practice; a take sung in
   another key sounds in the song's current key.
 - **Recording**: the user's singing over the song, built from takes, a newer
-  take over an older one. A take stays as it was recorded, with no undo. A song
+  take over an older one. A take stays as it was recorded, with no undo; its
+  place can be mended after a calibration, at a press and with a way back
+  ([player.md](player.md#what-is-said-after-a-take)). A song
   keeps several named recordings, so that parts, tempos and tries are practised
   without one overwriting another. Exactly one is active: it plays, it is
   shown, and new takes go into it. The last one is never deleted.
