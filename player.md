@@ -140,8 +140,13 @@ browser's, and `packages/measure` checks either through their one protocol
   a page that comes back within it sends the rest into the same take. After a
   minute the host closes the take with what reached it, and the page drops
   the rest: nobody waits longer for a take that will not come back, and the
-  user is never kept waiting for it unseen. A reload, or a page that no longer
-  remembers the take, loses the rest at once. When the connection comes back
+  user is never kept waiting for it unseen. A page that is loaded anew or
+  closed loses the rest at once, so while a page holds any part of a take that
+  the host does not have, a running take included, the browser asks first in
+  its own words, in the song and in the list of songs alike; Safari on the
+  iPhone never does
+  ([#2291](https://github.com/musetric/musetric/pull/2291)).
+  When the connection comes back
   after a warning or an error, a green note says for a few seconds that it is
   restored, once the rest of the take, if there was one, has reached the
   host; if the rest could no longer reach it, because the minute was over or
