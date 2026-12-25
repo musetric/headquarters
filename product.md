@@ -222,6 +222,25 @@ a recording cannot, so it is never treated as a cache. The models are
 downloaded once from Hugging Face, and the host checks each file against the
 size and SHA-256 it pins.
 
+## The log
+
+A fault that comes once a week is studied from what the app wrote while it
+happened, so the host keeps a log on every platform.
+
+- **It tells the evening step by step**: what was pressed, what the engine
+  did, which step of processing ran, what failed, how many frames a second
+  the page and the picture drew, and how the run before ended.
+- **It stays small**: the last 7 days, never more than 5 MiB together. What
+  happens many times a second is written as a sum, and a line that repeats is
+  counted.
+- **It holds nothing of the user's**: no name of a song, a recording, a file
+  or a headset, no lyrics and no sound. A new line of the log is checked for
+  that first.
+- **It never leaves the device by itself.** It is no telemetry: the user
+  hands it over with "Save log", or lets it be read by cable, as
+  [the app's readme](https://github.com/musetric/musetric/blob/main/packages/app/readme.md#log)
+  says.
+
 ## Access to the microphone
 
 One behaviour, the same on every platform and in every place, for a
