@@ -682,6 +682,12 @@ moves it
   last scroll they stay where the user left them, except at a seek the user
   makes; then, while the song plays or records, they come back to the active
   line.
+- **The card of a place takes its room from the lyrics** and never lies over
+  them. While it stands, the line of its place is the first one under it, from
+  the first line of the song to the last, and no line stands cut: one that has
+  no room is not shown. A scroll by hand stops at a line. When the card closes,
+  the lines stay where they are and go on from there to the line sung
+  ([#1132](https://github.com/musetric/musetric/issues/1132)).
 - **In a loop only its own lines are active**: the first one from the loop's
   start and the last one to its end, whatever is sung beside them, and none in a
   loop without words. So the lyrics never move to a line the loop does not sing
