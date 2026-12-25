@@ -536,10 +536,10 @@ mouse do on each view what this section states, and nothing more.
   ([#1034](https://github.com/musetric/musetric/issues/1034),
   [#1554](https://github.com/musetric/musetric/pull/1554)).
 - **A loop's try is ended by a command alone.** From its count on, a press, a
-  drag and the wheel do nothing on the picture, the tracks, the progress bar
-  and the numbers of the tries, and the picture answers a press with what ends
-  the try. So a hand that brushes the screen loses no try
-  ([#2324](https://github.com/musetric/musetric/issues/2324),
+  drag and the wheel do nothing on the picture, the tracks and the progress
+  bar, nor do the numbers of the tries and their keys, and the picture answers
+  a press with what ends the try. So a hand that brushes the screen loses no
+  try ([#2324](https://github.com/musetric/musetric/issues/2324),
   [#2345](https://github.com/musetric/musetric/issues/2345)).
 - **A take joins without a click**
   ([#1662](https://github.com/musetric/musetric/issues/1662)). Of the voice
