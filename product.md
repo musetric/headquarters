@@ -60,7 +60,9 @@ code ([design.md](practices/design.md#domain-driven-design)).
   the octave ends with the visit of the song
   ([#2024](https://github.com/musetric/musetric/issues/2024)). So do the key
   and the tempo: every song begins in its own. The volumes and the metronome go
-  on into the next song. On request, the
+  on into the next song. They come back when the page is loaded anew, and a new
+  start of the app begins at full
+  ([#2263](https://github.com/musetric/musetric/issues/2263)). On request, the
   singer's voice and the user's takes are heard in the user's octave: the lead
   stem is pitch-shifted with its formants kept, which sounds processed
   ([musetric/musetric#1041](https://github.com/musetric/musetric/pull/1041),
