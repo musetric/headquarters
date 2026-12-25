@@ -203,10 +203,26 @@ browser's, and `packages/measure` checks either through their one protocol
   the cursor, hears the room for 1.5 s while the user stays silent, then 8 s of
   singing. The blocks of 100 ms that stand at least 12 dB over the room count
   as sung; fewer than 3 s of them change nothing.
-- **A microphone not set yet** records at 0 dB, or at +18 dB when it is an
+- **It can be set by hand too**, in the same window: a number from -24 to
+  +24 dB beside the singer. Kept is that distance, so the voice stands as far
+  from the singer of every song, and the words after a take are measured from
+  it. Singing the piece then only checks the number by ear and tells where the
+  voice really stands. A distance is chosen by moving the number or by "Done"
+  and by nothing else: closed without either, the microphone is as it was
+  before the check
+  ([#2256](https://github.com/musetric/musetric/issues/2256)).
+- **Record asks for a microphone not set yet**, as it asks for the timing of
+  an output: when both are due the timing comes first, and the end of the last
+  one starts the take. Closed at any step, nothing is recorded, and the next
+  Record asks again. The mark on Record stands while either is missing and
+  says which; a timing that was kept and only waits for its output to sound is
+  not missing. Nobody is locked out: a browser on the device's own speaker,
+  where the volume cannot be found, neither marks it nor asks for it, and
+  the older step has the way by hand
+  ([#2264](https://github.com/musetric/musetric/issues/2264)).
+- **Until it is set** a microphone stands at 0 dB, or at +18 dB when it is an
   Android phone's own, about where ordinary singing into a phone sets it, so
-  that the peaks of ordinary singing stay under the take's full scale. The
-  audio settings say it is not set, and nothing asks before the user does.
+  that the peaks of ordinary singing stay under the take's full scale.
 - **One gain for a whole take**, so the dynamics stay as sung
   ([principles.md](principles.md)). A take is written 12 dB under its level
   and sounds 12 dB up, so singing up to about 10 dB louder than in the
