@@ -654,7 +654,10 @@ moves it
   each side of the picture and of the bar** does the same as the tap, and a drag
   that begins on it is the arrow's. The arrows are gone while a try is counted in or
   sung, and where there is no line to go to
-  ([#2300](https://github.com/musetric/musetric/issues/2300)).
+  ([#2300](https://github.com/musetric/musetric/issues/2300)). A picture so low
+  that its own buttons would cover the arrows, as on a phone on its side, has
+  none, and a tap in the dark still works there
+  ([#2335](https://github.com/musetric/musetric/issues/2335)).
 
 ### The tracks and the progress bar: the mouse clicks, a finger moves
 
