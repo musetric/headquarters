@@ -535,6 +535,11 @@ mouse do on each view what this section states, and nothing more.
   the release; a seek drops a loop's try in progress
   ([#1034](https://github.com/musetric/musetric/issues/1034),
   [#1554](https://github.com/musetric/musetric/pull/1554)).
+- **A loop's try is ended by a command alone.** While it is sung, a press, a
+  drag and the wheel do nothing on the picture, the tracks and the progress
+  bar, and the picture answers a press with what ends the try. So a hand that
+  brushes the screen loses no try
+  ([#2324](https://github.com/musetric/musetric/issues/2324)).
 - **A take joins without a click**
   ([#1662](https://github.com/musetric/musetric/issues/1662)). Of the voice
   sung after a press, the take keeps up to half a period past where the voice
@@ -660,14 +665,22 @@ moves it
 - **In a loop the progress bar and the tracks stand for the loop**: they show
   the whole of it with both its edges, however long it is, and the dark beside
   them. An edge out of the picture is moved there: the scale stands while the
-  edge is held and widens when it nears the side, the picture shows the held
-  edge, and when it is let go a second at the edge plays and the picture comes
-  back to the line. A press inside the loop seeks there, by a finger too, since
-  a loop is wide enough there to be hit. The whole song stays as a thin line
-  above the bar, and a press on it takes the loop to the line sung there
+  edge is held, the picture shows the held edge, and when it is let go a second
+  at the edge plays and the picture comes back to the line. The edge stops
+  there at the end of a line within 18 px of it and of a word within 9 px, and
+  held at the side it takes one line after another, about one a second; tenths
+  of a second are for the edge on the picture. A press inside the loop seeks
+  there, by a finger too, since a loop is wide enough there to be hit. The whole
+  song stays as a thin line above the bar, and a press on it takes the loop to
+  the line sung there
   ([#2029](https://github.com/musetric/musetric/issues/2029),
   [#2031](https://github.com/musetric/musetric/issues/2031),
-  [#2300](https://github.com/musetric/musetric/issues/2300)).
+  [#2300](https://github.com/musetric/musetric/issues/2300),
+  [#2324](https://github.com/musetric/musetric/issues/2324)).
+- **The bar of a loop names its words only where the lyrics are not open**, so
+  that no words stand on the screen twice. With the lyrics open it shows the
+  wave and where each line begins
+  ([#2324](https://github.com/musetric/musetric/issues/2324)).
 - **The recording's track shows what is heard of it**: in a loop the chosen try,
   over its place in the recording, while it is sung and after.
 
@@ -760,7 +773,11 @@ moves it
   writing begins, the count is gone and nothing dims the picture, wherever the
   first word stands
   ([#2032](https://github.com/musetric/musetric/issues/2032),
-  [#2268](https://github.com/musetric/musetric/issues/2268)).
+  [#2268](https://github.com/musetric/musetric/issues/2268)). Under the count
+  stands the line to begin with, one line however long the loop is, and none
+  where the lyrics are open. From the count on, the seconds left to the end of
+  the loop stand beside the tries
+  ([#2324](https://github.com/musetric/musetric/issues/2324)).
 - **Taking the count back undoes Record.** A press on the picture, the
   microphone or the key R gives back the loop as it was, standing or playing,
   from its start. Stop leaves the song standing there. Any other seek takes
