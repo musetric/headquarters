@@ -666,13 +666,14 @@ moves it
   the whole of it with both its edges, however long it is, and the dark beside
   them. An edge out of the picture is moved there: the scale stands while the
   edge is held, the picture shows the held edge, and when it is let go a second
-  at the edge plays and the picture comes back to the line. The edge stops
-  there at the end of a line within 18 px of it and of a word within 9 px, and
-  held at the side it takes one line after another, about one a second; tenths
-  of a second are for the edge on the picture. A press inside the loop seeks
-  there, by a finger too, since a loop is wide enough there to be hit. The whole
-  song stays as a thin line above the bar, and a press on it takes the loop to
-  the line sung there
+  at the edge plays and the picture comes back to the line. The start of the
+  loop stops there where a line begins and its end where a line ends, within
+  18 px, and the same at a word within 9 px. Held at the side, an edge takes one
+  line after another, about one a second, and in a song without lyrics the scale
+  widens evenly. Tenths of a second are for the edge on the picture. A press
+  inside the loop seeks there, by a finger too, since a loop is wide enough
+  there to be hit. The whole song stays as a thin line above the bar, and a
+  press on it takes the loop to the line sung there
   ([#2029](https://github.com/musetric/musetric/issues/2029),
   [#2031](https://github.com/musetric/musetric/issues/2031),
   [#2300](https://github.com/musetric/musetric/issues/2300),
