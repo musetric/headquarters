@@ -668,12 +668,14 @@ moves it
 
 - **Opening a loop** over a line sets the song to the loop's start, as the
   owner intends.
-- **A try begins with a count.** Record in a loop takes the song to a run-up
-  of whole beats before the moment to sing, the fewest that last 3 s as they
-  are heard; the beats that a song has not begun with yet pass in silence. The
-  moment to sing is the first word of the loop, or the loop's start when that
-  word comes more than 1 s after it, and the try is written from the loop's
-  start ([#2032](https://github.com/musetric/musetric/issues/2032)).
+- **A try begins with a count, and the count ends where the try begins.** Record
+  in a loop takes the song to a run-up of whole beats before the loop's start,
+  the fewest that last 3 s as they are heard; the beats that a song has not
+  begun with yet pass in silence. At the moment the cursor reaches the start the
+  writing begins, the count is gone and nothing dims the picture, wherever the
+  first word stands
+  ([#2032](https://github.com/musetric/musetric/issues/2032),
+  [#2268](https://github.com/musetric/musetric/issues/2268)).
 - **Taking the count back undoes Record.** A press on the picture, the
   microphone or the key R gives back the loop as it was, standing or playing,
   from its start. Stop leaves the song standing there. Any other seek takes
