@@ -77,7 +77,10 @@ code ([design.md](practices/design.md#domain-driven-design)).
   words, the breath and the feeling are for the ear, and another note may be
   the user's own choice. A place is named only where the song's own lead and
   the user's voice are both certain, and only after 15 s sung over the lines,
-  since a wrong remark costs more trust than a missed one.
+  since a wrong remark costs more trust than a missed one. From the end of the
+  take until they are known a ring turns on their button, and when there are
+  none the button says so once and goes: a user never takes an old number for
+  the answer, nor waits for one that does not come.
 - **Export**: a file of the mix, the key and the tempo the user hears, which
   can be changed in the export the same way as in the player.
 
