@@ -537,9 +537,11 @@ mouse do on each view what this section states, and nothing more.
   [#1554](https://github.com/musetric/musetric/pull/1554)).
 - **A loop's try is ended by a command alone.** From its count on, a press, a
   drag and the wheel do nothing on the picture, the tracks and the progress
-  bar, nor do the numbers of the tries and their keys, and the picture answers
-  a press with what ends the try. So a hand that brushes the screen loses no
-  try ([#2324](https://github.com/musetric/musetric/issues/2324),
+  bar. A press on a word or on the number of a try does nothing either, nor
+  does the key of that number, and the lyrics can still be scrolled. The
+  picture answers a press with what ends the try. So a hand that brushes the
+  screen loses no try
+  ([#2324](https://github.com/musetric/musetric/issues/2324),
   [#2345](https://github.com/musetric/musetric/issues/2345)).
 - **A take joins without a click**
   ([#1662](https://github.com/musetric/musetric/issues/1662)). Of the voice
@@ -728,7 +730,8 @@ moves it
   ([#2101](https://github.com/musetric/musetric/issues/2101)).
 - **A tap on a word is a command**: it seeks to just before the word and
   holds nothing. A tap on a word outside a loop moves the loop to that word's
-  line; with finished tries it first asks which of them stays.
+  line; with finished tries it first asks which of them stays, and from the
+  count of a try on it does nothing.
 - **A drag over words sets a loop over them**; a finger starts it with a still
   press of 350 ms.
 - **The words of a loop** are those whose middle it holds, and the one that
