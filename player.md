@@ -85,6 +85,15 @@ browser's, and `packages/measure` checks either through their one protocol
   there. A leave that is called off at the browser's question is no leave: the
   page and an unkept try stay as they were
   ([#2205](https://github.com/musetric/musetric/issues/2205)).
+- **The same visit of a song comes back as it was** when its page is loaded
+  anew, because the system ended it, the user reloaded it or the browser did
+  not keep it for Back. The place, the loop, the key, the tempo, the octave,
+  the open views and the zoom are as they were, the place from the first
+  picture on, and the song stands. A page that dies while the song plays comes
+  back where the song last stood or was last moved by hand. The visit ends on
+  the way back to the list of songs, and the next one begins at the start of
+  the song, in its own key and tempo. Tries of a loop that were not kept do
+  not come back ([#2263](https://github.com/musetric/musetric/issues/2263)).
 - **When the output in use vanishes**, because a plug is pulled, a USB
   device is unplugged or Bluetooth headphones turn off or run flat, the player
   stops at once where the sound stopped and keeps a take in progress, as when
@@ -610,6 +619,13 @@ moves it
   the user sets where the song's moment sits, and the picture does not move
   while the line is dragged
   ([#1014](https://github.com/musetric/musetric/issues/1014)).
+- **A loop is the same picture as the song.** One zoom serves both, the cursor
+  line stays where the user keeps it, and the picture moves under it, standing,
+  playing, through the count and in a try, however short or long the loop is.
+  Only what lies outside the loop is dark. Opening a loop, closing it and going
+  to another line change no scale, the picture glides there over 0.5 s, and at
+  the loop's turn it goes back to the start at once
+  ([#2300](https://github.com/musetric/musetric/issues/2300)).
 - **In a loop** the picture moves only within the loop. An edge of the loop is
   a control: a drag of it moves the edge, at least 1 s from the other,
   scrolls the view when it nears the side of the screen, and plays a second
@@ -620,12 +636,14 @@ moves it
   once or rests first; above the handle the line is the cursor's. **A tap in the
   dark beside the loop is a command**: it takes the loop to the line before or
   after. In a song with no lyrics it takes the loop on or back by its own number
-  of bars, or by its length when it does not lie on bars. The loop and the view
-  glide there together over 0.5 s: the edges stand still on the screen, and the
-  cursor goes from the first of them with the song, which plays from the
-  loop's start at once. A drag, a pinch or the wheel that begins in the dark is
-  the picture's
-  ([#2029](https://github.com/musetric/musetric/issues/2029)).
+  of bars, or by its length when it does not lie on bars. The song plays from
+  the loop's start at once. A drag, a pinch or the wheel that begins in the
+  dark is the picture's
+  ([#2029](https://github.com/musetric/musetric/issues/2029)). **An arrow on
+  each side of the picture and of the bar** does the same as the tap, and a drag
+  that begins on it is the arrow's. The arrows are gone while a try is counted in or
+  sung, and where there is no line to go to
+  ([#2300](https://github.com/musetric/musetric/issues/2300)).
 
 ### The tracks and the progress bar: the mouse clicks, a finger moves
 
@@ -634,13 +652,16 @@ moves it
 - **A finger only moves the song**: a drag moves it, the width of the lanes
   or of the bar standing for the whole song, and a tap seeks nowhere.
 - **In a loop the progress bar and the tracks stand for the loop**: they show
-  the same window of time as the picture, with the loop's edges and the dark
-  beside them, and both work there as on the picture. A press inside the loop
-  seeks there, by a finger too, since a loop is wide enough there to be hit. The
-  whole song stays as a thin line above the bar, and a press on it takes the
-  loop to the line sung there
+  the whole of it with both its edges, however long it is, and the dark beside
+  them. An edge out of the picture is moved there: the scale stands while the
+  edge is held and widens when it nears the side, the picture shows the held
+  edge, and when it is let go a second at the edge plays and the picture comes
+  back to the line. A press inside the loop seeks there, by a finger too, since
+  a loop is wide enough there to be hit. The whole song stays as a thin line
+  above the bar, and a press on it takes the loop to the line sung there
   ([#2029](https://github.com/musetric/musetric/issues/2029),
-  [#2031](https://github.com/musetric/musetric/issues/2031)).
+  [#2031](https://github.com/musetric/musetric/issues/2031),
+  [#2300](https://github.com/musetric/musetric/issues/2300)).
 - **The recording's track shows what is heard of it**: in a loop the chosen try,
   over its place in the recording, while it is sung and after.
 
