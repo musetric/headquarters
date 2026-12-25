@@ -228,6 +228,14 @@ browser's, and `packages/measure` checks either through their one protocol
   where the volume cannot be found, neither marks it nor asks for it, and
   the older step has the way by hand
   ([#2264](https://github.com/musetric/musetric/issues/2264)).
+- **One calibration leads on to the missing one from every door**: opened from
+  the settings or from a notice too, each says "1 of 2" while the other is
+  missing and goes on to it with "Next", in either order. The second ends with
+  "Done" when no take was asked for and with the start of the take when it was.
+  The cross leaves everything as it is. Every way to a take, the button, the
+  key, a loop's try and "Sing it again", passes the same question, also after a
+  change of the microphone or the output
+  ([#2281](https://github.com/musetric/musetric/issues/2281)).
 - **Until it is set** a microphone stands at 0 dB, or at +18 dB when it is an
   Android phone's own, about where ordinary singing into a phone sets it, so
   that the peaks of ordinary singing stay under the take's full scale.
