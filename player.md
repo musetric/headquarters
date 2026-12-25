@@ -670,6 +670,11 @@ moves it
   line; with finished tries it first asks which of them stays.
 - **A drag over words sets a loop over them**; a finger starts it with a still
   press of 350 ms.
+- **The words of a loop** are those whose middle it holds, and the one that
+  covers its own middle, so a loop inside one long word shows that word. A
+  handle beside the words moves its own edge from word to word, and one that has
+  not reached another word leaves the loop as it is
+  ([#1132](https://github.com/musetric/musetric/issues/1132)).
 
 ### The volume of a track
 
@@ -761,7 +766,12 @@ moves it
   mixer is as it was afterwards. A seek inside the stretch goes on with the
   same voice, and any other plays the song on from there
   ([#1132](https://github.com/musetric/musetric/issues/1132)).
-- **Singing a place again** opens the loop of its line, and the place stays
+- **Singing a place again** opens a loop of the place itself, widened on both
+  sides to the nearest natural end of the singing and no further: a rest or a
+  dip of the voice first, then a break of the pitch line, the start of a word
+  or a step to another note. The line of the lyrics does not decide, since a
+  line can hold one syllable for seconds, and nobody sings eight seconds to
+  mend one. At a rest the loop has a little air for a breath. The place stays
   marked on the picture until the first try begins
   ([#1132](https://github.com/musetric/musetric/issues/1132)).
 - **A new tempo** changes the cursor's speed when the new tempo is heard, with
