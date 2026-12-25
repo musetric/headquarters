@@ -58,7 +58,9 @@ code ([design.md](practices/design.md#domain-driven-design)).
   whole to the singer's line, and its sound and its file stay. Nothing is said
   of a fifth, of two octaves or of a voice that changes octaves. The choice of
   the octave ends with the visit of the song
-  ([#2024](https://github.com/musetric/musetric/issues/2024)). On request, the
+  ([#2024](https://github.com/musetric/musetric/issues/2024)). So do the key
+  and the tempo: every song begins in its own. The volumes and the metronome go
+  on into the next song. On request, the
   singer's voice and the user's takes are heard in the user's octave: the lead
   stem is pitch-shifted with its formants kept, which sounds processed
   ([musetric/musetric#1041](https://github.com/musetric/musetric/pull/1041),
