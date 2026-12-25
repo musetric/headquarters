@@ -130,7 +130,13 @@ browser's, and `packages/measure` checks either through their one protocol
   take, the warning becomes an error, and Play and Record stay off until the
   connection is back. The part of the take that has not reached the host
   stays on the page, and the error says that it goes to the host once the
-  connection is back. The host keeps the take open for a minute from the drop;
+  connection is back. The page first asks whether the host still holds the same
+  song, since another host may have another one under its number. A song that
+  is gone stops playback and the take, nothing more of the take is sent, Play
+  and Record stay off, and the page says that the take cannot be saved and that
+  the song is no longer there
+  ([#2240](https://github.com/musetric/musetric/issues/2240)). The host
+  keeps the take open for a minute from the drop;
   a page that comes back within it sends the rest into the same take. After a
   minute the host closes the take with what reached it, and the page drops
   the rest: nobody waits longer for a take that will not come back, and the
@@ -649,7 +655,11 @@ moves it
   in silence while the audio around the target is still missing, then fades
   in ([#1364](https://github.com/musetric/musetric/issues/1364)).
 - **A wait for missing audio shows nothing**: every view stands still at the
-  target until the sound starts.
+  target until the sound starts. When the audio cannot be had, the wait is told
+  and ended as a lost connection is, by the warning at 5 s and the stop at 10 s;
+  audio that comes before that plays on by itself, and a song that is gone stops
+  without that wait
+  ([#2227](https://github.com/musetric/musetric/issues/2227)).
 - **A missing piece of audio never moves the position**, and inside a loop a
   seek of the user stays within it
   ([#1051](https://github.com/musetric/musetric/issues/1051)).
