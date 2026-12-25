@@ -539,8 +539,8 @@ mouse do on each view what this section states, and nothing more.
   drag and the wheel do nothing on the picture, the tracks and the progress
   bar. A press on a word or on the number of a try does nothing either, nor
   does the key of that number, and the lyrics can still be scrolled. The
-  picture answers a press with what ends the try. So a hand that brushes the
-  screen loses no try
+  buttons on the picture are gone or quiet meanwhile, and the picture answers a
+  press with what ends the try. So a hand that brushes the screen loses no try
   ([#2324](https://github.com/musetric/musetric/issues/2324),
   [#2345](https://github.com/musetric/musetric/issues/2345)).
 - **A take joins without a click**
@@ -698,6 +698,10 @@ moves it
   name of the recording, the places and the button of the chords, and above the
   bar while the picture is closed
   ([#2345](https://github.com/musetric/musetric/issues/2345)).
+- **A notice leaves the tries free**: while they stand on the page it comes
+  under them, else over or beside them, and clear of the bar, since after a try
+  the next press is Keep or another number
+  ([#2347](https://github.com/musetric/musetric/issues/2347)).
 - **The recording's track shows what is heard of it**: in a loop the chosen try,
   over its place in the recording, while it is sung and after.
 
