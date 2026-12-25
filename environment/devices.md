@@ -31,6 +31,11 @@ for each task, as [practices/resources.md](../practices/resources.md) says.
   visibly changes, or by provoking it with a value it must refuse.
 - **A log line counts for a run only when it is tied to that run**, by the
   run's own identifier: other pages and earlier runs write into the same log.
+- **A fault on a device is studied from the app's own log first.** It holds
+  the last 7 days, while the system's log of a phone holds minutes
+  ([product.md](../product.md#the-log)). It is read before the app is
+  installed anew or its data are cleared, and a fault it could not explain
+  adds the line that was missing.
 - **One device heard at a time.** While a device records through its
   microphone, for a calibration, a take or a sound check, no other device in
   hearing range plays: not a player check on another phone, not the
