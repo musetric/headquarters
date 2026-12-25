@@ -51,5 +51,11 @@ principle, never by an exception to it.
   a picker or a question the user has opened has the place: a notice lies
   under it and is there again once it closes. Only what stops or fails while
   it is open comes over it.
+- **Every window closes by the same cross.** A window and a sheet have their
+  title on the left and a cross in the upper right corner, in the same place
+  and of the same size in each, on every platform. The cross does what a press
+  outside of the window does: in a question it answers nothing, and while the
+  window has to stay open the cross waits. A menu that drops from a button is
+  no window and has no cross.
 - **Clear without explanation.** What the product does, and what a change
   does to what the user made, is clear from what the user sees and hears.

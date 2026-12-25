@@ -267,16 +267,17 @@ browser's, and `packages/measure` checks either through their one protocol
 ### What is said after a take
 
 - **After a take the app says what the ear would tell too late**: that the
-  microphone heard nobody, that the take stands far aside from the singer, that
-  the whole of it lies late or early, that it is evenly a little aside, or that
-  its loudness moves. A take that stands well gets no words. A word says what
-  is off and offers one press; nothing changes before the press.
-- **At most one word after a take**, the first that applies: no voice, 8 dB or
-  more aside, a steady shift of 0.12 s or more, an even difference of 1.5 dB or
-  more, a loudness that moves by more than 4 dB along the take. It is a
-  [notice](principles.md), it stays until it is closed, and the next Play or
-  Record takes it away. In a loop nothing speaks between the tries, only once
-  they have stopped.
+  microphone was overloaded, that it heard nobody, that the take stands far
+  aside from the singer, that the whole of it lies late or early, that it is
+  evenly a little aside, or that its loudness moves. A take that stands well
+  gets no words. A word says what is off and offers one press; nothing changes
+  before the press.
+- **At most one word after a take**, the first that applies: an overload, no
+  voice, 8 dB or more aside, a steady shift of 0.12 s or more, an even
+  difference of 1.5 dB or more, a loudness that moves by more than 4 dB along
+  the take. It is a [notice](principles.md), it stays until it is closed, and
+  the next Play or Record takes it away. In a loop nothing speaks between the
+  tries, only once they have stopped.
 - **The offer to shift the notes by an octave goes first.** While it stands, the
   word waits, and comes once the offer is answered, closed or gone. A Play or a
   Record that comes before that takes the word away unsaid, and the next take
@@ -301,8 +302,22 @@ browser's, and `packages/measure` checks either through their one protocol
   blocks of 100 ms, as they sound at 100 % in the mix, and compared where both
   sing. The room is found in the singer's pauses, so no silence is asked for;
   a knock on the microphone is left out. Less than 4 s sung together say
-  nothing. A take on a device's own speaker holds the song, so nothing is said
-  of it.
+  nothing. A take on a device's own speaker holds the song, so only an
+  overload is said of it.
+- **An overload is a sound cut at the microphone's full scale**, before any
+  gain of ours, in at least three blocks of 100 ms within 10 s. No volume
+  repairs it, so the words are to hold the microphone further away. With a
+  gain over 11 dB the take's limiter hides it; such a voice is told to be far
+  too loud, and after that calibration an overload is seen again.
+- **While singing only what spoils the take is said**, in one line, and the
+  take goes on: an overload, or a voice at least 10 dB aside over the last
+  30 s, heard so twice, a second apart. Anything smaller waits for the end of
+  the take. The line goes by itself once the singer has mended it: when the
+  voice is under 8 dB aside, or under 6 dB over the last 10 s. "Stop and
+  calibrate" ends the take, keeps it and opens the calibration. What was
+  closed or pressed while singing is not said again after that take. In a loop
+  the tries are sung without a word
+  ([#2045](https://github.com/musetric/musetric/issues/2045)).
 - **Late or early is said only of a whole take that keeps one shift.** The
   sound cannot tell an output that plays late from a singer who follows the
   singer of the song, so the words name neither: before the output is
@@ -667,6 +682,11 @@ moves it
   line; with finished tries it first asks which of them stays.
 - **A drag over words sets a loop over them**; a finger starts it with a still
   press of 350 ms.
+- **The words of a loop** are those whose middle it holds, and the one that
+  covers its own middle, so a loop inside one long word shows that word. A
+  handle beside the words moves its own edge from word to word, and one that has
+  not reached another word leaves the loop as it is
+  ([#1132](https://github.com/musetric/musetric/issues/1132)).
 
 ### The volume of a track
 
@@ -758,7 +778,12 @@ moves it
   mixer is as it was afterwards. A seek inside the stretch goes on with the
   same voice, and any other plays the song on from there
   ([#1132](https://github.com/musetric/musetric/issues/1132)).
-- **Singing a place again** opens the loop of its line, and the place stays
+- **Singing a place again** opens a loop of the place itself, widened on both
+  sides to the nearest natural end of the singing and no further: a rest or a
+  dip of the voice first, then a break of the pitch line, the start of a word
+  or a step to another note. The line of the lyrics does not decide, since a
+  line can hold one syllable for seconds, and nobody sings eight seconds to
+  mend one. At a rest the loop has a little air for a breath. The place stays
   marked on the picture until the first try begins
   ([#1132](https://github.com/musetric/musetric/issues/1132)).
 - **A new tempo** changes the cursor's speed when the new tempo is heard, with
