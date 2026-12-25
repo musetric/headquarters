@@ -85,6 +85,15 @@ browser's, and `packages/measure` checks either through their one protocol
   there. A leave that is called off at the browser's question is no leave: the
   page and an unkept try stay as they were
   ([#2205](https://github.com/musetric/musetric/issues/2205)).
+- **The same visit of a song comes back as it was** when its page is loaded
+  anew, because the system ended it, the user reloaded it or the browser did
+  not keep it for Back. The place, the loop, the key, the tempo, the octave,
+  the open views and the zoom are as they were, the place from the first
+  picture on, and the song stands. A page that dies while the song plays comes
+  back where the song last stood or was last moved by hand. The visit ends on
+  the way back to the list of songs, and the next one begins at the start of
+  the song, in its own key and tempo. Tries of a loop that were not kept do
+  not come back ([#2263](https://github.com/musetric/musetric/issues/2263)).
 - **When the output in use vanishes**, because a plug is pulled, a USB
   device is unplugged or Bluetooth headphones turn off or run flat, the player
   stops at once where the sound stopped and keeps a take in progress, as when
