@@ -190,50 +190,56 @@ browser's, and `packages/measure` checks either through their one protocol
 ## The voice's level
 
 - **A take stands as loud as the song's singer.** The microphone has one
-  number, how far the voice stands from the singer in dB: 0 dB is as loud
-  ([#2017](https://github.com/musetric/musetric/issues/2017)). It says where
-  the voice stands in the song, not what the microphone gets, so it reads the
-  same on every device. In a song with no singer the voice is put at
-  -16.5 LUFS, where a singer usually stands against a song at -14 LUFS.
+  number, its gain in dB, from -20 to +45. The window that sets it and the
+  audio settings show that number and say beside it how far the voice stands
+  from the singer: "+17 dB, as loud as the singer"
+  ([#2372](https://github.com/musetric/musetric/issues/2372)). In a song with
+  no singer the voice is put at -16.5 LUFS, where a singer usually stands
+  against a song at -14 LUFS, and the words say "usual" instead.
 - **What is kept is the microphone's, not the song's**: how loud the voice
-  comes in where the singer is as loud as in the whole song. The gain of a
-  take is what lies between that and the singer of the open song, so a song
-  with a quiet singer gets quiet takes without a new calibration.
-- **It is found by singing two lines of the song.** The window asks for one
-  thing at a time and names it in one line: sing these lines with the singer,
-  get ready, sing. It takes whole lines from the one at the cursor, as many as
-  hold 8 s in which the singer sings, so a pause does not count; "Other lines"
-  begins them with another line. After the count they go under a standing line
-  at the scale of the Notes, and the own loudness lies on the singer's
-  ([#2310](https://github.com/musetric/musetric/issues/2310)).
+  comes in where the singer is as loud as in the whole song, and how far from
+  the singer it is wanted. The gain is what lies between that and the singer
+  of the open song, so a song with a quiet singer gets quiet takes without a
+  new calibration: the number moves with the song, the distance stays, and the
+  words after a take measure from it.
+- **One handle in one window.** Singing turns it, a hand turns it at any time,
+  and what was sung goes round and round while it turns, so the volume is set
+  by the ear. A mark on its rail stands where one is as loud as the singer; a
+  voice too quiet or too loud for the rail leaves the mark at its end, and the
+  words say what is missing. From the top: the handle with its number and the
+  line that says how it stands, the waves of the singer and the own voice on
+  each other, the words of the whole song, the line of the song with Play, and
+  the two buttons. On a wide screen the handle, the line of the song and the
+  buttons stand beside the waves and the words.
+- **It is found by singing whole lines of the song**, from the one at the
+  cursor, as many as hold 8 s in which the singer sings, so a pause does not
+  count; a press on another line, or on the line of the song, takes the piece
+  there. The mark and the handle go to where the voice was heard so far, from
+  2 s of singing on. The code that speaks after a take judges both that and
+  the number at the end, so none of the three disagree.
+- **A hand is never overruled.** The handle rides on the mark until a hand takes
+  it off, and rides again once it is put back on it. Turned while one sings it
+  stays where it is and the mark goes on under it. Turned before anybody sang
+  it is a guess, which counts once the window is left by its last button.
 - **The lines are a try that is kept nowhere.** The loop, its tries, the mixer,
   the tempo and the place in the song are set aside while the window is open
   and come back as they were, so they are sung at the song's own tempo. While
   they are sung the microphone stands at 10 dB at the most, so the take's
-  limiter hides neither how loud the voice is nor an overload. What was sung is
-  judged by the code that speaks after a take, so the two cannot disagree. It
-  is set at once and heard at once, at the level the next take will have:
-  together with the singer, alone, or the singer alone, changed without going
-  back to the start.
+  limiter hides neither how loud the voice is nor an overload. It is set at
+  once and heard at once, at the level the next take will have but at most
+  12 dB over the singer: together with the singer, alone, or the singer alone,
+  by the speakers of the mixer beside the two names, never both off.
 - **What could not be measured changes nothing**: less than 4 s of singing, no
   voice at all, or an overloaded microphone. The window tells the three apart
-  and says what to do. The gain stays within -20 to +45 dB, and the window says
-  how much is missing when that is not enough.
+  in the line of the handle, and what was sung before goes on round. Stop keeps
+  what was sung once 4 s of it were heard. When nobody is heard while the
+  singer sings for 5 s, the window says so and stops by itself.
 - **Where lines cannot be sung the window hears the voice alone**: in a song
   without words or without a singer, and on a device's own speaker, where the
   engine takes the song out of the microphone. It plays the song from the
   cursor, hears the room for 1.5 s while the user stays silent, then 8 s of
   singing, and sets what it found. The blocks of 100 ms that stand at least
   12 dB over the room count as sung; fewer than 3 s of them change nothing.
-- **It can be set by hand too**, in the same window whenever nobody is singing:
-  a number from -24 to +24 dB beside the singer. Kept is that distance, so the
-  voice stands as far from the singer of every song, and the words after a take
-  are measured from it. "Check by ear" sings the lines without setting
-  anything, tells where the voice really stands and lets the number be moved
-  while they sound; "Match the singer" brings it to 0 dB. A distance is chosen
-  by moving the number or by the button that ends the window and by nothing
-  else: closed without either, the microphone is as it was before the check
-  ([#2256](https://github.com/musetric/musetric/issues/2256)).
 - **Record asks for a microphone not set yet**, as it asks for the timing of
   an output: when both are due the timing comes first, and the end of the last
   one starts the take. Closed at any step, nothing is recorded, and the next
@@ -241,7 +247,7 @@ browser's, and `packages/measure` checks either through their one protocol
   says which; a timing that was kept and only waits for its output to sound is
   not missing. Nobody is locked out: a browser on the device's own speaker,
   where the volume cannot be found, neither marks it nor asks for it, and a
-  window that is open when the headphones go has the way by hand
+  window that is open when the headphones go still has its handle
   ([#2264](https://github.com/musetric/musetric/issues/2264)).
 - **The first calibration can be walked again** for a check: five presses in a
   row on the title "Audio settings" forget the timing of the output in use and
