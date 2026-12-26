@@ -29,7 +29,7 @@ code ([design.md](practices/design.md#domain-driven-design)).
   another key sounds in the song's current key.
 - **Recording**: the user's singing over the song, built from takes, a newer
   take over an older one. A take stays as it was recorded, with no undo; its
-  place can be mended after a calibration, at a press and with a way back
+  place can be mended after a calibration, at a press
   ([player.md](player.md#what-is-said-after-a-take)). A song
   keeps several named recordings, so that parts, tempos and tries are practised
   without one overwriting another. Exactly one is active: it plays, it is
@@ -236,8 +236,8 @@ happened, so the host keeps a log on every platform.
 - **It holds nothing of the user's**: no name of a song, a recording, a file
   or a headset, no lyrics and no sound. A new line of the log is checked for
   that first.
-- **It never leaves the device by itself.** It is no telemetry: the user
-  hands it over with "Save log", or lets it be read by cable, as
+- **It never leaves the device by itself.** It is no telemetry, and the page
+  offers no way to save it: it is read by cable, as
   [the app's readme](https://github.com/musetric/musetric/blob/main/packages/app/readme.md#log)
   says.
 
