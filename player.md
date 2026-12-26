@@ -36,16 +36,21 @@ browser's, and `packages/measure` checks either through their one protocol
   a Mac's loudspeakers and wired headphones and not measured on Bluetooth or
   an iPhone ([#1658](https://github.com/musetric/musetric/pull/1658)).
   A calibration is of one output: if the output changes during it, for
-  example when headphones are plugged in, it stops, keeps nothing, and a
-  notice over the page asks to run it again, so a delay measured partly on
-  another output is never kept. Once kept, it is let go when the output's delay
+  example when headphones are plugged in, it stops, keeps nothing, and its
+  window asks to run it again, so a delay measured partly on another output
+  is never kept. Once kept, it is let go when the output's delay
   has stayed more than 30 ms away from it for 3 s: that can be the only sign
   that another output took over, while Chrome can also tell a wrong delay for a
   moment. Record then looks at the delay once more before it asks for a new
-  calibration ([#2198](https://github.com/musetric/musetric/issues/2198)). The
-  number can also be set by hand: after a take, on that take, whose wave is
-  laid on the singer's while the two are heard in rounds. The take itself
-  stays where it lies.
+  calibration ([#2198](https://github.com/musetric/musetric/issues/2198)).
+- **The delay is heard and not only told.** After a calibration the app's click
+  and what the microphone heard of it go round once a second, and where the
+  delay is made up for they are one click. A hand sets the delay by the same
+  sound: it pulls the one click over the other until one is heard, and the
+  next takes move with the picture. A calibration that is not sure hands over
+  what it heard, for the hand to finish. Only the distance of the two is kept
+  on the device, not what was heard
+  ([#2040](https://github.com/musetric/musetric/issues/2040)).
 - **While playing, the cursor never steps back** except at a seek or a loop's
   turn, and never stands still unless the user holds it, the player waits for
   missing audio, or the output is silent for a moment, as while another one
