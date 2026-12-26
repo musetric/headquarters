@@ -234,14 +234,15 @@ browser's, and `packages/measure` checks either through their one protocol
   in the line of the handle, and what was sung before goes on round. Stop keeps
   what was sung once 4 s of it were heard. When nobody is heard while the
   singer sings for 5 s, the window says so and stops by itself.
-- **On a device's own speaker it is the same window**: the words, the line of
-  the song and the singer's wave of the piece. The microphone hears the song
-  there, so the engine takes it out and gives back only how loud the voice was:
-  the own voice is neither drawn nor heard again. The count of 3 s before the
-  piece is the silence the room is heard in, and the window asks for it. The
-  blocks of 100 ms that stand at least 12 dB over the room count as sung; fewer
-  than 3 s of them change nothing. When the headphones go or come while one
-  sings, the singing ends at once and nothing of it is kept.
+- **On a device's own speaker it is the same window**, and what was sung goes
+  round there too. The microphone hears the song with the voice, so the engine
+  takes the song out of the try before anything reads it, as it does from a
+  take: the number, the wave and what is heard come from what is left. The
+  window says so for the one or two seconds it lasts. While one sings the song
+  is still in what is heard, so the own wave is not drawn, the handle stays
+  where it is and the window does not stop by itself when nobody sings. When
+  the headphones go or come while one sings, the singing ends at once and
+  nothing of it is kept.
 - **Where there are no lines the window hears the voice alone**: a song without
   words or without a singer goes on from the cursor, the room is heard for
   1.5 s while the user stays silent, then 8 s of singing.
