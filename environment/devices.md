@@ -110,6 +110,17 @@ for each task, as [practices/resources.md](../practices/resources.md) says.
   9RT's Android 14 or on the Galaxy S24 Ultra's Android 17, so a check that
   looks for it finds nothing; a script reads `topResumedActivity`, and stops
   when it finds no line rather than taking that for a free screen.
+- **A press of a script goes to the page, not to a place on the screen.**
+  `adb shell input` presses whatever lies there at that moment: a notification
+  that slid over the app on a OnePlus 9RT took the press meant for a button and
+  opened a private chat. A script presses through DevTools
+  (`Input.dispatchTouchEvent`), which cannot leave the page. Where Android's
+  own finger is what is measured, the script looks right before each press that
+  the app has the focus and no notification lies over it.
+- **DevTools' screenshot of the app's page can lack its canvases.** On the
+  OnePlus 9RT `Page.captureScreenshot` gave a black field where the phone
+  showed a waveform; `adb exec-out screencap -p` shows what a person sees, and
+  is taken only while the app is in front.
 - **A run that restarts the browser checks the tabs of others.** After a
   series that restarted Chrome with `am force-stop` before every
   configuration, one tab that another session had left open on the phone was
