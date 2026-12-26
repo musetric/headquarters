@@ -230,10 +230,12 @@ browser's, and `packages/measure` checks either through their one protocol
   12 dB over the singer: together with the singer, alone, or the singer alone,
   by the speakers of the mixer beside the two names, never both off.
 - **What could not be measured changes nothing**: less than 4 s of singing, no
-  voice at all, or an overloaded microphone. The window tells the three apart
-  in the line of the handle, and what was sung before goes on round. Stop keeps
-  what was sung once 4 s of it were heard. When nobody is heard while the
-  singer sings for 5 s, the window says so and stops by itself.
+  voice at all, a room so noisy that the voice does not stand out of it, or an
+  overloaded microphone. The window tells the four apart in the line of the
+  handle, and what was sung before goes on round. Only silence asks whether it
+  is the right microphone. Stop keeps what was sung once 4 s of it were heard.
+  When no voice is heard while the singer sings for 5 s, the window says which
+  of the two it is and stops by itself.
 - **On a device's own speaker it is the same window**, and what was sung goes
   round there too. The microphone hears the song with the voice, so the engine
   takes the song out of the try before anything reads it, as it does from a
