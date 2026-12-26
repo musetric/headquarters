@@ -288,7 +288,7 @@ browser's, and `packages/measure` checks either through their one protocol
   gets no words. A word says what is off and offers one press; nothing changes
   before the press.
 - **At most one word after a take**, the first that applies: an overload, no
-  voice, 8 dB or more aside, a steady shift of 0.12 s or more, an even
+  voice, 8 dB or more aside, a steady shift of 120 ms or more, an even
   difference of 1.5 dB or more, a loudness that moves by more than 4 dB along
   the take. It is a [notice](principles.md), it stays until it is closed, and
   the next Play or Record takes it away. In a loop nothing speaks between the
@@ -301,17 +301,21 @@ browser's, and `packages/measure` checks either through their one protocol
 - **The same is not said twice.** A word about the same difference is not
   repeated after the next take, and the even difference and the moving loudness
   are told once in a song; it is news again when it differs by 2 dB or more, a
-  shift by 0.05 s or more, or after a calibration.
+  shift by 50 ms or more, or after a calibration.
+- **A take put right is told in one green line** without a button: that the
+  last take now sits in time, or that it now has the right loudness. The line
+  goes by itself after a few seconds, and at the next Play or Record. There is
+  no Undo: a correction follows a number that was found, and another
+  calibration finds another.
 - **An even difference is put right by one press, in the take and the microphone
   together**: "Raise both" or "Lower both". Only the singer knows whether they
   sang quieter on purpose, so nothing is changed before the press. The take
   gets one gain and its sound stays as recorded; the microphone moves by the
   same number for the next takes. If the take cannot be changed, the microphone
-  is not changed either. Undo gives both back exactly, also after a Play, until
-  the next Record. The press is offered only where it can be whole: at 10 s or
-  more sung together, with the microphone the take was sung into, and while the
-  corrected gain stays within its limits. 8 dB or more aside offers the
-  calibration alone, since that much gain would raise the noise as well
+  is not changed either. The press is offered only where it can be whole: at
+  10 s or more sung together, with the microphone the take was sung into, and
+  while the corrected gain stays within its limits. 8 dB or more aside offers
+  the calibration alone, since that much gain would raise the noise as well
   ([#2045](https://github.com/musetric/musetric/issues/2045)).
 - **The take is compared with the singer block by block.** Both are read in
   blocks of 100 ms, as they sound at 100 % in the mix, and compared where both
@@ -343,8 +347,8 @@ browser's, and `packages/measure` checks either through their one protocol
   ([#2168](https://github.com/musetric/musetric/issues/2168)).
 - **A calibration opened from these words offers to move the take that showed
   the shift**, by the difference of the two numbers of the output and not by
-  what was heard in the take. It moves at the press, its sound is not touched,
-  and Undo puts it back exactly. Every other take stays where it is
+  what was heard in the take. It moves at the press and its sound is not
+  touched. Every other take stays where it is
   ([#2130](https://github.com/musetric/musetric/issues/2130)).
 
 ## The singer's own voice
