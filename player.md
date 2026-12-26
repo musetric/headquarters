@@ -788,14 +788,17 @@ moves it
 
 - **Opening a loop** over a line sets the song to the loop's start, as the
   owner intends.
-- **A try begins with a count, and the count ends where the try begins.** Record
-  in a loop takes the song to a run-up of whole beats before the loop's start,
-  the fewest that last 3 s as they are heard; the beats that a song has not
-  begun with yet pass in silence. At the moment the cursor reaches the start the
-  writing begins, the count is gone and nothing dims the picture, wherever the
-  first word stands
+- **A try begins with a count of 3 s, and the count ends where the try begins.**
+  Record in a loop takes the song to 3 s before the loop's start, as they are
+  heard at any tempo, and the figure says those seconds: 3, 2, 1. The metronome
+  keeps to the beats of the song meanwhile, and what lies before the start of
+  the song passes in silence. While the microphone opens, the ring stands with
+  no figure in it. At the moment the cursor reaches the start the writing
+  begins, the count is gone and nothing dims the picture, wherever the first
+  word stands
   ([#2032](https://github.com/musetric/musetric/issues/2032),
-  [#2268](https://github.com/musetric/musetric/issues/2268)). Under the count
+  [#2268](https://github.com/musetric/musetric/issues/2268),
+  [#2357](https://github.com/musetric/musetric/issues/2357)). Under the count
   stands the line to begin with, one line however long the loop is, and none
   where the lyrics are open. From the count on, the seconds left to the end of
   the loop stand on its bar, in the place of the arrow to the next line
