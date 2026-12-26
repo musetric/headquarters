@@ -236,8 +236,8 @@ happened, so the host keeps a log on every platform.
 - **It holds nothing of the user's**: no name of a song, a recording, a file
   or a headset, no lyrics and no sound. A new line of the log is checked for
   that first.
-- **It never leaves the device by itself.** It is no telemetry: the user
-  hands it over with "Save log", or lets it be read by cable, as
+- **It never leaves the device by itself.** It is no telemetry, and the page
+  offers no way to save it: it is read by cable, as
   [the app's readme](https://github.com/musetric/musetric/blob/main/packages/app/readme.md#log)
   says.
 
