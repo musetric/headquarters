@@ -57,5 +57,9 @@ principle, never by an exception to it.
   outside of the window does: in a question it answers nothing, and while the
   window has to stay open the cross waits. A menu that drops from a button is
   no window and has no cross.
+- **What is written stands over the keyboard.** While a name is written, its
+  field and the buttons that end the writing stand whole over the keyboard,
+  wherever the screen has room for both. A window that opened as a sheet or as
+  a popover stays one until it closes.
 - **Clear without explanation.** What the product does, and what a change
   does to what the user made, is clear from what the user sees and hears.
