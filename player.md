@@ -211,11 +211,13 @@ browser's, and `packages/measure` checks either through their one protocol
   and what was sung goes round and round while it turns, so the volume is set
   by the ear. A mark on its rail stands where one is as loud as the singer; a
   voice too quiet or too loud for the rail leaves the mark at its end, and the
-  words say what is missing. From the top: the handle with its number and the
-  line that says how it stands, the waves of the singer and the own voice on
-  each other, the words of the whole song, the line of the song with Play, and
-  the two buttons. On a wide screen the handle, the line of the song and the
-  buttons stand beside the waves and the words.
+  words say what is missing. From the top: the handle with its number, the
+  waves of the singer and the own voice on each other, the words of the whole
+  song, the sentence that says how it stands, the line of the song with Play,
+  and the two buttons. On a wide screen the handle, the sentence, the line of
+  the song and the buttons stand beside the waves and the words. The handle is
+  the one of the timing: a slow drag is finer than a quick one, and the arrow
+  keys turn it by one step.
 - **It is found by singing whole lines of the song**, from the one at the
   cursor, as many as hold 8 s in which the singer sings, so a pause does not
   count; a press on another line, or on the line of the song, takes the piece
@@ -236,8 +238,8 @@ browser's, and `packages/measure` checks either through their one protocol
   by the speakers of the mixer beside the two names, never both off.
 - **What could not be measured changes nothing**: less than 4 s of singing, no
   voice at all, a room so noisy that the voice does not stand out of it, or an
-  overloaded microphone. The window tells the four apart in the line of the
-  handle, and what was sung before goes on round. Only silence asks whether it
+  overloaded microphone. The window tells the four apart in its sentence, and
+  what was sung before goes on round. Only silence asks whether it
   is the right microphone. Stop keeps what was sung once 4 s of it were heard.
   When no voice is heard while the singer sings for 5 s, the window says which
   of the two it is and stops by itself.
