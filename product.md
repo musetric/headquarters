@@ -53,12 +53,15 @@ code ([design.md](practices/design.md#domain-driven-design)).
   singer's line in the picture and in the comparison, so that a user can sing
   an octave away and still see whether they hit the notes. Only the lead voice
   is concerned. A take keeps the octave it was sung in. When the user has sung
-  an octave away for several seconds, the app says so, while they sing and
-  once more after it, and offers to shift the notes. That take then moves
-  whole to the singer's line, and its sound and its file stay. Nothing is said
-  of a fifth, of two octaves or of a voice that changes octaves. The choice of
-  the octave ends with the visit of the song
-  ([#2024](https://github.com/musetric/musetric/issues/2024)). So do the key
+  for about 3 s in another octave than the notes are in, the app says so, while
+  they sing and once more after it, and offers to shift the notes: an octave
+  lower or higher, or back to the singer's own. That take then moves whole to
+  the singer's line, with all of it already sung, and its sound and its file
+  stay. A refused offer does not come again for that octave in this song,
+  another octave is offered. Nothing is said of a fifth, of two octaves or of a
+  harmony. The choice of the octave ends with the visit of the song
+  ([#2024](https://github.com/musetric/musetric/issues/2024),
+  [#2366](https://github.com/musetric/musetric/issues/2366)). So do the key
   and the tempo: every song begins in its own. The volumes and the metronome go
   on into the next song. They come back when the page is loaded anew, and a new
   start of the app begins at full
