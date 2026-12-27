@@ -41,11 +41,18 @@ const worktrees = cloned.flatMap((repository) =>
     .filter((path) => path !== repository.path),
 );
 
+const assets = spawnSync(process.execPath, [join(headquarters, 'scripts', 'assets.mjs'), 'check'], {
+  encoding: 'utf8',
+  timeout: 10000,
+});
+const assetsState = (assets.stdout ?? '').trim().split('\n').pop();
+
 const lines = [
   'The Musetric workspace at the start of this session:',
   `- ${describeHeadquarters()}`,
   ...cloned.filter((repository) => repository.path !== 'headquarters').map((repository) => `- ${describe(repository.path)}`),
   ...worktrees.map((path) => `- ${describe(path)}`),
+  `Tracks, lyrics, datasets and other downloads are shared in assets/ (${assetsState || 'not checked in time'}): before downloading anything, look there with node headquarters/scripts/assets.mjs find, as headquarters/practices/resources.md says.`,
   "Work happens in worktrees, as headquarters/practices/git.md says. A checkout off main or with changes, and every worktree listed, is someone's work in progress: leave it as it is.",
 ];
 if (process.argv.includes('--instructions')) {
