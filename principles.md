@@ -50,7 +50,8 @@ principle, never by an exception to it.
   last, and the next notice waits until the one before it is gone. A menu,
   a picker or a question the user has opened has the place: a notice lies
   under it and is there again once it closes. Only what stops or fails while
-  it is open comes over it.
+  it is open comes over it. A failure is told to a screen reader and its cross
+  is reached by Tab with a window open too.
 - **Every window closes by the same cross.** A window and a sheet have their
   title on the left and a cross in the upper right corner, in the same place
   and of the same size in each, on every platform. The cross does what a press

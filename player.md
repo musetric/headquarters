@@ -740,10 +740,12 @@ moves it
   a try is sung its wave grows in green and orange, and the singer's wave stands
   ahead of it. Where nothing is sung the wave is the singer's, in white
   ([#1132](https://github.com/musetric/musetric/issues/1132)).
-- **A notice leaves the tries free**: while they stand on the page it comes
-  under them, else over or beside them, and clear of the bar, since after a try
-  the next press is Apply or another number
-  ([#2347](https://github.com/musetric/musetric/issues/2347)).
+- **A notice stands over the head of the song**, the title and what lies under
+  it, never over the picture while that is enough. With only the picture open it
+  stands on the picture, under its labels and over its arrows. So the places, the
+  lanes, the tries, the arrows, the notes they stand at and the bar stay in sight
+  and under the finger. Only on the smallest phones can a long notice cover an
+  arrow ([#2394](https://github.com/musetric/musetric/pull/2394)).
 - **The recording's track shows what is heard of it**: in a loop the chosen try,
   over its place in the recording, while it is sung and after.
 
