@@ -77,17 +77,20 @@ code ([design.md](practices/design.md#domain-driven-design)).
   the onset of vibrato, belong to their note, and no written score is needed:
   rounding would hide what makes a student's singing differ from the
   singer's.
-- **Places to sing again**: at most three places of a recording that are the
-  farthest from the singer, in how high the notes are, in whichever octave, or
-  in when they come. The app names them only when a recording has ended, never
-  while the user sings, says of each what to do there, and gives no mark: the
-  words, the breath and the feeling are for the ear, and another note may be
-  the user's own choice. A place is named only where the song's own lead and
-  the user's voice are both certain, and only after 15 s sung over the lines,
-  since a wrong remark costs more trust than a missed one. From the end of the
-  take until they are known a ring turns on their button, and when there are
-  none the button says so once and goes: a user never takes an old number for
-  the answer, nor waits for one that does not come.
+- **Places to sing again**: the places of a recording that are farthest from the
+  singer, the worst first, in how high the notes are, in whichever octave, or in
+  when they come. One button walks them, and each is a loop like any other
+  ([player.md](player.md#loops-tempo-and-the-screen)). The app names them only
+  when a recording has ended or a try was kept, never while the user sings. It
+  tells nothing in words and gives no number and no mark: an arrow at the note
+  shows what to do there, the words, the breath and the feeling are for the ear,
+  and another note may be the user's own choice. A place is named only where the
+  song's own lead and the user's voice are both certain, and that there is none
+  only after 8 s of notes judged, since a wrong remark costs more trust than a
+  missed one. From the end of the take until they are known a ring turns on
+  their button, and when there are none the button says so once and goes: a user
+  never takes an old answer for the new one, nor waits for one that does not
+  come.
 - **Export**: a file of the mix, the key and the tempo the user hears, which
   can be changed in the export the same way as in the player.
 
