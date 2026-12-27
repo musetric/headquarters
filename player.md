@@ -740,7 +740,7 @@ moves it
   ([#1132](https://github.com/musetric/musetric/issues/1132)).
 - **A notice leaves the tries free**: while they stand on the page it comes
   under them, else over or beside them, and clear of the bar, since after a try
-  the next press is Keep or another number
+  the next press is Apply or another number
   ([#2347](https://github.com/musetric/musetric/issues/2347)).
 - **The recording's track shows what is heard of it**: in a loop the chosen try,
   over its place in the recording, while it is sung and after.
@@ -888,9 +888,10 @@ moves it
   both, and turned on again it begins at the worst. A page loaded anew brings
   the loop back with Places off
   ([#1132](https://github.com/musetric/musetric/issues/1132)).
-- **With Places on, an answer about the tries leaves the loop open**, the chosen
-  try or the original, so that the next place is one press away. With Places off
-  the same answer closes the loop
+- **Apply ends the loop.** The button beside the tries puts the chosen one into
+  the recording, or leaves the original, and the loop closes, with Places on
+  too, which goes off with it. The next press of Places opens the loop of the
+  worst place that is left
   ([#1132](https://github.com/musetric/musetric/issues/1132)).
 - **When no place is left**, a check mark stands beside the word and both arrows
   are dim. Outside a loop the button is gone then
