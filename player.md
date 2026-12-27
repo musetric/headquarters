@@ -652,6 +652,10 @@ moves it
   a chosen size, which a voice does not open, an arrow at the cursor line
   says that the voice is above or below
   ([#2023](https://github.com/musetric/musetric/issues/2023)).
+- **An arrow leads from what was sung to the note**, up, down, earlier or later,
+  in Notes and on the user's lane of Spectrum, in every loop. There is none
+  while a try is sung, and it takes no press
+  ([#1132](https://github.com/musetric/musetric/issues/1132)).
 - **The buttons over the picture take the press whole**, also where the cursor
   line crosses them, and stand clear of the handles of a loop.
 - **The wheel is a command**: Shift and the wheel zoom time around the cursor
@@ -725,9 +729,15 @@ moves it
   stand the word there, where the lyrics are not open, and the time. Its handles
   draw back 3 s after the last touch of the bar while the loop plays, and a
   touch brings them back. The tries stand on the picture, in the place of the
-  name of the recording, the places and the button of the chords, and above the
-  bar while the picture is closed
+  name of the recording, Places and the button of the chords, and above the bar
+  while the picture is closed
   ([#2345](https://github.com/musetric/musetric/issues/2345)).
+- **The bar of a loop shows how it was sung.** It draws the voice one hears, the
+  recording or the chosen try, green where it is close to the singer's notes,
+  orange where it is beside them and red where it is far, under an arrow. While
+  a try is sung its wave grows in green and orange, and the singer's wave stands
+  ahead of it. Where nothing is sung the wave is the singer's, in white
+  ([#1132](https://github.com/musetric/musetric/issues/1132)).
 - **A notice leaves the tries free**: while they stand on the page it comes
   under them, else over or beside them, and clear of the bar, since after a try
   the next press is Keep or another number
@@ -752,12 +762,6 @@ moves it
   last scroll they stay where the user left them, except at a seek the user
   makes; then, while the song plays or records, they come back to the active
   line.
-- **The card of a place takes its room from the lyrics** and never lies over
-  them. While it stands, the line of its place is the first one under it, from
-  the first line of the song to the last, and no line stands cut: one that has
-  no room is not shown. A scroll by hand stops at a line. When the card closes,
-  the lines stay where they are and go on from there to the line sung
-  ([#1132](https://github.com/musetric/musetric/issues/1132)).
 - **In a loop only its own lines are active**: the first one from the loop's
   start and the last one to its end, whatever is sung beside them, and none in a
   loop without words. So the lyrics never move to a line the loop does not sing
@@ -850,9 +854,9 @@ moves it
   are compared there; the one already heard, pressed again, starts the loop
   anew ([#2030](https://github.com/musetric/musetric/issues/2030)).
 - **Finished tries never go without an answer.** Closing the loop, taking it to
-  another line, leaving the song and opening another recording first ask what
-  stays, the chosen try or the original. Dismissing the question leaves all as
-  it was. A try still being sung is dropped unasked
+  another line or place, leaving the song and opening another recording first
+  ask what stays, the chosen try or the original. Dismissing the question leaves
+  all as it was. A try still being sung is dropped unasked
   ([#2027](https://github.com/musetric/musetric/issues/2027)). Before a reload,
   a closed tab or another address the browser asks in its own words, also while
   a try is being sung; Safari on the iPhone never does
@@ -865,20 +869,31 @@ moves it
   nothing shown past its end, and the sound crosses from the loop's end to its
   start over 31 ms, at equal power, as the owner chose by ear
   ([#1279](https://github.com/musetric/musetric/issues/1279)).
-- **A place to sing again is heard twice**, the singer alone and then the
-  recording alone: the same stretch with 0.2 s before and after it, at full
-  volume however low the mixer has them, without the clicks of the metronome.
-  The picture stands on the place meanwhile and names whose voice sounds. The
-  mixer is as it was afterwards. A seek inside the stretch goes on with the
-  same voice, and any other plays the song on from there
+- **A place to sing again is a loop like any other**: the same bar, arrows,
+  count, tries and question, with no words and no frame of its own. Its piece is
+  the place, widened on both sides to the nearest natural end of the singing and
+  no further: a rest or a dip of the voice first, then a break of the pitch
+  line, the start of a word or a step to another note. The line of the lyrics
+  does not decide, since a line can hold one syllable for seconds, and nobody
+  sings eight seconds to mend one. At a rest the loop has a little air for a
+  breath
   ([#1132](https://github.com/musetric/musetric/issues/1132)).
-- **Singing a place again** opens a loop of the place itself, widened on both
-  sides to the nearest natural end of the singing and no further: a rest or a
-  dip of the voice first, then a break of the pitch line, the start of a word
-  or a step to another note. The line of the lyrics does not decide, since a
-  line can hold one syllable for seconds, and nobody sings eight seconds to
-  mend one. At a rest the loop has a little air for a breath. The place stays
-  marked on the picture until the first try begins
+- **One button, Places, walks them, and is on or off.** It stands between the
+  name of the recording and the button of the chords, in a loop too. A press
+  opens the loop of the worst place, and the button gets an arrow on each side
+  of its word: right to the next worst, left back. These arrows lead only to
+  places, and the arrows of the loop only to lines. A line taken by those leaves
+  Places on, and its right arrow goes on from the place one left. A press on the
+  lit word turns it off and leaves the loop open, the cross of the loop ends
+  both, and turned on again it begins at the worst. A page loaded anew brings
+  the loop back with Places off
+  ([#1132](https://github.com/musetric/musetric/issues/1132)).
+- **With Places on, an answer about the tries leaves the loop open**, the chosen
+  try or the original, so that the next place is one press away. With Places off
+  the same answer closes the loop
+  ([#1132](https://github.com/musetric/musetric/issues/1132)).
+- **When no place is left**, a check mark stands beside the word and both arrows
+  are dim. Outside a loop the button is gone then
   ([#1132](https://github.com/musetric/musetric/issues/1132)).
 - **A new tempo** changes the cursor's speed when the new tempo is heard, with
   no jump; a new key never cuts the sound.
