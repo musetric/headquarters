@@ -23,7 +23,8 @@ Go through every step; say in the report which ones did not apply.
    permission covers it (`headquarters/practices/public-texts.md`).
 4. **Nothing left behind.** Stop the processes the task started, close the
    pages, remove the port mappings and the temporary files, and remove the
-   worktrees and local branches whose pull requests were merged
+   worktrees and local branches whose pull requests were merged. What the
+   task downloaded lies in `assets/` with its record
    (`headquarters/practices/resources.md`, `headquarters/practices/git.md`).
 5. **Report.** What was done; what was verified and how; what was not done,
    and why; what waits on the owner.

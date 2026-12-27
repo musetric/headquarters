@@ -106,11 +106,32 @@ every resource is shared with other people and agents.
   repositories are cloned into: in a repository when it belongs there, and
   otherwise in a folder of its own in the workspace root that no repository
   tracks, such as `tmp/<work>/`. That covers drafts, plans, notes and
-  journals, experiment data, labels and runs, downloaded datasets and models,
-  and the scripts and logs of a run. Nothing of the work goes to the root of a
+  journals, experiment data, labels and runs, and the scripts and logs of a
+  run. Nothing of the work goes to the root of a
   drive, the home folder or another place of the machine, where nobody looks
   for it. A session's own scratch space dies with the session, so what the
   work will need again goes into the workspace.
+- **What is downloaded goes to `assets/`, once for every task.** A track, its
+  stems, its lyrics, a dataset or another file that anyone can download lies
+  in `assets/` of the workspace root, one folder for each page it comes from,
+  and never in a task's own folder. [assets.mjs](../scripts/assets.mjs) finds
+  it there and says where a new one goes:
+  - before a download, `node headquarters/scripts/assets.mjs find` with the
+    page's URL, and with words of the title, since another task may have taken
+    the same song from another site; what is there is used, not fetched again;
+  - a new file is downloaded into the folder that `find` names, under a name
+    that ends in `.part` until it is whole;
+  - `assets.mjs record` writes its `source.json`: the page, the title, the
+    author, the license as the page states it, and in the notes whatever else
+    the next task must know, such as the attribution the author asks for or a
+    use the author forbids. A page that states no license is recorded as such.
+
+  A record says what the license is, not that a use is allowed: each task
+  checks its own use against it. The files stay as they were downloaded, and
+  `record` makes them read-only: a task cuts, converts and labels in its own
+  folder and names the file in `assets/` as its source. Nothing is deleted
+  there without the owner, since other tasks lean on it. What a person gives
+  from their own collection never goes there.
 - **Another project's repository goes to `deps/`.** A repository of another
   project, such as a dependency, a tool or the reference code of a model,
   cloned to read, run or understand it, lives in

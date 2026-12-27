@@ -36,9 +36,9 @@ How research and training are run. What the environment allows is in
   workspace root that no repository tracks, as
   [resources.md](resources.md#where-the-work-writes) says: their data, runs
   and models never go into a repository, `musetric/lab` included, which
-  keeps only the code an experiment turns into. Every track or model there
-  has its licence and source recorded; training uses only openly licensed
-  material.
+  keeps only the code an experiment turns into. Every track or model an
+  experiment uses has its licence and source recorded, a downloaded one in
+  `assets/`; training uses only openly licensed material.
 - **A data file the work must keep lives on the tracker.** A repository holds
   only code, so a list that has to outlive a run, such as the tracks taken out
   of the data for good, is attached to the work's issue as a file, following
