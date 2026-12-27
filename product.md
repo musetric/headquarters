@@ -77,6 +77,10 @@ code ([design.md](practices/design.md#domain-driven-design)).
   the onset of vibrato, belong to their note, and no written score is needed:
   rounding would hide what makes a student's singing differ from the
   singer's.
+  The colour of the sung line says how far it is from the singer's in pitch and
+  time together, 50 cents as much as 50 ms: a steep rise that comes a little late
+  is close, while a held note off by a semitone is off whatever passes nearby
+  ([#1132](https://github.com/musetric/musetric/issues/1132)).
 - **Places to sing again**: the places of a recording that are farthest from the
   singer, the worst first, in how high the notes are, in whichever octave, or in
   when they come. One button walks them, and each is a loop like any other
