@@ -47,11 +47,10 @@ browser's, and `packages/measure` checks either through their one protocol
   and what the microphone heard of it sound together once, and where the delay
   is made up for they are one click. A hand sets the delay by the same sound:
   it pulls the one click over the other in silence, hears them once as it lets
-  go, and pulls on until they are one; Play sounds them once more. Nothing goes
-  round by itself, since a click without end tires the ear. The next takes move
-  with the picture. A calibration that is not sure hands over
-  what it heard, for the hand to finish. Only the distance of the two is kept
-  on the device, not what was heard
+  go, and pulls on until they are one; Play sounds them once more, and nothing
+  goes round by itself. The next takes move with the picture. A calibration
+  that is not sure hands over what it heard, for the hand to finish. Only the
+  distance of the two is kept on the device, not what was heard
   ([#2040](https://github.com/musetric/musetric/issues/2040)).
 - **While playing, the cursor never steps back** except at a seek or a loop's
   turn, and never stands still unless the user holds it, the player waits for
