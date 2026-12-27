@@ -48,10 +48,12 @@ workspace root. The list is [workspace.json](workspace.json),
 [scripts/clone.mjs](scripts/clone.mjs) clones it, and
 [scripts/doctor.mjs](scripts/doctor.mjs) checks the machine against it. Each
 repository has its own `AGENTS.md`; read it before changing that repository.
-Repositories of other projects that the work clones go to `deps/` of the
-workspace root, as [resources.md](practices/resources.md) says, and the
-worktrees of work in progress to `worktrees/`, as [git.md](practices/git.md)
-says.
+Tracks, lyrics, datasets and other files that the work downloads go to
+`assets/` of the workspace root, where every task looks before it downloads,
+and repositories of other projects that it clones to `deps/`, as
+[resources.md](practices/resources.md#where-the-work-writes) says; the
+worktrees of work in progress go to `worktrees/`, as
+[git.md](practices/git.md) says.
 
 Sessions start in the workspace root: only there does the agents'
 configuration of [agents](agents) apply, which `clone.mjs` puts into the root
