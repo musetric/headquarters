@@ -36,16 +36,21 @@ browser's, and `packages/measure` checks either through their one protocol
   a Mac's loudspeakers and wired headphones and not measured on Bluetooth or
   an iPhone ([#1658](https://github.com/musetric/musetric/pull/1658)).
   A calibration is of one output: if the output changes during it, for
-  example when headphones are plugged in, it stops, keeps nothing, and a
-  notice over the page asks to run it again, so a delay measured partly on
-  another output is never kept. Once kept, it is let go when the output's delay
+  example when headphones are plugged in, it stops, keeps nothing, and its
+  window asks to run it again, so a delay measured partly on another output
+  is never kept. Once kept, it is let go when the output's delay
   has stayed more than 30 ms away from it for 3 s: that can be the only sign
   that another output took over, while Chrome can also tell a wrong delay for a
   moment. Record then looks at the delay once more before it asks for a new
-  calibration ([#2198](https://github.com/musetric/musetric/issues/2198)). The
-  number can also be set by hand: after a take, on that take, whose wave is
-  laid on the singer's while the two are heard in rounds. The take itself
-  stays where it lies.
+  calibration ([#2198](https://github.com/musetric/musetric/issues/2198)).
+- **The delay is heard and not only told.** After a calibration the app's click
+  and what the microphone heard of it go round once a second, and where the
+  delay is made up for they are one click. A hand sets the delay by the same
+  sound: it pulls the one click over the other until one is heard, and the
+  next takes move with the picture. A calibration that is not sure hands over
+  what it heard, for the hand to finish. Only the distance of the two is kept
+  on the device, not what was heard
+  ([#2040](https://github.com/musetric/musetric/issues/2040)).
 - **While playing, the cursor never steps back** except at a seek or a loop's
   turn, and never stands still unless the user holds it, the player waits for
   missing audio, or the output is silent for a moment, as while another one
@@ -206,11 +211,13 @@ browser's, and `packages/measure` checks either through their one protocol
   and what was sung goes round and round while it turns, so the volume is set
   by the ear. A mark on its rail stands where one is as loud as the singer; a
   voice too quiet or too loud for the rail leaves the mark at its end, and the
-  words say what is missing. From the top: the handle with its number and the
-  line that says how it stands, the waves of the singer and the own voice on
-  each other, the words of the whole song, the line of the song with Play, and
-  the two buttons. On a wide screen the handle, the line of the song and the
-  buttons stand beside the waves and the words.
+  words say what is missing. From the top: the handle with its number, the
+  waves of the singer and the own voice on each other, the words of the whole
+  song, the sentence that says how it stands, the line of the song with Play,
+  and the two buttons. On a wide screen the handle, the sentence, the line of
+  the song and the buttons stand beside the waves and the words. The handle is
+  the one of the timing: a slow drag is finer than a quick one, and the arrow
+  keys turn it by one step.
 - **It is found by singing whole lines of the song**, from the one at the
   cursor, as many as hold 8 s in which the singer sings, so a pause does not
   count; a press on another line, or on the line of the song, takes the piece
@@ -231,8 +238,8 @@ browser's, and `packages/measure` checks either through their one protocol
   by the speakers of the mixer beside the two names, never both off.
 - **What could not be measured changes nothing**: less than 4 s of singing, no
   voice at all, a room so noisy that the voice does not stand out of it, or an
-  overloaded microphone. The window tells the four apart in the line of the
-  handle, and what was sung before goes on round. Only silence asks whether it
+  overloaded microphone. The window tells the four apart in its sentence, and
+  what was sung before goes on round. Only silence asks whether it
   is the right microphone. Stop keeps what was sung once 4 s of it were heard.
   When no voice is heard while the singer sings for 5 s, the window says which
   of the two it is and stops by itself.
