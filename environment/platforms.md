@@ -58,6 +58,17 @@ updates the project does not control.
   keeps the output on the device, unless the context's `latencyHint` is
   `'playback'`; the player holds such a node while its page is visible
   ([#1507](https://github.com/musetric/musetric/pull/1507)).
+- **A page and its worker keep two clocks.** `performance.now()` stands still
+  while a device sleeps, and `performance.timeOrigin` is read anew for each
+  thread, so `timeOrigin + now()` of a page loaded before a sleep stays behind
+  that of a worker started after it by as long as the device slept. On a Galaxy
+  S24 that was locked for 26 s they stood 820 ms apart, and the picture that a
+  worker drew by the page's times moved four times a second
+  ([#2386](https://github.com/musetric/musetric/issues/2386)). A time that
+  goes from one thread to another goes with an exchange that tells how far the
+  two clocks are apart (`createPageTime` of the engine). A stand keeps the
+  screen of its phone on, so it does not meet this by itself: it moves the
+  `timeOrigin` of the page before the page loads.
 - **A phone's microphone gives a voice little level.** On the Galaxy S24
   Ultra, ordinary singing with the phone held as usual reaches the bottom
   microphone at -29 to -42 dBFS RMS, 15 to 28 dB under a song at -14 LUFS, and
