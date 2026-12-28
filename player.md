@@ -229,7 +229,7 @@ browser's, and `packages/measure` checks either through their one protocol
 - **A hand is never overruled.** The handle rides on the mark until a hand takes
   it off, and rides again once it is put back on it. Turned while one sings it
   stays where it is and the mark goes on under it. Turned before anybody sang
-  it is a guess, which counts once the window is left by its last button.
+  it is a guess, which counts once the window is left by its left button.
 - **The lines are a try that is kept nowhere.** The loop, its tries, the mixer,
   the tempo and the place in the song are set aside while the window is open
   and come back as they were, so they are sung at the song's own tempo. While
@@ -279,6 +279,16 @@ browser's, and `packages/measure` checks either through their one protocol
   key, a loop's try and "Sing it again", passes the same question, also after a
   change of the microphone or the output
   ([#2281](https://github.com/musetric/musetric/issues/2281)).
+- **In both windows the left button is the next step, always at one place, and
+  the right one is the way aside.** With nothing found the left one calibrates
+  or lets one sing, and the right one, "Skip", goes on without it wherever that
+  is allowed. While it runs there is only Stop, on the left. Once there is a
+  number, found or set by hand, the left one goes on, and the right one does it
+  again. After a take that can be moved the left one moves it and the right one
+  leaves it. The left one can change its meaning under a finger, for a
+  calibration ends by itself: a press that began before the change, or within
+  half a second after it, does nothing
+  ([#2040](https://github.com/musetric/musetric/issues/2040)).
 - **Until it is set** a microphone stands at 0 dB, or at +18 dB when it is an
   Android phone's own, about where ordinary singing into a phone sets it, so
   that the peaks of ordinary singing stay under the take's full scale.
