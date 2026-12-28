@@ -259,9 +259,10 @@ browser's, and `packages/measure` checks either through their one protocol
   round at it, and the sentence adds one advice at most, for the first of
   these that holds: hold it further away, the room is loud, it was little
   singing. "Sing again" is an offer. Only where there was no voice at all is
-  nothing set, and what stood and was sung before stays. The log of the device
-  notes how a singing ended, how many seconds were heard, what stood before
-  and what was found.
+  nothing set, and what stood and was sung before stays. A voice that would
+  need more than the most the handle gives is none: it is the singer out of
+  open headphones. The log of the device notes how a singing ended, how many
+  seconds were heard, what stood before and what was found.
 - **On a device's own speaker it is the same window**, and what was sung goes
   round there too. The microphone hears the song with the voice, so the engine
   takes the song out of the try before anything reads it, as it does from a
