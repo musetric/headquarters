@@ -233,6 +233,11 @@ browser's, and `packages/measure` checks either through their one protocol
   it off, and rides again once it is put back on it. Turned while one sings it
   stays where it is and the mark goes on under it. Turned before anybody sang
   it is a guess, which counts once the window is left by its left button.
+- **The words follow the song from its first sound on.** In the 3 s of the count
+  the song already sounds, so the words sung in it light up as they come, in
+  the colour of text and not of the words that are recorded: one sees where to
+  come in, and that nothing is recorded yet. Their line is in view meanwhile,
+  or the first line of the piece where nobody sings in the count.
 - **The lines are a try that is kept nowhere.** The loop, its tries, the mixer,
   the tempo and the place in the song are set aside while the window is open
   and come back as they were, so they are sung at the song's own tempo. While
