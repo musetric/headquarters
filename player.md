@@ -43,15 +43,18 @@ browser's, and `packages/measure` checks either through their one protocol
   that another output took over, while Chrome can also tell a wrong delay for a
   moment. Record then looks at the delay once more before it asks for a new
   calibration ([#2198](https://github.com/musetric/musetric/issues/2198)).
-- **The delay is heard and not only told.** After a calibration the app's click
-  and what the microphone heard of it sound together once, and where the delay
-  is made up for they are one click. A hand sets the delay by the same sound:
-  it pulls the one click over the other in silence, hears them once as it lets
-  go, and pulls on until they are one; Play sounds them once more, and nothing
-  goes round by itself. The next takes move with the picture. A calibration
-  that is not sure hands over what it heard, for the hand to finish. Only the
-  distance of the two is kept on the device, not what was heard
-  ([#2040](https://github.com/musetric/musetric/issues/2040)).
+- **The delay is heard and not only told.** After a calibration its five clicks
+  sound once more by themselves, the very clicks it was made with, together
+  with what the microphone recorded during them, laid earlier by the delay
+  that was found: where the delay is made up for, each pair is one click. A
+  hand sets the delay by the same row: it pulls in silence, hears the row from
+  its beginning as it lets go, and pulls on until the pairs are one. Play
+  sounds the row again and Stop ends it; nothing goes round by itself. The
+  next takes move with the picture. A calibration that is not sure hands over
+  what it heard, for the hand to finish. What the microphone recorded goes
+  with the window: only the distance of the pairs is kept on the device, and a
+  window opened later sounds the clicks with a copy of their own at that
+  distance ([#2040](https://github.com/musetric/musetric/issues/2040)).
 - **While playing, the cursor never steps back** except at a seek or a loop's
   turn, and never stands still unless the user holds it, the player waits for
   missing audio, or the output is silent for a moment, as while another one
