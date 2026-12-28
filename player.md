@@ -236,6 +236,13 @@ browser's, and `packages/measure` checks either through their one protocol
   it off, and rides again once it is put back on it. Turned while one sings it
   stays where it is and the mark goes on under it. Turned before anybody sang
   it is a guess, which counts once the window is left by its left button.
+- **The wave runs under a cursor that stands**, from the first sound of the
+  count on. The start of the piece is a red line that comes nearer with the
+  figure of the count beside it, a 3 while the microphone opens. The cursor is
+  white until the line reaches it and red while the voice is recorded. When the
+  singing ends, or is stopped in the count, the picture opens to the whole
+  piece. With reduced motion the whole piece stands, its 3 s of the count in
+  front, and the cursor goes through it.
 - **The words follow the song from its first sound on.** In the 3 s of the count
   the song already sounds, so the words sung in it light up as they come, in
   the colour of text and not of the words that are recorded: one sees where to
