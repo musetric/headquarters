@@ -351,14 +351,18 @@ browser's, and `packages/measure` checks either through their one protocol
   microphone was overloaded, that it heard nobody, that the take stands far
   aside from the singer, that the whole of it lies late or early, that it is
   evenly a little aside, or that its loudness moves. A take that stands well
-  gets no words. A word says what is off and offers one press; nothing changes
-  before the press.
+  gets no words. A word says what is off and offers a press; nothing changes
+  before it.
 - **At most one word after a take**, the first that applies: an overload, no
   voice, 8 dB or more aside, a steady shift of 120 ms or more, an even
   difference of 1.5 dB or more, a loudness that moves by more than 4 dB along
   the take. It is a [notice](principles.md), it stays until it is closed, and
   the next Play or Record takes it away. In a loop nothing speaks between the
   tries, only once they have stopped.
+- **That a take is too loud or too quiet stays until the next recording.**
+  Play, Stop and Pause leave these words where they are, since the ear checks
+  them while the take plays. Only a new recording, their own buttons and their
+  cross take them away.
 - **The offer to shift the notes by an octave goes first.** While it stands, the
   word waits, and comes once the offer is answered, closed or gone. A Play or a
   Record that comes before that takes the word away unsaid, and the next take
@@ -367,21 +371,25 @@ browser's, and `packages/measure` checks either through their one protocol
 - **The same is not said twice.** A word about the same difference is not
   repeated after the next take, and the even difference and the moving loudness
   are told once in a song; it is news again when it differs by 2 dB or more, a
-  shift by 50 ms or more, or after a calibration.
+  shift by 50 ms or more, or after a calibration. Only 8 dB or more aside is
+  told after each take, so that what was said while singing does not go at Stop.
 - **A take put right is told in one green line** without a button: that the
-  last take now sits in time, or that it now has the right loudness. The line
-  goes by itself after a few seconds, and at the next Play or Record. There is
-  no Undo: a correction follows a number that was found, and another
-  calibration finds another.
-- **An even difference is put right by one press, in the take and the microphone
-  together**: "Raise both" or "Lower both". Only the singer knows whether they
-  sang quieter on purpose, so nothing is changed before the press. The take
-  gets one gain and its sound stays as recorded; the microphone moves by the
-  same number for the next takes. If the take cannot be changed, the microphone
-  is not changed either. The press is offered only where it can be whole: at
-  10 s or more sung together, with the microphone the take was sung into, and
-  while the corrected gain stays within its limits. 8 dB or more aside offers
-  the calibration alone, since that much gain would raise the noise as well
+  last take now sits in time, or that it now has the right loudness, and the
+  microphone too when it moved with it. The line goes by itself after a few
+  seconds, and at the next Play or Record. There is no Undo: a correction
+  follows a number that was found, and another calibration finds another.
+- **A take too loud or too quiet is put right by one press, "Fix loudness"**,
+  the same ordinary button on the left whatever the number: the take gets one
+  gain, its sound stays as recorded, and the microphone moves by the same
+  number for the next takes, as far as its handle goes. From 8 dB aside a text
+  button on the right offers to calibrate instead: the take gets the same gain,
+  and the window opens as though the microphone was never set, with its first
+  button on the left again; closed by its cross it leaves the microphone as it
+  was. Only the singer knows whether they sang quieter on purpose, so nothing
+  is changed before a press. If the take cannot be changed, the microphone is
+  not changed either, and with another microphone than the one sung into only
+  the take is. Under 8 dB aside the words come at 10 s or more sung together
+  and while the microphone's gain stays within its limits
   ([#2045](https://github.com/musetric/musetric/issues/2045)).
 - **The take is compared with the singer block by block.** Both are read in
   blocks of 100 ms, as they sound at 100 % in the mix, and compared where both
@@ -396,14 +404,21 @@ browser's, and `packages/measure` checks either through their one protocol
   repairs it, so the words are to hold the microphone further away. With a
   gain over 11 dB the take's limiter hides it; such a voice is told to be far
   too loud, and after that calibration an overload is seen again.
-- **While singing only what spoils the take is said**, in one line, and the
-  take goes on: an overload, or a voice at least 10 dB aside over the last
-  30 s, heard so twice, a second apart. Anything smaller waits for the end of
-  the take. The line goes by itself once the singer has mended it: when the
-  voice is under 8 dB aside, or under 6 dB over the last 10 s. "Stop and
-  calibrate" ends the take, keeps it and opens the calibration. What was
-  closed or pressed while singing is not said again after that take. In a loop
-  the tries are sung without a word
+- **While singing only what spoils the take is said**, and the take goes on:
+  an overload, or a voice at least 10 dB aside over the last 30 s, heard so
+  twice, a second apart. Anything smaller waits for the end of the take. The
+  words go by themselves once the singer has mended it: when the voice is under
+  8 dB aside, or under 6 dB over the last 10 s. What was closed or pressed
+  while singing is not said again after that take. In a loop the tries are sung
+  without a word
+  ([#2045](https://github.com/musetric/musetric/issues/2045)).
+- **A voice aside has the same words and buttons while singing as after the
+  take**, in the same place, so a Stop changes nothing on the screen. "Fix
+  loudness" lets the take go on: once it has ended, the whole of it is measured
+  and put right by that number, and the microphone with it, for the next take.
+  "Calibrate" ends the take, keeps it, puts it right and opens the window. An
+  overload has one line and one button, "Stop and calibrate", since no gain
+  mends it
   ([#2045](https://github.com/musetric/musetric/issues/2045)).
 - **Late or early is said only of a whole take that keeps one shift.** The
   sound cannot tell an output that plays late from a singer who follows the
