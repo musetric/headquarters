@@ -232,10 +232,13 @@ browser's, and `packages/measure` checks either through their one protocol
   number, whatever stood. The code that speaks after a take compares the voice
   with the singer for both that and the number at the end, so none of the
   three disagree.
-- **A hand is never overruled.** The handle rides on the mark until a hand takes
-  it off, and rides again once it is put back on it. Turned while one sings it
-  stays where it is and the mark goes on under it. Turned before anybody sang
-  it is a guess, which counts once the window is left by its left button.
+- **A hand holds the handle until the next singing.** The handle rides on the
+  mark until a hand takes it off. It rides again once it is put back on it, and
+  from the press on "Sing again" on, so a calibration sets the number wherever
+  the hand had left it. Turned while one sings it stays where it is and the
+  mark goes on under it. A singing that finds nothing leaves the handle where
+  the hand had put it. Turned before anybody sang it is a guess, which counts
+  once the window is left by its left button.
 - **The wave runs under a cursor that stands**, from the first sound of the
   count on. The start of the piece is a red line that comes nearer with the
   figure of the count beside it, a 3 while the microphone opens. The cursor is
