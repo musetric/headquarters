@@ -224,8 +224,11 @@ browser's, and `packages/measure` checks either through their one protocol
   cursor, as many as hold 8 s in which the singer sings, so a pause does not
   count; a press on another line, or on the line of the song, takes the piece
   there. The mark and the handle go to where the voice was heard so far, from
-  2 s of singing on. The code that speaks after a take judges both that and
-  the number at the end, so none of the three disagree.
+  the first sung notes on, so the own wave stands in the picture after a
+  second or two wherever the microphone stood before. One voice gives one
+  number, whatever stood. The code that speaks after a take compares the voice
+  with the singer for both that and the number at the end, so none of the
+  three disagree.
 - **A hand is never overruled.** The handle rides on the mark until a hand takes
   it off, and rides again once it is put back on it. Turned while one sings it
   stays where it is and the mark goes on under it. Turned before anybody sang
@@ -238,20 +241,26 @@ browser's, and `packages/measure` checks either through their one protocol
   once and heard at once, at the level the next take will have but at most
   12 dB over the singer: together with the singer, alone, or the singer alone,
   by the speakers of the mixer beside the two names, never both off.
-- **What could not be measured changes nothing**: less than 4 s of singing, no
-  voice at all, a room so noisy that the voice does not stand out of it, or an
-  overloaded microphone. The window tells the four apart in its sentence, and
-  what was sung before goes on round. Only silence asks whether it
-  is the right microphone. Stop keeps what was sung once 4 s of it were heard.
-  When no voice is heard while the singer sings for 5 s, the window says which
-  of the two it is and stops by itself.
+- **Nothing that is heard ends the singing.** It ends with the piece, with Stop,
+  with the window, or when the microphone or the output goes. When no voice
+  is heard while the singer sings for 5 s, the sentence says whether it is
+  silence or noise, asks at silence whether it is the right microphone, and
+  goes as soon as the voice is there.
+- **What was sung gives a number**, also a second of it, an even voice, a noisy
+  room or an overloaded microphone: the number is set, what was sung goes
+  round at it, and the sentence adds one advice at most, for the first of
+  these that holds: hold it further away, the room is loud, it was little
+  singing. "Sing again" is an offer. Only where there was no voice at all is
+  nothing set, and what stood and was sung before stays. The log of the device
+  notes how a singing ended, how many seconds were heard, what stood before
+  and what was found.
 - **On a device's own speaker it is the same window**, and what was sung goes
   round there too. The microphone hears the song with the voice, so the engine
   takes the song out of the try before anything reads it, as it does from a
   take: the number, the wave and what is heard come from what is left. The
   window says so for the one or two seconds it lasts. While one sings the song
   is still in what is heard, so the own wave is not drawn, the handle stays
-  where it is and the window does not stop by itself when nobody sings. When
+  where it is and nothing is said about a voice that is not heard. When
   the headphones go or come while one sings, the singing ends at once and
   nothing of it is kept.
 - **Where there are no lines the window hears the voice alone**: a song without
@@ -358,7 +367,9 @@ browser's, and `packages/measure` checks either through their one protocol
 - **The take is compared with the singer block by block.** Both are read in
   blocks of 100 ms, as they sound at 100 % in the mix, and compared where both
   sing. The room is found in the singer's pauses, so no silence is asked for;
-  a knock on the microphone is left out. Less than 4 s sung together say
+  where there are none, or a voice is so even that it hardly stands over its
+  own quietest moments, it is known for a voice by rising and falling with the
+  singer. A knock on the microphone is left out. Less than 4 s sung together say
   nothing. A take on a device's own speaker holds the song, so only an
   overload is said of it.
 - **An overload is a sound cut at the microphone's full scale**, before any
