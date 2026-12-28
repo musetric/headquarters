@@ -697,7 +697,11 @@ moves it
 - **An arrow leads from what was sung to the note**, up, down, earlier or later,
   in Notes and on the user's lane of Spectrum, in every loop. There is none
   while a try is sung, and it takes no press
-  ([#1132](https://github.com/musetric/musetric/issues/1132)).
+  ([#1132](https://github.com/musetric/musetric/issues/1132)). It says earlier or
+  later only where both the note and the voice fit that other moment clearly
+  better than their own, and up or down otherwise. Up and down lead to the note
+  in the octave the line is sung in: a voice far too low is not sent down to the
+  octave below.
 - **The buttons over the picture take the press whole**, also where the cursor
   line crosses them, and stand clear of the handles of a loop.
 - **The wheel is a command**: Shift and the wheel zoom time around the cursor
