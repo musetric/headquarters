@@ -902,6 +902,11 @@ moves it
   the loop stand on its bar, in the place of the arrow to the next line
   ([#2324](https://github.com/musetric/musetric/issues/2324),
   [#2345](https://github.com/musetric/musetric/issues/2345)).
+- **The picture before a loop stands still under the count.** The recording is
+  not written over there, so Notes and Spectrum show its piece before the loop
+  whole, on both sides of the cursor, which only passes over it. In the loop
+  the old recording is not shown from Record on: what is sung there appears
+  behind the cursor.
 - **Taking the count back undoes Record.** The microphone or the key R gives
   back the loop as it was, standing or playing, from its start. Stop leaves
   the song standing there. Any other seek takes the count back too and goes
