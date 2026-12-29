@@ -845,8 +845,10 @@ moves it
   before the loop, so in it the line sung is active, as in Play.
 - **A tap on a word is a command**: it seeks to just before the word and
   holds nothing. A tap on a word outside a loop moves the loop to that word's
-  line; with finished tries it first asks which of them stays, and from the
-  count of a try on it does nothing.
+  line and plays at once from the word, and the next turns go from the loop's
+  start ([#2432](https://github.com/musetric/musetric/pull/2432)); with finished
+  tries it first asks which of them stays, and from the count of a try on it
+  does nothing.
 - **A tap beside the letters is a tap on the first word of its line**, in a loop
   too. Each height of the lyrics belongs to the nearest line, also between two
   lines, over the first and under the last, and a line that wraps into two rows
@@ -909,7 +911,7 @@ moves it
 ## Loops, tempo and the screen
 
 - **Opening a loop** over a line sets the song to the loop's start, as the
-  owner intends.
+  owner intends; only a loop taken to a tapped word begins at that word.
 - **A try begins with a count of 3 s, and the count ends where the try begins.**
   Record in a loop takes the song to 3 s before the loop's start, as they are
   heard at any tempo, and the figure says those seconds: 3, 2, 1. The metronome
