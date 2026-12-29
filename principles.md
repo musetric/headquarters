@@ -41,19 +41,37 @@ principle, never by an exception to it.
   take out by itself, from what it played.
 - **The device stays the user's.** The product works within what the device
   can give and leaves it usable while it works.
-- **A notice lies over the content.** A warning, a success or an error is a
-  notice over the page, as a notification is; it never takes room in the
-  layout or moves what the user works with. A notice of what happened to the
-  song or a take, such as a take that the microphone ended, goes away at the
-  next Play or Record, as it does when it is closed; only the words that a
-  [take is too loud or too quiet](player.md#what-is-said-after-a-take) stay
-  until the next recording. One notice
-  is seen at a time: what stops the app or the take comes first, advice comes
-  last, and the next notice waits until the one before it is gone. A menu,
-  a picker or a question the user has opened has the place: a notice lies
-  under it and is there again once it closes. Only what stops or fails while
-  it is open comes over it. A failure is told to a screen reader and its cross
-  is reached by Tab with a window open too.
+- **A notice lies over the content, in one place and one shape.** A warning, a
+  success or an error is a notice over the page, as a notification is; it never
+  takes room in the layout or moves what the user works with. Every notice
+  stands at the top in the middle, on every page and on every screen. Open, it
+  is a card: what happened in two or three words, what that means, at most two
+  buttons and the cross. Folded, it is one line in the same place with the same
+  words and the main button. A press on it opens it and folds it again. What is
+  said inside a window stands there, beside the button it is about, and is not
+  told a second time.
+- **A notice opens where nobody is busy.** While the song plays or a take is
+  recorded it comes as the line, and Play and Record fold the one that is open.
+  With nothing playing it comes as the card. What only tells how things are now,
+  or that something is done, always comes as the line.
+- **The kind of a notice says how it leaves, and Play never takes one away**:
+  the user presses Play to hear whether the words are right.
+  - What goes on now, such as a lost connection, stays while it is so.
+  - A failure stays until its button, its cross or its end. What it says of a
+    take leaves at the next recording. Its button does the thing again, and is
+    not advice to do it by hand.
+  - [Words about a take](player.md#what-is-said-after-a-take) stay until their
+    buttons, their cross or the next recording.
+  - What is done leaves by itself after 6 seconds, and a tip after 12. A ring
+    around the sign shows how much is left. A tip is told once in a song.
+- **One notice is seen at a time**, and a number says how many wait behind it:
+  a press on it shows them all. The open one comes first, then what was just
+  done, then the rest: failures, what goes on now, words about a take, tips. A
+  swipe up or aside does what the cross does.
+- **A window the user has opened has the place.** A notice lies under a menu, a
+  picker or a question and is there again once it closes. Only what stops or
+  fails while it is open comes over it. A failure is told to a screen reader and
+  its cross is reached by Tab with a window open too.
 - **Every window closes by the same cross.** A window and a sheet have their
   title on the left and a cross in the upper right corner, in the same place
   and of the same size in each, on every platform. The cross does what a press

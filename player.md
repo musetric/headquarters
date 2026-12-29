@@ -80,10 +80,10 @@ browser's, and `packages/measure` checks either through their one protocol
   command prepares runs after it, in order; a Stop while a take arms cancels
   the take ([#1371](https://github.com/musetric/musetric/issues/1371)).
 - **After a failure of the audio thread** the player stands at the same
-  position, and a notice over the page, which the user can close, says so;
-  nothing plays by itself. The first press of Play or Record brings the sound
-  back from there, without a reload of the page, and hides the notice. A take
-  in progress at the failure is kept
+  position, and a notice over the page, which the user can close, says so and
+  holds a Play of its own; nothing plays by itself. The first press of Play or
+  Record brings the sound back from there, without a reload of the page, and
+  hides the notice. A take in progress at the failure is kept
   ([#1365](https://github.com/musetric/musetric/issues/1365)).
 - **When the system takes the sound**, for a call, an alarm or another app,
   the player stops where the sound stopped and keeps a take in progress; when
@@ -356,17 +356,14 @@ browser's, and `packages/measure` checks either through their one protocol
 - **At most one word after a take**, the first that applies: an overload, no
   voice, 8 dB or more aside, a steady shift of 120 ms or more, an even
   difference of 1.5 dB or more, a loudness that moves by more than 4 dB along
-  the take. It is a [notice](principles.md), it stays until it is closed, and
-  the next Play or Record takes it away. In a loop nothing speaks between the
-  tries, only once they have stopped.
-- **That a take is too loud or too quiet stays until the next recording.**
-  Play, Stop and Pause leave these words where they are, since the ear checks
-  them while the take plays. Only a new recording, their own buttons and their
-  cross take them away.
+  the take. It is a [notice](principles.md). In a loop nothing speaks between
+  the tries, only once they have stopped.
+- **The word stays until the next recording.** Play, Stop and Pause leave it
+  where it is, folded into a line, since the ear checks it while the take
+  plays. Only a new recording, its own buttons and its cross take it away.
 - **The offer to shift the notes by an octave goes first.** While it stands, the
-  word waits, and comes once the offer is answered, closed or gone. A Play or a
-  Record that comes before that takes the word away unsaid, and the next take
-  may say it
+  word waits, and comes once the offer is answered, closed or gone. A Record
+  that comes before that takes the word away unsaid, and the next take may say it
   ([#2024](https://github.com/musetric/musetric/issues/2024)).
 - **The same is not said twice.** A word about the same difference is not
   repeated after the next take, and the even difference and the moving loudness
@@ -375,9 +372,9 @@ browser's, and `packages/measure` checks either through their one protocol
   told after each take, so that what was said while singing does not go at Stop.
 - **A take put right is told in one green line** without a button: that the
   last take now sits in time, or that it now has the right loudness, and the
-  microphone too when it moved with it. The line goes by itself after a few
-  seconds, and at the next Play or Record. There is no Undo: a correction
-  follows a number that was found, and another calibration finds another.
+  microphone too when it moved with it. The line goes by itself after 6
+  seconds. There is no Undo: a correction follows a number that was found, and
+  another calibration finds another.
 - **A take too loud or too quiet is put right by one press, "Fix loudness"**,
   the same ordinary button on the left whatever the number: the take gets one
   gain, its sound stays as recorded, and the microphone moves by the same
@@ -466,8 +463,8 @@ browser's, and `packages/measure` checks either through their one protocol
   audio settings says it: under the output, or under the microphone when it is
   about the microphone or about both. On a computer and in a browser it names
   the apps on Android and iOS. The first wired or USB headphones bring one
-  notice, once ever: never while the song plays or a take is recorded, and
-  never after the singer has turned the voice on.
+  notice, once ever: it never comes while the song plays or a take is recorded,
+  and never after the singer has turned the voice on.
 - **The apps on Windows and macOS do not play the voice, and say so.** On
   Windows it would come too late: the system's mixer and the driver take
   longer than the limit on every output measured
@@ -579,10 +576,9 @@ browser's, and `packages/measure` checks either through their one protocol
   That frame is still unknown on macOS and iOS, as is the volume curve in
   decibels on iOS ([#1897](https://github.com/musetric/musetric/issues/1897)).
   Changing the volume during a take on a Mac, an iPhone or an iPad can
-  therefore leave more of the song in it. A take whose
-  song reaches the microphone shows a notice for as long as it runs: keep the
-  volume low. Both engines show it, since both record the song the microphone
-  hears.
+  therefore leave more of the song in it. The first take of a visit whose song
+  reaches the microphone brings a tip: keep the volume low. Both engines show
+  it, since both record the song the microphone hears.
 
 ## Input comes before playback
 
@@ -805,12 +801,10 @@ moves it
   is sung its wave grows in green and orange, and the singer's wave stands ahead
   of it. Where nothing is sung the wave is the singer's, in white
   ([#1132](https://github.com/musetric/musetric/issues/1132)).
-- **A notice stands over the head of the song**, the title and what lies under
-  it, never over the picture while that is enough. With only the picture open it
-  stands on the picture, under its labels and over its arrows. So the places, the
-  lanes, the tries, the arrows, the notes they stand at and the bar stay in sight
-  and under the finger. Only on the smallest phones can a long notice cover an
-  arrow ([#2394](https://github.com/musetric/musetric/pull/2394)).
+- **A [notice](principles.md) stands over the head of the song**: folded, it
+  covers the title alone. One that stays by itself and has no button is shorter
+  on a phone and leaves the ways to the songs and to the menu free. Open, it lies
+  over what stands under the title until it is folded or closed.
 - **The recording's track shows what is heard of it**: in a loop the chosen try,
   over its place in the recording, while it is sung and after.
 
