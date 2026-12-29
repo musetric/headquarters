@@ -35,6 +35,7 @@ browser's, and `packages/measure` checks either through their one protocol
   sound by what Safari does not report of the output's delay, about 10 ms on
   a Mac's loudspeakers and wired headphones and not measured on Bluetooth or
   an iPhone ([#1658](https://github.com/musetric/musetric/pull/1658)).
+  A press on "Calibrate" stops a song that plays, so only the clicks sound.
   A calibration is of one output: if the output changes during it, for
   example when headphones are plugged in, it stops, keeps nothing, and its
   window asks to run it again, so a delay measured partly on another output
@@ -295,10 +296,10 @@ browser's, and `packages/measure` checks either through their one protocol
   window that is open when the headphones go still has its handle
   ([#2264](https://github.com/musetric/musetric/issues/2264)).
 - **The first calibration can be walked again** for a check: five presses in a
-  row on the title "Audio settings" forget the timing of the output in use and
-  the volume of the microphone in use, and one green line says so. Then all is
-  as on a first start: the marks, the question of Record and the words that
-  are told once. Other devices keep theirs. Nothing in the app hints at it.
+  row on the title "Audio settings" forget the timing of every output and the
+  volume of every microphone, and one green line says so. Then all is as on a
+  first start, whichever device is chosen: the marks, the question of Record
+  and the words that are told once. Nothing in the app hints at it.
 - **One calibration leads on to the missing one from every door**: opened from
   the settings or from a notice too, each says "1 of 2" while the other is
   missing and goes on to it with "Next", in either order. The second ends with
