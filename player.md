@@ -247,11 +247,10 @@ browser's, and `packages/measure` checks either through their one protocol
   singing ends, or is stopped in the count, the picture opens to the whole
   piece. With reduced motion the whole piece stands, its 3 s of the count in
   front, and the cursor goes through it.
-- **The words follow the song from its first sound on.** In the 3 s of the count
-  the song already sounds, so the words sung in it light up as they come, in
-  the colour of text and not of the words that are recorded: one sees where to
-  come in, and that nothing is recorded yet. Their line is in view meanwhile,
-  or the first line of the piece where nobody sings in the count.
+- **The words follow the song from its first sound on**, in the count, in the
+  piece and in its Play, [as the lyrics do](#the-lyrics). The line sung is in
+  view, in the count too, and the first line of the piece where nobody sings in
+  the count.
 - **The lines are a try that is kept nowhere.** The loop, its tries, the mixer,
   the tempo and the place in the song are set aside while the window is open
   and come back as they were, so they are sung at the song's own tempo. While
@@ -811,6 +810,12 @@ moves it
 
 ### The lyrics
 
+- **The word that sounds is lit**, wherever the song sounds: in Play, in a
+  recording, in the count of a loop and in the window of the microphone's
+  volume. It is blue, the words ahead of it in its line are white and the ones
+  behind it fade. So the count looks like the song that it plays, and one sees
+  where to come in
+  ([#2426](https://github.com/musetric/musetric/pull/2426)).
 - **The line sung stands in the middle.** The lyrics bring the active line to
   the middle of their view, by whole lines, when it is below the middle or
   above the top edge, and leave it where it is while it is in the upper half,
@@ -829,11 +834,17 @@ moves it
 - **In a loop only its own lines are active**: the first one from the loop's
   start and the last one to its end, whatever is sung beside them, and none in a
   loop without words. So the lyrics never move to a line the loop does not sing
-  ([#2101](https://github.com/musetric/musetric/issues/2101)).
+  ([#2101](https://github.com/musetric/musetric/issues/2101)). The count goes
+  before the loop, so in it the line sung is active, as in Play.
 - **A tap on a word is a command**: it seeks to just before the word and
   holds nothing. A tap on a word outside a loop moves the loop to that word's
   line; with finished tries it first asks which of them stays, and from the
   count of a try on it does nothing.
+- **A tap beside the letters is a tap on the first word of its line**, in a loop
+  too. Each height of the lyrics belongs to the nearest line, also between two
+  lines, over the first and under the last, and a line that wraps into two rows
+  is one line. So no tap on the lyrics is lost
+  ([#2425](https://github.com/musetric/musetric/pull/2425)).
 - **A drag over words sets a loop over them**; a finger starts it with a still
   press of 350 ms.
 - **The words of a loop** are those whose middle it holds, and the one that
