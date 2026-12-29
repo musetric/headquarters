@@ -952,12 +952,12 @@ moves it
   both, and turned on again it begins at the worst. A page loaded anew brings
   the loop back with Places off
   ([#1132](https://github.com/musetric/musetric/issues/1132)).
-- **Apply and Keep original end the loop.** The button beside the tries says
-  Apply while a try is chosen and puts it into the recording, and says Keep
-  original while the original is and drops the tries. Then the loop closes, with
-  Places on too, which goes off with it. The question about what stays has the
-  same two words. The next press of Places opens the loop of the worst place
-  that is left
+- **Apply and Keep end the loop.** The button beside the tries says Apply while
+  a try is chosen and puts it into the recording, and says Keep while the
+  original is and drops the tries. Then the loop closes, with Places on too,
+  which goes off with it. The question about what stays stands apart from the
+  tries and says it whole: Apply, Keep original. The next press of Places opens
+  the loop of the worst place that is left
   ([#1132](https://github.com/musetric/musetric/issues/1132)).
 - **When no place is left**, a check mark stands beside the word and both arrows
   are dim. Outside a loop the button is gone then
