@@ -35,6 +35,7 @@ browser's, and `packages/measure` checks either through their one protocol
   sound by what Safari does not report of the output's delay, about 10 ms on
   a Mac's loudspeakers and wired headphones and not measured on Bluetooth or
   an iPhone ([#1658](https://github.com/musetric/musetric/pull/1658)).
+  A press on "Calibrate" stops a song that plays, so only the clicks sound.
   A calibration is of one output: if the output changes during it, for
   example when headphones are plugged in, it stops, keeps nothing, and its
   window asks to run it again, so a delay measured partly on another output
