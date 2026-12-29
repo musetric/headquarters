@@ -819,10 +819,17 @@ moves it
 - **The line sung stands in the middle.** The lyrics bring the active line to
   the middle of their view, by whole lines, when it is below the middle or
   above the top edge, and leave it where it is while it is in the upper half,
-  as after a seek back, until it reaches the middle.
+  as after a seek back, until it reaches the middle. After a tap it is the line
+  touched, though the song starts a little before its word.
 - **They move only with the song and the user's seeks**: when a new line
-  becomes active while the song plays or records, and at once at every seek
-  the user makes. With the song stopped and no seek, nothing moves them.
+  becomes active while the song plays or records, and at every seek the user
+  makes. With the song stopped and no seek, nothing moves them.
+- **They glide and never jump**, so that the eye keeps the line: about half a
+  second with the song, and about 0.3 s, begun at once, when the user moves
+  them. A new move goes on from where the text is. They stand at once only when
+  the song opens, when their size changes, and with movement switched off in
+  the system. The lines in the window of the microphone's volume move the same
+  way ([#2431](https://github.com/musetric/musetric/pull/2431)).
 - **A change of their size leaves the line where it stood**, playing or
   stopped: the line sung stays at the same height of the view, in the middle if
   it was there. Lyrics that the user has scrolled keep the line the user looked
@@ -845,6 +852,12 @@ moves it
   lines, over the first and under the last, and a line that wraps into two rows
   is one line. So no tap on the lyrics is lost
   ([#2425](https://github.com/musetric/musetric/pull/2425)).
+- **A tap is answered by a wave.** On a word its letters hop one after another,
+  away from the one touched; beside the letters the words of the line hop from
+  the first to the last, for there the tap means the line. So the user sees what
+  was taken. A tap that does nothing gets no wave, and with movement switched
+  off the blue of the word or the line answers alone
+  ([#2431](https://github.com/musetric/musetric/pull/2431)).
 - **A drag over words sets a loop over them**; a finger starts it with a still
   press of 350 ms.
 - **The words of a loop** are those whose middle it holds, and the one that
