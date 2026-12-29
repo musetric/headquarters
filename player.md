@@ -827,9 +827,10 @@ moves it
 - **They glide and never jump**, so that the eye keeps the line: about half a
   second with the song, and about 0.3 s, begun at once, when the user moves
   them. A new move goes on from where the text is. They stand at once only when
-  the song opens, when their size changes, and with movement switched off in
-  the system. The lines in the window of the microphone's volume move the same
-  way ([#2431](https://github.com/musetric/musetric/pull/2431)).
+  the song opens, when their size changes, back on the screen, and with
+  movement switched off in the system. The lines in the window of the
+  microphone's volume move the same way
+  ([#2431](https://github.com/musetric/musetric/pull/2431)).
 - **A change of their size leaves the line where it stood**, playing or
   stopped: the line sung stays at the same height of the view, in the middle if
   it was there. Lyrics that the user has scrolled keep the line the user looked
@@ -1000,7 +1001,8 @@ moves it
 - **A new tempo** changes the cursor's speed when the new tempo is heard, with
   no jump; a new key never cuts the sound.
 - **Back on screen** while the song plays, every view jumps at once to the
-  moment heard ([#1278](https://github.com/musetric/musetric/issues/1278)).
+  moment heard, the lyrics too: nobody was looking at the line they left
+  ([#1278](https://github.com/musetric/musetric/issues/1278)).
 - **The system's controls**, the lock screen and the headset, show the same
   position, updated on Play, Stop, a seek, a tempo change and the release of a
   hold.
