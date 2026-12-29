@@ -961,12 +961,16 @@ moves it
 - **One button, Places, walks them, and is on or off.** It stands between the
   name of the recording and the button of the chords, in a loop too. A press
   opens the loop of the worst place, and the button gets an arrow on each side
-  of its word: right to the next worst, left back. These arrows lead only to
-  places, and the arrows of the loop only to lines. A line taken by those leaves
-  Places on, and its right arrow goes on from the place one left. A press on the
-  lit word turns it off and leaves the loop open, the cross of the loop ends
-  both, and turned on again it begins at the worst. A page loaded anew brings
-  the loop back with Places off
+  of its word: right to the next milder place, left to the next worse one. The
+  places are a row with two ends and never go round: at the mildest the right
+  arrow is dim, at the worst the left one, and a press on a dim arrow does
+  nothing. These arrows lead only to places, and the arrows of the loop only to
+  lines. A line taken by those leaves Places on: its right arrow goes on from the
+  place one left, the left one back to it. A place mended by a try leaves the row
+  or moves in it to where it belongs now. A press on the lit word turns it off
+  and leaves the loop open, the cross of the loop ends both, and turned on again
+  it begins at the worst. Another recording and a page loaded anew leave the loop
+  open with Places off
   ([#1132](https://github.com/musetric/musetric/issues/1132)).
 - **Apply and Keep end the loop.** The button beside the tries says Apply while
   a try is chosen and puts it into the recording, and says Keep while the
