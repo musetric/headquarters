@@ -295,10 +295,10 @@ browser's, and `packages/measure` checks either through their one protocol
   window that is open when the headphones go still has its handle
   ([#2264](https://github.com/musetric/musetric/issues/2264)).
 - **The first calibration can be walked again** for a check: five presses in a
-  row on the title "Audio settings" forget the timing of the output in use and
-  the volume of the microphone in use, and one green line says so. Then all is
-  as on a first start: the marks, the question of Record and the words that
-  are told once. Other devices keep theirs. Nothing in the app hints at it.
+  row on the title "Audio settings" forget the timing of every output and the
+  volume of every microphone, and one green line says so. Then all is as on a
+  first start, whichever device is chosen: the marks, the question of Record
+  and the words that are told once. Nothing in the app hints at it.
 - **One calibration leads on to the missing one from every door**: opened from
   the settings or from a notice too, each says "1 of 2" while the other is
   missing and goes on to it with "Next", in either order. The second ends with
