@@ -712,7 +712,10 @@ moves it
 - **An arrow leads from what was sung to the note**, up, down, earlier or later,
   in Notes and on the user's lane of Spectrum, in every loop. There is none
   while a try is sung, and it takes no press
-  ([#1132](https://github.com/musetric/musetric/issues/1132)). It says earlier or
+  ([#1132](https://github.com/musetric/musetric/issues/1132)). It stands where the
+  sung line is reddest in the loop, on a short note or a slide too. Red parts
+  close together that miss to the same side share one arrow, at the worst of
+  them, and a yellow part gets one only when it lasts. It says earlier or
   later only where both the note and the voice fit that other moment clearly
   better than their own, and up or down otherwise. Up and down lead to the note
   in the octave the line is sung in: a voice far too low is not sent down to the
@@ -795,9 +798,12 @@ moves it
   ([#2345](https://github.com/musetric/musetric/issues/2345)).
 - **The bar of a loop shows how it was sung.** It draws the voice one hears, the
   recording or the chosen try, green where it is close to the singer's notes,
-  orange where it is beside them and red where it is far, under an arrow. While
-  a try is sung its wave grows in green and orange, and the singer's wave stands
-  ahead of it. Where nothing is sung the wave is the singer's, in white
+  orange where it is beside them and red where it is far, at an arrow. The colour
+  of the line, the arrow, the bar and Places come from one judgement, how far
+  apart the two lines are. A line sung a whole octave aside and a take that is
+  evenly late are red in the picture and get no arrow for that alone. While a try
+  is sung its wave grows in green and orange, and the singer's wave stands ahead
+  of it. Where nothing is sung the wave is the singer's, in white
   ([#1132](https://github.com/musetric/musetric/issues/1132)).
 - **A notice stands over the head of the song**, the title and what lies under
   it, never over the picture while that is enough. With only the picture open it
