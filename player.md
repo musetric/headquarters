@@ -187,8 +187,9 @@ every engine and on every platform
 - **What hears the singer or measures belongs to one pair** of output and
   microphone. A take is laid against the song by the delay of its pair, and
   would land partly out of time over two; a number measured over two is of
-  neither. A try is kept as [a Stop](#loops-tempo-and-the-screen) at that
-  moment would keep it.
+  neither. A try is kept from its first sound on, also where
+  [a Stop](#loops-tempo-and-the-screen) at that moment would drop it, since
+  the singer did not choose the moment.
 - **A calibration that was broken shows nothing as found.** Both windows then
   stand alike: no number, no picture of a pair that met, one line that says
   what to do, the left button does it again, where the new pair can be
