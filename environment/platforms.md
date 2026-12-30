@@ -45,6 +45,13 @@ updates the project does not control.
 - **A WebView is not the browser.** It lacks some features the browser has,
   its audio timing differs, and its version follows its own updates. A result
   in a desktop browser proves nothing about the app on a phone.
+- **A browser on iOS records every take as a call.** WebKit, the engine of
+  every browser there, puts the sound into the mode of a video call for as long
+  as a page holds the microphone. No request of a page changes that by WebKit's
+  source, and the site already asks for no echo cancellation. In four takes in
+  Safari on an iPhone the song was taken out of the take, and the voice came
+  23 to 25 dB under the song. The app records the microphone as it is
+  ([#1873](https://github.com/musetric/musetric/issues/1873)).
 - **A silent page's output leaves the device in Chromium.** After 30 s of
   zeros, as with the song stopped, Chromium moves the output to a sink driven
   by a timer, and the first sound brings it back, so the output's timing goes
