@@ -53,7 +53,9 @@ principle, never by an exception to it.
 - **A notice opens where nobody is busy.** While the song plays or a take is
   recorded it comes as the line, and Play and Record fold the one that is open.
   With nothing playing it comes as the card. What only tells how things are now,
-  or that something is done, always comes as the line.
+  that something is done, or how the singing was, always comes as the line. The
+  end of a take opens nothing but a failure: the singer goes on to the next
+  thing, and reads the rest by a press.
 - **The kind of a notice says how it leaves, and Play never takes one away**:
   the user presses Play to hear whether the words are right.
   - What goes on now, such as a lost connection, stays while it is so.
