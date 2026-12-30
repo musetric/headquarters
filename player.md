@@ -194,11 +194,23 @@ every engine and on every platform
   what to do, the left button does it again, where the new pair can be
   calibrated at all, and the right one is the way aside.
   What was known of the new pair stays kept and holds once the window is left.
-- **One notice tells every stop**: which device changed and what became of what
-  ran. Where nothing stopped there is none. The song and the take begin again
-  by its button; a calibration by the button of its window, so there the notice
-  has none. It leaves by its cross or as soon as anything starts, a Play too,
-  since that is the answer to it.
+- **One notice tells every stop**: which device changed, what became of what ran
+  and, where something was sung, whether it is kept. It comes as the line and
+  does not open by itself. Where nothing stopped there is none, so a plug pulled
+  at rest leaves no trace. The song and the take begin again by its button; a
+  calibration by the button of its window, so there the notice has none. It
+  leaves by its cross or as soon as anything starts, a Play too, since that is
+  the answer to it.
+- **A run that only begins answers as one that runs**: while the microphone
+  opens, while the output wakes, in the count before a try. Nothing of it is
+  kept. Between two tries only the song runs.
+- **One pull is one change.** The system can tell it twice, by a word of its own
+  and by the lost sound, in either order and up to a second apart. The second
+  word stops nothing: a Play pressed in between plays on. A headset that is
+  both output and microphone is one stop and one notice too.
+- **["Hear yourself"](#the-singers-own-voice) is not a run.** It sounds only
+  where its own rule allows, so it falls silent at once with its headphones, and
+  that alone is not told as a stop.
 - **A device that fails is no change.** A microphone that falls silent, an
   access that is taken away and an output that breaks while it stays the same
   one keep their own words.

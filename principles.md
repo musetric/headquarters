@@ -53,17 +53,18 @@ principle, never by an exception to it.
 - **A notice opens where nobody is busy.** While the song plays or a take is
   recorded it comes as the line, and Play and Record fold the one that is open.
   With nothing playing it comes as the card. What only tells how things are now,
-  that something is done, or how the singing was, always comes as the line. The
-  end of a take opens nothing but a failure: the singer goes on to the next
-  thing, and reads the rest by a press.
+  that something is done, how the singing was, or that
+  [a device changed](player.md#when-the-output-or-the-microphone-changes),
+  which is no failure, always comes as the line. The end of a take opens
+  nothing but a failure: the singer goes on to the next thing, and reads the
+  rest by a press.
 - **The kind of a notice says how it leaves, and Play never takes one away**:
   the user presses Play to hear whether the words are right.
   - What goes on now, such as a lost connection, stays while it is so.
   - A failure stays until its button, its cross or its end. What it says of a
     take leaves at the next recording. Its button does the thing again, and is
-    not advice to do it by hand. Only that
-    [a device changed](player.md#when-the-output-or-the-microphone-changes)
-    leaves at the next start of anything, Play too, which answers it.
+    not advice to do it by hand. Only that a device changed leaves
+    at the next start of anything, Play too, which answers it.
   - [Words about a take](player.md#what-is-said-after-a-take) stay until their
     buttons, their cross or the next recording.
   - What is done leaves by itself after 6 seconds, and a tip after 12. A ring
