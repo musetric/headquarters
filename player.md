@@ -233,31 +233,36 @@ every engine and on every platform
 
 ## The voice's level
 
-- **A take stands as loud as the song's singer.** The microphone has one
+- **A take is wanted 2 dB over the song's singer.** By the measure both would
+  be as loud at 0 dB, and by ear a voice that stood there was too quiet, on two
+  phones. So everything measures from this one goal: the calibration and what it
+  plays back, the words while singing and after a take, and "Fix loudness". The
+  app calls a voice at the goal as loud as the singer. The microphone has one
   number, its gain in dB, from -20 to +45. The window that sets it and the
   audio settings show that number and say beside it how far the voice stands
   from the singer: "+17 dB, as loud as the singer"
   ([#2372](https://github.com/musetric/musetric/issues/2372)). In a song with
-  no singer the voice is put at -16.5 LUFS, where a singer usually stands
-  against a song at -14 LUFS, and the words say "usual" instead.
+  no singer the goal is 2 dB over -16.5 LUFS, where a singer usually stands
+  against a song at -14 LUFS, and the words say "usual" instead. A number that a
+  microphone got before the goal was raised keeps its gain until the next
+  calibration or "Fix loudness".
 - **What is kept is the microphone's, not the song's**: how loud the voice
   comes in where the singer is as loud as in the whole song, and how far from
-  the singer it is wanted. The gain is what lies between that and the singer
+  the goal it is wanted. The gain is what lies between that and the singer
   of the open song, so a song with a quiet singer gets quiet takes without a
   new calibration: the number moves with the song, the distance stays, and the
   words after a take measure from it.
 - **One handle in one window.** Singing turns it, a hand turns it at any time,
   and what was sung goes round and round while it turns, so the volume is set
-  by the ear. A mark on its rail stands where one is as loud as the singer; a
-  voice too quiet or too loud for the rail leaves the mark at its end, and the
-  words say what is missing. From the top: the handle with its number, the
-  waves of the singer and the own voice on each other, the words of the whole
-  song, the sentence that says how it stands, the line of the song with Play
-  on its right, where it also stands in the window of the timing, and the two
-  buttons. On a wide screen the handle, the sentence, the line of
-  the song and the buttons stand beside the waves and the words. The handle is
-  the one of the timing: a slow drag is finer than a quick one, and the arrow
-  keys turn it by one step.
+  by the ear. A mark on its rail stands at the goal; a voice too quiet or too
+  loud for the rail leaves the mark at its end, and the words say what is
+  missing. From the top: the handle with its number, the waves of the singer and
+  the own voice on each other, the words of the whole song, the sentence that
+  says how it stands, the line of the song with Play on its right, where it also
+  stands in the window of the timing, and the two buttons. On a wide screen the
+  handle, the sentence, the line of the song and the buttons stand beside the
+  waves and the words. The handle is the one of the timing: a slow drag is finer
+  than a quick one, and the arrow keys turn it by one step.
 - **It is found by singing whole lines of the song**, from the one at the
   cursor, as many as hold 8 s in which the singer sings, so a pause does not
   count; a press on another line, or on the line of the song, takes the piece
@@ -273,7 +278,8 @@ every engine and on every platform
   the hand had left it. Turned while one sings it stays where it is and the
   mark goes on under it. A singing that finds nothing leaves the handle where
   the hand had put it. Turned before anybody sang it is a guess, which counts
-  once the window is left by its left button.
+  once the window is left by its left button. Nothing is known then of how loud
+  the voice comes in, so the words after a take measure from the goal alone.
 - **The wave runs under a cursor that stands**, from the first sound of the
   count on. The start of the piece is a red line that comes nearer with the
   figure of the count beside it, a 3 while the microphone opens. The cursor is
@@ -291,7 +297,7 @@ every engine and on every platform
   they are sung the microphone stands at 10 dB at the most, so the take's
   limiter hides neither how loud the voice is nor an overload. It is set at
   once and heard at once, at the level the next take will have but at most
-  12 dB over the singer: together with the singer, alone, or the singer alone,
+  12 dB over the goal: together with the singer, alone, or the singer alone,
   by the speakers of the mixer beside the two names, never both off.
 - **Nothing that is heard ends the singing.** It ends with the piece, with Stop,
   with the window, or
@@ -389,9 +395,14 @@ every engine and on every platform
   before it.
 - **At most one word after a take**, the first that applies: an overload, no
   voice, 8 dB or more aside, a steady shift of 120 ms or more, an even
-  difference of 1.5 dB or more, a loudness that moves by more than 4 dB along
-  the take. It is a [notice](principles.md). In a loop nothing speaks between
-  the tries, only once they have stopped.
+  difference, a loudness that moves by more than 4 dB along the take. It is a
+  [notice](principles.md). In a loop nothing speaks between the tries, only once
+  they have stopped.
+- **An even difference is told outside a band**: from 3.5 dB under the goal,
+  which is 1.5 dB under the singer, and from 1.5 dB over it. A take is often sung
+  a little quieter than the calibration was, and between the singer and the goal
+  nothing is wrong. The word names the whole way to the goal, and its button goes
+  there.
 - **The word stays until the next recording.** Play, Stop and Pause leave it
   where it is, folded into a line, since the ear checks it while the take
   plays. Only a new recording, its own buttons and its cross take it away.
@@ -530,12 +541,11 @@ every engine and on every platform
   plays in one callback; the browser says plainly that it cannot.
 - **The voice in the headphones holds the take's level**
   ([The voice's level](#the-voices-level)) and has one volume, "Hear
-  yourself" in the mix, 0 to 150 %. 100 % is 9 dB over the take's level: there
-  a singer hears themselves well over the song, as was found by ear on a phone
-  with wired headphones. 150 % is 3.5 dB more. At full scale the engine lowers the
-  song and the voice together, and the louder the voice, the more often this
-  happens. So over 100 % the volume mostly gives more of the voice than of the
-  song, and its bar warns there
+  yourself" in the mix, 0 to 150 %. 100 % is 5 dB over the take's level, as was
+  found by ear on two phones: a louder voice drowns the song. 150 % is 3.5 dB
+  more. At full scale the engine lowers the song and the voice together, and the
+  louder the voice, the more often this happens. So over 100 % the volume mostly
+  gives more of the voice than of the song, and its bar warns there
   ([#2036](https://github.com/musetric/musetric/issues/2036)).
 
 ## A take on the speaker
