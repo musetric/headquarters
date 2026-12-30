@@ -501,7 +501,9 @@ every engine and on every platform
   at its volume, if headphones that can carry it are still there. What only
   covers the app, such as a shade, a Control Center or a system prompt, is no
   leaving; where the system itself puts the app into the background for it, it
-  is one.
+  is one. On iOS the voice also waits under what covers the app while the song
+  stands, so that the system's player shows Play; while the song plays, it goes
+  on.
 - **The app says what to connect and what it gives, never what is wrong**
   ([#2039](https://github.com/musetric/musetric/issues/2039)). One line in the
   audio settings says it: under the output, or under the microphone when it is
