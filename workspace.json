@@ -3,7 +3,8 @@
     "core": "build, run and change the product, the website and this repository on the desktop",
     "lab": "run the lab: the reference of every processing step in torch, model export and training; needs an NVIDIA GPU",
     "android": "build the app for Android and run it on the test phones",
-    "models": "publish model revisions to Hugging Face"
+    "models": "publish model revisions to Hugging Face",
+    "datasets": "work with Musetric dataset repositories on Hugging Face"
   },
   "repositories": [
     {
@@ -28,7 +29,7 @@
       "path": "lab",
       "url": "git@github.com:musetric/lab.git",
       "profile": "core",
-      "about": "the lab: the reference of every step in torch, model export and training"
+      "about": "dataset tools, audio analysis, reference implementations in torch, model training and export"
     },
     {
       "path": "models/aname-mel-band-roformer-duality-onnx",

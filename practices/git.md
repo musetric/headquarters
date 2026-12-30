@@ -54,7 +54,7 @@
   or when a standing permission covers it
   ([working-with-the-owner.md](working-with-the-owner.md)). Until then, work
   ends with a local branch and a commit, reported by name and hash. The same
-  holds for model revisions on Hugging Face.
+  holds for model and dataset revisions on Hugging Face.
 - **One pull request per piece of work until it is merged.** Follow-ups go to
   the same branch, and its description is rewritten; a second pull request is
   never stacked on an open one. Before pushing to a pull request's branch,

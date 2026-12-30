@@ -285,7 +285,11 @@ const checks = [
         : fail('must point to the same NDK as NDK_HOME'),
   },
   { profile: 'android', name: 'adb', check: commandCheck('adb', ['version']) },
-  { profile: 'models', name: 'git lfs', check: commandCheck('git', ['lfs', 'version']) },
+  ...['models', 'datasets'].map((profile) => ({
+    profile,
+    name: 'git lfs',
+    check: commandCheck('git', ['lfs', 'version']),
+  })),
   {
     profile: 'core',
     name: 'agent configuration',

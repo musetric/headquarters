@@ -31,6 +31,7 @@ map; the knowledge is in the pages it points to.
 | [practices/code.md](practices/code.md) | writing code or tests, adding or upgrading a dependency, or meeting a defect of a dependency or a tool |
 | [practices/design.md](practices/design.md) | solving a problem: weighing a request, finding a concept, naming it, shaping the code |
 | [practices/models.md](practices/models.md) | choosing, replacing, publishing or pinning a model, or changing what a step does around it |
+| [practices/datasets.md](practices/datasets.md) | preparing, checking, using or publishing a Musetric dataset |
 | [practices/evidence.md](practices/evidence.md) | claiming anything as proven |
 | [practices/experiments.md](practices/experiments.md) | research or a training |
 | [practices/checks.md](practices/checks.md) | adding a rule anywhere, or changing what CI checks |
@@ -48,7 +49,8 @@ workspace root. The list is [workspace.json](workspace.json),
 [scripts/clone.mjs](scripts/clone.mjs) clones it, and
 [scripts/doctor.mjs](scripts/doctor.mjs) checks the machine against it. Each
 repository has its own `AGENTS.md`; read it before changing that repository.
-Tracks, lyrics, datasets and other files that the work downloads go to
+Musetric dataset repositories go under `datasets/` beside `models/`.
+Tracks, lyrics, external datasets and other downloads go to
 `assets/` of the workspace root, where every task looks before it downloads,
 and repositories of other projects that it clones to `deps/`, as
 [resources.md](practices/resources.md#where-the-work-writes) says; the

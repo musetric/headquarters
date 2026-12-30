@@ -28,10 +28,11 @@ Cloning needs no sign-in: every repository of the organization is public.
 
 Ask the owner, and repeat the answers in the final report:
 
-- the profiles of [workspace.json](../workspace.json): `core` always, and
-  it clones every repository but the models, the lab included; `lab` to run
-  the lab on a machine with an NVIDIA GPU, `android` to build the app for
-  the phones, `models` to publish model revisions;
+- the profiles of [workspace.json](../workspace.json). Use `core` for the
+  GitHub repositories, including lab. Add `lab` to run the models on an
+  NVIDIA GPU, `android` to build for phones, `models` for model repositories
+  and `datasets` for dataset repositories on Hugging Face. Both Hub profiles
+  leave large files as pointers until explicitly fetched.
 - the workspace root: the folder the agent was started in, unless the owner
   names another.
 
@@ -51,7 +52,7 @@ Ask the owner, and repeat the answers in the final report:
 | uv | lab | the version `required-version` pins in lab's `pyproject.toml`; uv brings the Python `requires-python` pins |
 | NVIDIA GPU with its driver | lab | **Owner** installs the driver if it is missing |
 | Android SDK, NDK, JDK 21 | android | `musetric/packages/app/readme.md` § Toolchain; **Owner** installs the SDK and the NDK if the agent cannot |
-| git LFS | models | |
+| git LFS | models, datasets | |
 
 ## 3. Clone the workspace
 
