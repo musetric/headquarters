@@ -30,7 +30,7 @@ const syncRepository = (repository) => {
   const target = join(root, repository.path);
   if (!existsSync(join(target, '.git'))) {
     mkdirSync(dirname(target), { recursive: true });
-    const env = repository.profile === 'models' ? { GIT_LFS_SKIP_SMUDGE: '1' } : {};
+    const env = ['models', 'datasets'].includes(repository.profile) ? { GIT_LFS_SKIP_SMUDGE: '1' } : {};
     const result = git(['clone', repository.url, target], env);
     if (result.status !== 0) {
       return `clone failed: ${result.stderr.trim()}`;

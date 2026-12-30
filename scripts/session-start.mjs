@@ -52,7 +52,7 @@ const lines = [
   `- ${describeHeadquarters()}`,
   ...cloned.filter((repository) => repository.path !== 'headquarters').map((repository) => `- ${describe(repository.path)}`),
   ...worktrees.map((path) => `- ${describe(path)}`),
-  `Tracks, lyrics, datasets and other downloads are shared in assets/ (${assetsState || 'not checked in time'}): before downloading anything, look there with node headquarters/scripts/assets.mjs find, as headquarters/practices/resources.md says.`,
+  `Musetric dataset repositories go under datasets/. Before downloading external material, look in assets/ (${assetsState || 'not checked in time'}) with node headquarters/scripts/assets.mjs find, as headquarters/practices/resources.md says.`,
   "Work happens in worktrees, as headquarters/practices/git.md says. A checkout off main or with changes, and every worktree listed, is someone's work in progress: leave it as it is.",
 ];
 if (process.argv.includes('--instructions')) {

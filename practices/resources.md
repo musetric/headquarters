@@ -111,8 +111,10 @@ every resource is shared with other people and agents.
   drive, the home folder or another place of the machine, where nobody looks
   for it. A session's own scratch space dies with the session, so what the
   work will need again goes into the workspace.
-- **What is downloaded goes to `assets/`, once for every task.** A track, its
-  stems, its lyrics, a dataset or another file that anyone can download lies
+- **Musetric repositories on Hugging Face** live under `models/` and
+  [`datasets/`](datasets.md). The lab holds the tools for both.
+- **External downloads go to `assets/`, once for every task.** A track, its
+  stems, its lyrics, an external dataset or another downloaded file lies
   in `assets/` of the workspace root, one folder for each page it comes from,
   and never in a task's own folder. [assets.mjs](../scripts/assets.mjs) finds
   it there and says where a new one goes:
