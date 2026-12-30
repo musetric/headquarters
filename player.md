@@ -500,9 +500,12 @@ every engine and on every platform
   opens the microphone by itself, and its icon brings the last volume back,
   100 % the first time. When the headphones are unplugged the voice is silent
   at once, and it comes back with the next ones that can carry it. A voice
-  that came too late leaves the mixer. One stall of the phone can do that, so
-  it is tried anew after a calibration, with another microphone or output, or
-  by "Try again" in the audio settings.
+  that comes too late leaves the mixer. A stall of the phone makes it late for
+  a moment, so it counts as too late only when it stays so for 2 s; till then it
+  is silent, and nothing is said
+  ([#2469](https://github.com/musetric/musetric/issues/2469)). It is tried anew
+  after a calibration, with another microphone or output, or by "Try again" in
+  its notice and in the audio settings.
 - **The voice belongs to the app in front, as a take does.** When the app leaves
   the screen or the phone is locked, the voice falls silent and its microphone
   closes, with no notice, and the song plays and stops from the system's player
