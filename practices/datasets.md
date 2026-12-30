@@ -18,6 +18,12 @@ revision and selection alongside the lab commit and training settings.
 The [material rules](public-texts.md#material) apply from the first public
 revision, including development datasets. Check permissions for each source
 and include the required credits. Keep private review notes and caches out
-of the release. Follow the [publication rules](git.md#pull-requests) and
-verify the published file contents against the release manifest. A large
-file pointer alone does not establish that the audio can be retrieved.
+of the release.
+
+For an [authorized publication](git.md#pull-requests) to a Hugging Face
+dataset, commit in the worktree and push the checked commit directly to
+`main` without a pull request. Use a fast-forward push to preserve other
+contributors' updates. If the branch has advanced, check the new revision
+before retrying. Verify the published file contents against the release
+manifest. A large file pointer alone does not establish that the audio can
+be retrieved.
