@@ -198,9 +198,12 @@ every engine and on every platform
   and, where something was sung, whether it is kept. It comes as the line and
   does not open by itself. Where nothing stopped there is none, so a plug pulled
   at rest leaves no trace. The song and the take begin again by its button; a
-  calibration by the button of its window, so there the notice has none. It
-  leaves by its cross or as soon as anything starts, a Play too, since that is
-  the answer to it.
+  calibration by the button of its window, so there the notice has none. That of
+  the song or of a calibration leaves by its cross or as soon as anything
+  starts, a Play too, since that is the answer to it. That of a take or a try
+  stays through Play, pressed to hear what is kept, until its cross, its button
+  or the next recording. If the song played after it is stopped too, the newer
+  notice takes its place.
 - **A run that only begins answers as one that runs**: while the microphone
   opens, while the output wakes, in the count before a try. Nothing of it is
   kept. Between two tries only the song runs.
