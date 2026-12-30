@@ -36,10 +36,9 @@ browser's, and `packages/measure` checks either through their one protocol
   a Mac's loudspeakers and wired headphones and not measured on Bluetooth or
   an iPhone ([#1658](https://github.com/musetric/musetric/pull/1658)).
   A press on "Calibrate" stops a song that plays, so only the clicks sound.
-  A calibration is of one output: if the output changes during it, for
-  example when headphones are plugged in, it stops, keeps nothing, and its
-  window asks to run it again, so a delay measured partly on another output
-  is never kept. Once kept, it is let go when the output's delay
+  A delay belongs to one pair of output and microphone, so
+  [a change of either](#when-the-output-or-the-microphone-changes) ends its
+  calibration. Once kept, it is let go when the output's delay
   has stayed more than 30 ms away from it for 3 s: that can be the only sign
   that another output took over, while Chrome can also tell a wrong delay for a
   moment. Record then looks at the delay once more before it asks for a new
@@ -104,39 +103,6 @@ browser's, and `packages/measure` checks either through their one protocol
   the way back to the list of songs, and the next one begins at the start of
   the song, in its own key and tempo. Tries of a loop that were not kept do
   not come back ([#2263](https://github.com/musetric/musetric/issues/2263)).
-- **When the output in use vanishes**, because a plug is pulled, a USB
-  device is unplugged or Bluetooth headphones turn off or run flat, the player
-  stops at once where the sound stopped and keeps a take in progress, as when
-  the system takes the sound. No sound reaches another output in its place,
-  and the next Play plays on whatever output is the default then. Every
-  player does this, so a user expects it: a song that goes on from the
-  speakers after the headphones come off is heard by people around them. It
-  holds in every engine and on every platform, as far as a browser shows its
-  outputs to the page
-  ([#1683](https://github.com/musetric/musetric/issues/1683)).
-- **When another output takes over while the old one is still there**,
-  chosen by hand in the app or in the system, or by the system when
-  headphones are plugged in, playback follows it without a stop: the sound
-  moves at once and goes on, silent no longer than opening the new output
-  takes. A take in progress stops instead, with playback, and is kept, and a
-  notice says why: its voice is laid against the song by the delay of one
-  pair of output and input, and a take that changed its pair midway would
-  land partly out of time
-  ([#1683](https://github.com/musetric/musetric/issues/1683)).
-- **Where a browser hides its outputs**, as Chrome does until the microphone
-  is allowed and Safari does during a take too, the two rules above have a
-  limit that no page can lift. The page sees only that the sound stood for a
-  moment, and an output that vanished, one that gave way to another and a busy
-  computer all look like that. A song stops at such a moment, so it may stop
-  as well when another output was only chosen by hand: Play brings it back,
-  while a song that goes on from the speakers is heard by people around. An
-  output that goes right after a Play, before its first sound, looks like a
-  slow start, so the song may begin on the next one. A take goes on, perhaps
-  over another output and with no notice, since the page cannot tell that its
-  output changed. The apps have no such limit: the native engine asks the
-  system
-  ([#1732](https://github.com/musetric/musetric/pull/1732),
-  [#1763](https://github.com/musetric/musetric/pull/1763)).
 - **When the connection to the host is lost** while the app is on screen, the
   page and the host both see it, and the times below count from the drop. A
   page that was hidden, or that stood with its thread blocked, could not hear
@@ -196,6 +162,58 @@ browser's, and `packages/measure` checks either through their one protocol
   out its minute, and its page then finds it ended and drops the rest. For now
   a project has one writer, as if one user worked in it at a time; several at
   once wait for a case that needs them.
+
+### When the output or the microphone changes
+
+A device is gone when a plug is pulled, a USB device is unplugged or Bluetooth
+headphones turn off or run flat. Another one takes over while the old one is
+still there when it is chosen by hand, in the app or in the system, or by the
+system as headphones are plugged in. Whatever runs answers by one table, in
+every engine and on every platform
+([#1683](https://github.com/musetric/musetric/issues/1683),
+[#2443](https://github.com/musetric/musetric/issues/2443)):
+
+| What runs | The output is gone | Another output takes over | The microphone is gone or another takes over |
+| --- | --- | --- | --- |
+| The song, a loop | stops where the sound stopped | goes on in the new output | goes on |
+| A take, a loop's try | stops and is kept up to there | stops and is kept up to there | stops and is kept up to there |
+| A calibration, the clicks that check it | stops, nothing is kept | stops, nothing is kept | stops, nothing is kept |
+
+- **What only plays stops for a loss alone.** A song that goes on from the
+  speakers after the headphones come off is heard by the people around, so no
+  sound reaches another output in its place, and the next Play plays on the one
+  that is the default then. To an output that takes over the sound moves at
+  once, silent no longer than opening it takes.
+- **What hears the singer or measures belongs to one pair** of output and
+  microphone. A take is laid against the song by the delay of its pair, and
+  would land partly out of time over two; a number measured over two is of
+  neither. A try is kept as [a Stop](#loops-tempo-and-the-screen) at that
+  moment would keep it.
+- **A calibration that was broken shows nothing as found.** Both windows then
+  stand alike: no number, no picture of a pair that met, one line that says
+  what to do, the left button does it again, where the new pair can be
+  calibrated at all, and the right one is the way aside.
+  What was known of the new pair stays kept and holds once the window is left.
+- **One notice tells every stop**: which device changed and what became of what
+  ran. Where nothing stopped there is none. The song and the take begin again
+  by its button; a calibration by the button of its window, so there the notice
+  has none. It leaves by its cross or as soon as anything starts, a Play too,
+  since that is the answer to it.
+- **A device that fails is no change.** A microphone that falls silent, an
+  access that is taken away and an output that breaks while it stays the same
+  one keep their own words.
+- **Where a browser hides its outputs**, as Chrome does until the microphone
+  is allowed and Safari does during a take too, the table has a limit that no
+  page can lift. The page sees only that the sound stood for a moment, and an
+  output that is gone, one that gave way to another and a busy computer all
+  look like that. A song stops at such a moment, so it may stop as well when
+  another output was only chosen by hand: Play brings it back. An output that
+  goes right after a Play, before its first sound, looks like a slow start, so
+  the song may begin on the next one. A take goes on, perhaps over another
+  output and with no notice. The apps have no such limit: the native engine
+  asks the system
+  ([#1732](https://github.com/musetric/musetric/pull/1732),
+  [#1763](https://github.com/musetric/musetric/pull/1763)).
 
 ## The voice's level
 
@@ -260,7 +278,9 @@ browser's, and `packages/measure` checks either through their one protocol
   12 dB over the singer: together with the singer, alone, or the singer alone,
   by the speakers of the mixer beside the two names, never both off.
 - **Nothing that is heard ends the singing.** It ends with the piece, with Stop,
-  with the window, or when the microphone or the output goes. When no voice
+  with the window, or
+  [with a change of the device](#when-the-output-or-the-microphone-changes).
+  When no voice
   is heard while the singer sings for 5 s, the sentence says whether it is
   silence or noise, asks at silence whether it is the right microphone, and
   goes as soon as the voice is there.
@@ -279,9 +299,7 @@ browser's, and `packages/measure` checks either through their one protocol
   take: the number, the wave and what is heard come from what is left. The
   window says so for the one or two seconds it lasts. While one sings the song
   is still in what is heard, so the own wave is not drawn, the handle stays
-  where it is and nothing is said about a voice that is not heard. When
-  the headphones go or come while one sings, the singing ends at once and
-  nothing of it is kept.
+  where it is and nothing is said about a voice that is not heard.
 - **Where there are no lines the window hears the voice alone**: a song without
   words or without a singer goes on from the cursor, the room is heard for
   1.5 s while the user stays silent, then 8 s of singing.
