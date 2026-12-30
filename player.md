@@ -493,13 +493,15 @@ every engine and on every platform
   it is tried anew after a calibration, with another microphone or output, or
   by "Try again" in the audio settings.
 - **The voice belongs to the app in front, as a take does.** When the app leaves
-  the screen the voice falls silent and its microphone closes, with no notice,
-  and the song plays and stops from the system's player as if there were no
-  voice. On iOS a song that plays keeps the microphone's sign on until its next
-  pause, since closing the input would break the sound off for a moment. When
-  the app is back, the voice comes back by itself at its volume, if headphones
-  that can carry it are still there. A shade or a Control Center drawn over the
-  app is no leaving.
+  the screen or the phone is locked, the voice falls silent and its microphone
+  closes, with no notice, and the song plays and stops from the system's player
+  as if there were no voice. On iOS the input stays on while the song plays on,
+  until its next pause, since closing it would break the sound off for a moment;
+  what it gives is dropped. When the app is back, the voice comes back by itself
+  at its volume, if headphones that can carry it are still there. What only
+  covers the app, such as a shade, a Control Center or a system prompt, is no
+  leaving; where the system itself puts the app into the background for it, it
+  is one.
 - **The app says what to connect and what it gives, never what is wrong**
   ([#2039](https://github.com/musetric/musetric/issues/2039)). One line in the
   audio settings says it: under the output, or under the microphone when it is
