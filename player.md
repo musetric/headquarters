@@ -958,11 +958,13 @@ moves it
 - **A seek shows its target at once.** The sound fades out over 5 ms, waits
   in silence while the audio around the target is still missing, then fades
   in ([#1364](https://github.com/musetric/musetric/issues/1364)).
-- **A wait for missing audio shows nothing**: every view stands still at the
-  target until the sound starts. When the audio cannot be had, the wait is told
-  and ended as a lost connection is, by the warning at 5 s and the stop at 10 s;
-  audio that comes before that plays on by itself, and a song that is gone stops
-  without that wait
+- **A wait for missing audio shows nothing** for its first 5 s: every view
+  stands still at the target until the sound starts. Audio that only comes late
+  is waited for without an end: at 5 s a warning says that the song waits for
+  its sound, and the song goes on by itself. When the audio cannot be had, the
+  wait is told and ended as a lost connection is, by the warning at 5 s and the
+  stop at 10 s; audio that comes before that plays on by itself, and a song that
+  is gone stops without that wait
   ([#2227](https://github.com/musetric/musetric/issues/2227)).
 - **A missing piece of audio never moves the position**, and inside a loop a
   seek of the user stays within it
