@@ -32,6 +32,12 @@
       "about": "dataset tools, audio analysis, reference implementations in torch, model training and export"
     },
     {
+      "path": "datasets/multitracks-dev",
+      "url": "git@hf.co:datasets/musetric/multitracks-dev",
+      "profile": "datasets",
+      "about": "multitrack recordings, source credits, aligned stems and annotations in development"
+    },
+    {
       "path": "models/aname-mel-band-roformer-duality-onnx",
       "url": "git@hf.co:musetric/aname-mel-band-roformer-duality-onnx",
       "profile": "models",
