@@ -206,7 +206,7 @@ every engine and on every platform
   kept. Between two tries only the song runs.
 - **One pull is one change.** The system can tell it twice, by a word of its own
   and by the lost sound, in either order and up to a second apart. The second
-  word stops nothing: a Play pressed in between plays on. A headset that is
+  word stops no song: a Play pressed in between plays on. A headset that is
   both output and microphone is one stop and one notice too.
 - **["Hear yourself"](#the-singers-own-voice) is not a run.** It sounds only
   where its own rule allows, so it falls silent at once with its headphones, and
