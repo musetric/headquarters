@@ -8,9 +8,13 @@ Each Musetric dataset on Hugging Face has its own repository under
 `datasets/<name>/`, listed in [workspace.json](../workspace.json) with the
 `datasets` profile. The repository holds the source recordings with their
 credits, our annotations, the parameters of our processing and a description
-of how to use them. It holds no sound that we processed: the lab holds the
-algorithms that make the processed tracks, so that each can be made again and
-improved. Keep the original external downloads in
+of how to use them. It holds no sound that we cleaned: the lab holds the
+algorithms that take out noise or sound from headphones, so that each cleaned
+track can be made again and improved. Stems prepared from the sources, laid on
+one time axis, set in level or summed, may stand beside them. A prepared stem
+that also holds sound we computed, such as a fitted filter or a share of a
+reverb, is listed as such in the dataset with the recipe that makes it. Keep
+the original external downloads in
 [assets](resources.md#where-the-work-writes).
 
 Use a stable recording identifier across file moves, stems and annotations.
