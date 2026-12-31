@@ -24,6 +24,16 @@ How an agent takes the owner's requests.
   by a local host that writes each answer where the agent reads it. A page
   opened from a file keeps the answers in the owner's browser, and they reach
   the agent only when the owner copies them by hand.
+- **Ask for one ranked batch of annotations at a time.** Before asking,
+  check the candidates and rank them by how much a human answer could
+  improve the dataset or change a training decision. Start with the most
+  useful cases. Usually give 5 to 20 short items, fewer when a judgment
+  takes longer. Avoid near duplicates. Give the whole collection only
+  when the owner explicitly asks for it.
+  After each batch, read the answers and comments, revisit the analysis
+  and look for new candidates. Rank the remaining and new cases again in
+  light of what changed. Explain what the next batch can resolve. Stop
+  when further labels would no longer affect a decision.
 - **The answer is waited for; the rest of the work is not.** What depends on
   a question waits for the owner's answer, and the agent never decides it for
   them. Work of the same request that does not depend on it goes on
