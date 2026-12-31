@@ -406,4 +406,5 @@ and it waits on three things:
   training data is unknown. The owner's ear on real songs decides, not a
   public benchmark; the student of Duality and KARA 2 stays in the product
   until a model learned this way wins by ear
-  ([practices/models.md](practices/models.md)).
+  ([practices/models.md](practices/models.md)). The stems, the road and its
+  state: [musetric/musetric#2485](https://github.com/musetric/musetric/issues/2485).
