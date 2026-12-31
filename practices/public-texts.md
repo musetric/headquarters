@@ -36,6 +36,10 @@ These rules apply to all of it.
   or a pull request: CI runs them on every change. A "Verified" section names
   only what CI does not check: parity of results, measurements on hardware,
   behaviour on devices.
+- **Nothing says what made it.** A commit, pull request, issue or other
+  public text carries no signature of the tool or model that generated it,
+  such as "Generated with Claude Code" or a co-author line naming an agent.
+  The text is the organization's own, and its author answers for it.
 - **One front of information.** When the numbers of a piece of work change,
   every text that carries them, such as pull request descriptions, readmes,
   model cards and issue comments, is edited in place rather than followed by
