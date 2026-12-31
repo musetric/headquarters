@@ -226,10 +226,13 @@ every engine and on every platform
   another output was only chosen by hand: Play brings it back. An output that
   goes right after a Play, before its first sound, looks like a slow start, so
   the song may begin on the next one. A take goes on, perhaps over another
-  output and with no notice. The apps have no such limit: the native engine
-  asks the system
+  output and with no notice. And what the browser still holds in its own buffer
+  may sound on the next output, about a tenth of a second, though the page is
+  silent from the first moment after the change. The apps have no such limit:
+  the native engine asks the system
   ([#1732](https://github.com/musetric/musetric/pull/1732),
-  [#1763](https://github.com/musetric/musetric/pull/1763)).
+  [#1763](https://github.com/musetric/musetric/pull/1763),
+  [#1683](https://github.com/musetric/musetric/issues/1683)).
 
 ## The voice's level
 
