@@ -939,8 +939,11 @@ moves it
 - **100 % is the track as it is, and the bar goes on to 150 %**, for a voice
   that is too quiet in the song
   ([#2034](https://github.com/musetric/musetric/issues/2034)). Up to 100 % on
-  every track nothing touches the sound, bit for bit. While any track stands
-  over it, the player holds the whole mix under full scale.
+  every track nothing touches the sound, bit for bit; while any track stands
+  over it, the player holds the whole mix under full scale. A take that would
+  go over full scale is held under it too, while every other mix stays bit for
+  bit
+  ([#2399](https://github.com/musetric/musetric/issues/2399)).
 - **Nobody goes over 100 % by chance.** Every bar has a stop at 100 %, and the
   place of the press decides what it does. A drag from the part up to 100 %
   ends there. A volume that already stands over 100 % follows such a drag
