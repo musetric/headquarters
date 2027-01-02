@@ -57,6 +57,11 @@ How an agent takes the owner's requests.
   do not wait on one another go on at once rather than in a set order. The
   owner's time is the scarcest in the organization: a problem that an agent
   could have found costs him a round of checks and the work a day.
+- **What only a person can do is gathered before an unattended run.** Before
+  work that goes on while nobody is there, above all at night, the agent lists
+  every such step: a passcode, a permission of the system, a cable, headphones
+  to take off, a volume. It asks for all of them at once. A step met later
+  stops the work until somebody comes back.
 - **A large request makes its agent a coordinator.** The owner sets the scope
   of the work; the agent organizes how it is done. Work too large for one
   context to hold whole is split and delegated: to subagents where only a

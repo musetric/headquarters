@@ -48,6 +48,10 @@ every resource is shared with other people and agents.
   sudden slowdown as a memory problem until it is shown to be something else.
 - **A phone runs one model inference at a time.** Mobile GPUs lose the device
   under two; this changes only if the product itself requires it.
+- **Free disk is what `df` says.** On a Mac a copied file may be a clone that
+  takes no room, and `du` counts every clone whole: folders of 107 GiB by `du`
+  once gave back 27. A clean-up is reported by what `df` shows before and
+  after.
 - **A measured device runs nothing else.** Timing runs of an old and a new
   variant alternate in one session (A-B-A-B), so background load hits both.
   A measurement's protocol, its time budget included, is in the issue that
@@ -65,6 +69,13 @@ every resource is shared with other people and agents.
   preempt a process this agent did not start. When the resources are not
   enough or are taken, return to the person directing the work with what
   occupies them, and wait.
+- **A device in use carries a sign.** Before a run takes a phone, or a
+  computer's sound, window or whole CPU, it makes the folder
+  `tmp/device-busy/<device>` in the workspace root, with a file that says who
+  took it, for what, since when and for how long. Only one run can make the
+  folder, so the sign is the lock as well: whoever finds it waits, and whoever
+  made it removes it, also when the run breaks off. A phone is measured
+  through a computer, so a build there first looks for the phone's sign.
 - **A shared environment is not rebuilt under its users.** A virtual
   environment, a cache or a build folder that another session runs from is
   part of its work, like its processes: a command that may rebuild or sync it
@@ -83,7 +94,8 @@ every resource is shared with other people and agents.
   with all the processes it started, closes the app it drove and stops the
   session, so that a step that waits for a dialog or a lost connection does
   not hold the device for hours. Whoever starts a session follows it to its
-  end.
+  end. A run that a person drives by hand has no such limit: it ends at their
+  word.
 - **Confirm the end, do not guess it.** The next run starts after the previous
   one's completion is confirmed by its notification or its output; a process
   list is no proof, since launchers run the model in a child process. A long
@@ -162,6 +174,10 @@ every resource is shared with other people and agents.
 - **A probe never writes into a user's data.** A probe that records on a
   device records into a temporary recording and removes it afterwards; before
   touching the storage, it lists what is there, so that a slip can be undone.
+- **What a person recorded is deleted only at their word.** No stand, script
+  or clean-up removes a person's take when it ends or reaches a limit; it
+  moves the take into the run's folder. A stand once ended a check by hand in
+  the middle and deleted the takes that showed the fault.
 - **Timings that depend on a device's audio path are taken only after the
   app's calibration on that setup**; an uncalibrated delay means nothing. A
   session that compares builds calibrates before its first run, or reads the

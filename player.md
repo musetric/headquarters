@@ -218,18 +218,21 @@ every engine and on every platform
 - **A device that fails is no change.** A microphone that falls silent, an
   access that is taken away and an output that breaks while it stays the same
   one keep their own words.
-- **Where a browser hides its outputs**, as Chrome does until the microphone
-  is allowed and Safari does during a take too, the table has a limit that no
-  page can lift. The page sees only that the sound stood for a moment, and an
-  output that is gone, one that gave way to another and a busy computer all
-  look like that. A song stops at such a moment, so it may stop as well when
-  another output was only chosen by hand: Play brings it back. An output that
-  goes right after a Play, before its first sound, looks like a slow start, so
-  the song may begin on the next one. A take goes on, perhaps over another
-  output and with no notice. And what the browser still holds in its own buffer
-  may sound on the next output, about a tenth of a second, though the page is
-  silent from the first moment after the change. The apps have no such limit:
-  the native engine asks the system
+- **Where a browser hides its outputs**, the table has a limit that no page can
+  lift. Chrome hides them until the microphone is allowed, and Safari on a Mac
+  until it is open
+  ([#1999](https://github.com/musetric/musetric/issues/1999#issuecomment-7981247459));
+  whether Safari on an iPhone names them then is not checked. The page sees
+  only that the sound stood for a moment, and an output that is gone, one that
+  gave way to another and a busy computer all look like that. A song stops at
+  such a moment, so it may stop as well when another output was only chosen by
+  hand: Play brings it back. An output that goes right after a Play, before its
+  first sound, looks like a slow start, so the song may begin on the next one.
+  Where the outputs stay hidden during a take, the take goes on, perhaps over
+  another output and with no notice. And what the browser still holds in its
+  own buffer may sound on the next output, about a tenth of a second, though
+  the page is silent from the first moment after the change. The apps have no
+  such limit: the native engine asks the system
   ([#1732](https://github.com/musetric/musetric/pull/1732),
   [#1763](https://github.com/musetric/musetric/pull/1763),
   [#1683](https://github.com/musetric/musetric/issues/1683)).
