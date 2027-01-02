@@ -13,6 +13,18 @@ for each task, as [practices/resources.md](../practices/resources.md) says.
 - **Leave nothing behind after a run**: close the pages it opened and remove
   the port mappings it made. A page left open from an interrupted run can
   wake up later and report into the next run's server.
+- **A run reads the address its page came up at.** The app keeps its
+  calibration and its settings in the page's storage, which belongs to the
+  page's origin, and the port is part of that. When another process holds the
+  app's port, such as an older Musetric beside a development build, the app
+  takes a free port for that run and starts with none of them. Record then
+  opens the timing window in place of a take, which looks like a fault of the
+  build under test
+  ([#1561](https://github.com/musetric/musetric/issues/1561)).
+- **A build for a person's device has a Cargo target of its own.** From a
+  shared one Cargo can take a crate of ours as another worktree built it. A
+  build of an older commit once stopped on a crate of a newer one; where the
+  types fit, nothing would tell.
 - **Heat changes timings.** Phones and fanless machines slow down as they
   warm; a timing run notes the temperature before and after, and old and new
   variants alternate within one session.
@@ -256,7 +268,10 @@ for each task, as [practices/resources.md](../practices/resources.md) says.
 
 - An iPhone or an iPad is inspected over USB with Web Inspector, from a Mac
   or through a WebKit debug proxy. Only a debug build of the app lets its
-  WebView be inspected.
+  WebView be inspected. A page takes one connection, and a second one ends
+  the first. The list holds the page of a suspended app too, which never
+  answers, so a driver picks its page by the origin and puts a limit on every
+  question.
 - Memory is the limit to watch: measure the process's footprint next to its
   kill limit, and give each heavy measurement a page process of its own, so
   that nothing of an earlier measurement stays in it; what the project's
@@ -276,9 +291,42 @@ for each task, as [practices/resources.md](../practices/resources.md) says.
   ([the apple stand](https://github.com/musetric/lab/blob/ae99a9f/musetric_toolkit/engine_bench/apple/readme.md)).
   The same runner taps for a page that waits for a gesture and sends the app
   to the background.
-- **iOS asks for the passcode to enable UI automation** after every restart
-  and every lock, and the prompt expires in about a minute, so a phone driven
-  by XCUITest stays unlocked for the whole session.
+- **iOS asks for the passcode to enable UI automation**, and only a person
+  enters it. It asks after a restart, after the cable was pulled, and within
+  the hour after the last test ended. One long test that only waits keeps the
+  automation on, over locks of the phone too. iOS can still take it back under
+  a test that goes on running, whose presses and snapshots then fail with "Not
+  authorized for performing UI testing actions". The prompt expires in about a
+  minute, so a run calls it up once somebody says that the phone is in their
+  hands, not at a time told in advance.
+- **A media button may belong to another app.** The card in Control Center and
+  the media keys go to the app the system holds for the one now playing, and a
+  press on the card of an iPhone once started another app's music. A run
+  presses one only after the system's log names its own app.
+- **A simulator and a mock microphone reach the Mac's own devices.** An iOS
+  simulator that opens an audio session to record makes macOS ask for the
+  microphone in the name of `com.apple.CoreSimulator.SimulatorTrampoline`.
+  System Settings does not list it, so an Allow given there goes away only
+  with a reset of the microphone for every app. WebKit's mock capture opens
+  the built-in devices, and the speaker stands for a moment in every program.
+  A check without a voice replaces `getUserMedia` in the page, and presses
+  neither Play nor Record of the native engine in a simulator unless the stand
+  has put an audio unit of its own in the place of the system's. An iOS
+  simulator has no WebGPU either.
+- **macOS gives the microphone to an identifier and its signature.** A build
+  with another of the two asks again, and only a person answers.
+- **A page with a model needs the app's preparation on an iPhone.** While the
+  session is created, WebKit compiles onnxruntime and the page can pass the
+  limit at which iOS ends it
+  ([#1362](https://github.com/musetric/musetric/issues/1362)). A stand warms
+  the runtime up with `warmUpOrt` and paces the GPU's queue, as
+  [`@musetric/ai`](https://github.com/musetric/musetric/blob/main/packages/ai/readme.md)
+  does for the app. A reload keeps the process and some of the last run's
+  memory; going between `localhost` and `127.0.0.1` gives a new process.
+- **An iPhone's log is collected, then read**: `pymobiledevice3 syslog collect`
+  and `/usr/bin/log show --archive`, by the full path, since zsh has a `log`
+  of its own. It holds whatever the phone did, so a run keeps only the lines
+  it needs and deletes the copy.
 - **A WebContent process answers to launchd on iOS** (its responsible process
   is 1), so the page's process is found by the coalition of the app or Safari
   that hosts it. On a Mac it answers to the app, or to the app that started
@@ -353,7 +401,10 @@ for each task, as [practices/resources.md](../practices/resources.md) says.
   then keeps both under `<home>/Library`. The developer's data stays
   untouched, the versions alternate in any order, and a later run of the same
   identity on the same folder or home reopens what the earlier one left, as a
-  check of an upgrade on kept data needs.
+  check of an upgrade on kept data needs. Two copies run at once only under
+  two identifiers: the app's single instance is kept on macOS by the socket
+  `/tmp/<identifier>_si.sock`, with underscores for dots, which no `HOME`
+  moves, so a second copy hands over to the first and ends.
 - **Data of its own has no calibration.** The app keeps the calibration of
   each pair of devices in the page's local storage, inside the WebView's data,
   so a run on fresh data counts only the delay the output

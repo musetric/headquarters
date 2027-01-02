@@ -39,10 +39,11 @@
   commit title on `main`.
 - **Signed.** `main` of every repository requires verified signatures, and
   GitHub refuses to merge a pull request that carries an unsigned commit.
-  Rewrites that bypass the signing setup, such as `git replay`, drop the
-  signature: before a push, `git log --format='%h %G? %s' <base>..HEAD` shows
-  `G` for every commit, and `git rebase --force-rebase --gpg-sign <base>`
-  signs them again. *Enforced:* the ruleset's required signatures.
+  Rewrites that bypass the signing setup, such as `git replay` and
+  `gh pr update-branch --rebase`, drop the signature: before a push,
+  `git log --format='%h %G? %s' <base>..HEAD` shows `G` for every commit, and
+  `git rebase --force-rebase --gpg-sign <base>` signs them again. *Enforced:*
+  the ruleset's required signatures.
 - **A diff carries only the change.** JSON is edited line by line, never
   through parse and stringify, which reflows the whole file while the
   formatter lets it pass. Before a commit, `git diff` shows as many changed
@@ -58,8 +59,11 @@
 - **One pull request per piece of work until it is merged.** Follow-ups go to
   the same branch, and its description is rewritten; a second pull request is
   never stacked on an open one. Before pushing to a pull request's branch,
-  `gh pr view <n> --json state` confirms it is still open; a merged one gets a
-  new branch from `origin/main` and a new pull request.
+  `gh pr view <n> --json state` confirms it is still open, and `git fetch`
+  brings what was merged into the branch on GitHub; a merged pull request gets
+  a new branch from `origin/main` and a new pull request.
 - **The description becomes the commit message on `main`**, because the
   squash merge takes the pull request's body. It follows
-  [public-texts.md](public-texts.md) before the merge.
+  [public-texts.md](public-texts.md) before the merge. When a push changes
+  what the pull request does, its title and description change before anybody
+  is told that it is ready: the merge may follow within minutes.
