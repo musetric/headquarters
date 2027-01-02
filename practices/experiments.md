@@ -8,9 +8,17 @@ How research and training are run. What the environment allows is in
   issues and the pull requests (`gh issue list --search`,
   `gh pr list --search`). An idea that already failed is proposed again only
   with what has changed since, named.
-- **The task sets the size of a run**: how long a training lasts, how many
-  runs and on what data. When the task does not say, ask; when a bigger run
-  looks worth it, propose it in words and wait.
+- **The task sets the goal, the agent sizes the runs.** How long a training
+  lasts, how many runs it takes and on what data, the agent chooses from the
+  goal and from what the hardware at hand allows, without asking. A size that
+  the task states is kept, and a bigger one is proposed in words. Permission
+  is needed only for
+  [paid or quota-limited compute](resources.md#use-what-is-there-in-proportion).
+- **A spent limit is not a finished task.** Hours or a number of runs bound
+  the work; the task is done when its goal is reached. A short trial, a timing
+  or a plan of the next stage is a step towards it. An agent that meets a
+  limit before the goal says that the task is not done, and gives the best
+  result so far, what was tried and what it needs to go on.
 - **A long run starts only after its load is proven efficient** on the
   hardware it will use: utilization and power near what the hardware can
   sustain, the time per step explained. Short configurations are benchmarked
